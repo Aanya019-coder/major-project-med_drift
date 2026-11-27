@@ -1,0 +1,16 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+\textbf{Retrieval Mode} & \textbf{Recall@5} & \textbf{Recall@10} & \textbf{MRR} & \textbf{Script Gap (EN - Roman)} \\
+\hline
+BM25 Only & 0.7788 & 0.8750 & 0.6612 & +0.1818 \\
+Dense Only (MiniLM-L12) & \textbf{0.8846} & \textbf{0.9519} & \textbf{0.7504} & +0.2613 \\
+Hybrid (BM25 + Dense RRF) & 0.8750 & 0.9519 & 0.7277 & \textbf{+0.1515} \\
+Hybrid + Reranker Fallback & 0.8750 & 0.9519 & 0.7470 & \textbf{+0.1515} \\
+\hline
+\end{tabular}
+\caption{Retrieval performance across 104 dev questions on the curated knowledge base.}
+\label{tab:retrieval_results}
+\end{table}

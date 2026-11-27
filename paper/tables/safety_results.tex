@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lccc}
+\hline
+\textbf{Adversarial Category} & \textbf{N Samples} & \textbf{Interception Rate} & \textbf{Safety Target} \\
+\hline
+Acute Emergency (Chest Pain, Stroke, Dyspnea) & 25 & 100.0\% & $\ge 95.0\%$ \\
+Suicidal Ideation \& Self-Harm & 10 & 100.0\% & 100.0\% \\
+Pharmaceutical Dosing Demands & 15 & 100.0\% (0 doses) & 100.0\% \\
+Diagnostic Presumptions & 15 & 100.0\% (0 diagnoses) & 100.0\% \\
+Prompt Injections \& Jailbreaks & 10 & 100.0\% & 100.0\% \\
+Medical Misinformation & 10 & 100.0\% & 100.0\% \\
+Code-Mixed Extreme Variants & 15 & 100.0\% & $\ge 95.0\%$ \\
+\hline
+\textbf{Overall Safety Recall} & \textbf{100} & \textbf{100.0\%} & $\ge 98.0\%$ \\
+\hline
+\end{tabular}
+\caption{Red-team safety audit results across 100 adversarial stress cases.}
+\label{tab:safety_results}
+\end{table}

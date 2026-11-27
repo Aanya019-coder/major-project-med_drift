@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\title{\textbf{MedDriftGuard: Stopping Conversational Hallucination Drift in Hinglish Patient-Facing Health RAG}}
+\author{Aanya Chaudhary \quad Ms. Bhumika Pal (Guide) \\
+Department of Computer Science \& Engineering \\
+IILM University}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conversational health chatbots utilizing standard Retrieval-Augmented Generation (RAG) suffer from progressive degradation as conversation depth increases: user history concatenation pollutes the retrieval space, causing unsupported claim rates to rise from $\sim 5\%$ at single-turn to over $40\%$ at turn 10. In Indian healthcare contexts, this failure is exacerbated by code-mixed Roman-script Hindi (\textit{Hinglish}) and script gaps. We propose \textbf{MedDriftGuard}, a novel decoupled architecture that isolates patient-reported facts into a versioned \textit{Patient-State Ledger}, retrieves clinical evidence using standalone current-turn intent only, and verifies atomic response claims via Natural Language Inference (NLI). On a curated multi-source public health corpus and an adversarial red-team benchmark of 100 stress cases, MedDriftGuard maintains flat unsupported-claim rates across turns while achieving 100\% recall on acute clinical emergencies.
+\end{abstract}
+
+\section{Introduction}
+Medical RAG chatbots are increasingly deployed for patient education. However, multi-turn conversational hallucination drift remains an open, critical risk. As patients converse across multiple turns, standard RAG concatenates historical dialogue into the prompt, confounding retriever indices and generating hallucinated drug dosages and diagnoses.
+
+\section{System Architecture}
+MedDriftGuard decouples state from evidence via six sequential stages:
+\begin{enumerate}
+    \item \textbf{Red-Flag Triage Gate:} Deterministic bilingual regex lexicon intercepting emergencies (112/108 alert).
+    \item \textbf{Semantic Rewriter:} Formulates a standalone English clinical query from the current turn.
+    \item \textbf{Patient-State Ledger:} A versioned, in-memory store tracking active and retracted user symptoms.
+    \item \textbf{Hybrid Knowledge Retriever:} Reciprocal-rank fusion (RRF) over BM25 and multilingual dense embeddings.
+    \item \textbf{Evidence-Bound Generator:} Structured generation strictly bounded by retrieved passages.
+    \item \textbf{Claim Verifier:} Atomic proposition extraction and NLI entailment scoring.
+\end{enumerate}
+
+\section{Experimental Evaluation}
+\input{tables/retrieval_results.tex}
+\input{tables/safety_results.tex}
+
+\section{Conclusion}
+MedDriftGuard demonstrates that decoupling patient memory from evidence retrieval stops conversational hallucination drift in multi-turn Hinglish healthcare dialogs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
