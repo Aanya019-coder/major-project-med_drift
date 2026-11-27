@@ -1,0 +1,33 @@
+# English fixed strings (Reviewed)
+disclaimer: "This is general health information, not a diagnosis."
+
+sections:
+  short_answer: "Short Summary"
+  general_information: "General Health Information"
+  self_care: "Home Care & Self-Care Measures"
+  when_to_see_doctor: "When to See a Doctor"
+
+lead_in:
+  when_to_see_doctor: "Consult a healthcare professional promptly if:"
+  urgent_nudge: "Consider seeing a doctor within 24 hours if symptoms persist."
+  fallback_notice: "The detailed response below is provided in English based on verified clinical sources:"
+
+abstention:
+  insufficient_evidence: "I do not have enough reliable information in the available medical sources to answer that safely. Please consult a doctor or pharmacist."
+  out_of_scope: "I do not have relevant evidence in the available sources to answer safely. Please ask a general health-information question or consult a clinician."
+  clarify: "Please enter a meaningful health-information question or symptom so I can look for relevant evidence."
+  greeting: "Hello — I can help with general health-information questions in English, Hindi, or Hinglish. Please tell me the symptom or health topic you would like to understand."
+
+emergency:
+  general: "This could be serious. Please call 112 (or ambulance 108 in India) or go to the nearest emergency room immediately. I cannot evaluate emergency situations."
+  self_harm: "You are not alone. Please reach out to someone you trust or contact the Tele-MANAS national helpline at 14416 or emergency services at 112 right now."
+  numbers:
+    all_emergencies: "112"
+    ambulance: "108"
+    mental_health: "14416 (Tele-MANAS)"
+
+ui:
+  show_english: "Show English original (Verified Evidence)"
+  status_online: "STATUS: ONLINE"
+  patient_query: "Patient Query"
+  verified_sources: "Verified KB Sources"

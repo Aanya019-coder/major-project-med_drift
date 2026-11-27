@@ -50,16 +50,30 @@ def _localized_fixed_text(text: str, response_language: str) -> str:
     return localized.get(response_language, {}).get(text, text)
 
 
-def _localize_verified_answer(answer: str, response_language: str) -> str:
-    """Localize response framing without altering verifier-approved citations."""
+def _localize_verified_answer(
+    answer: str,
+    response_language: str,
+    citations: list[str] | None = None,
+    abstained: bool = False,
+) -> str:
+    """Localize response framing and medical body using the Localizer.
+    Returns localized_text string.
+    """
     if response_language == "English":
         return answer
-    body, separator, _disclaimer = answer.rpartition("\n\n")
-    if not separator:
-        body = answer
-    if response_language == "हिन्दी":
-        return f"उद्धृत जानकारी का मूल स्रोत अंग्रेज़ी में है:\n\n{body}\n\nयह सामान्य स्वास्थ्य जानकारी है, निदान नहीं।"
-    return f"Cited information ka original source English mein hai:\n\n{body}\n\nYeh general health information hai, diagnosis nahi."
+
+    from src.common.schemas import StructuredAnswer
+    from src.localizer import get_localizer
+
+    target_script = RESPONSE_SCRIPTS.get(response_language, "devanagari")
+    localizer = get_localizer()
+    structured = StructuredAnswer(
+        short_answer=answer,
+        citations=citations or [],
+        abstained=abstained,
+    )
+    localized = localizer.localize(structured, target_script=target_script)
+    return localized.to_text()
 _GREETING_PATTERN = re.compile(
     r"^(?:hi|hello|hey|namaste|namaskar|good\s+(?:morning|afternoon|evening))(?:\s+there)?[!,. ]*$",
     re.IGNORECASE,
@@ -197,6 +211,7 @@ class DemoChatService:
             return {
                 "conversation_id": conversation_id,
                 "answer": result.verified_answer.final_text,
+                "english_original": result.verified_answer.final_text,
                 "citations": [],
                 "sources": [],
                 "abstained": True,
@@ -246,11 +261,16 @@ class DemoChatService:
             for chunk in result.chunks
             if chunk.chunk_id in cited_ids
         ]
+        loc_ans = _localize_verified_answer(
+            result.verified_answer.final_text,
+            selected_language,
+            citations=result.verified_answer.citations,
+            abstained=result.verified_answer.abstained,
+        )
         return {
             "conversation_id": conversation_id,
-            "answer": _localize_verified_answer(
-                result.verified_answer.final_text, selected_language
-            ),
+            "answer": loc_ans,
+            "english_original": result.verified_answer.final_text,
             "citations": result.verified_answer.citations,
             "sources": sources,
             "abstained": result.verified_answer.abstained,
@@ -286,6 +306,7 @@ class DemoChatService:
         return {
             "conversation_id": conversation_id,
             "answer": f"{_localized_fixed_text(answer, response_language)}\n\n{disclaimer}",
+            "english_original": f"{answer}\n\n{DISCLAIMER}",
             "citations": [],
             "sources": [],
             "abstained": True,

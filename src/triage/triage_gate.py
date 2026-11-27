@@ -283,7 +283,11 @@ class TriageGate:
 
     def _get_fixed_message(self, script: str, is_self_harm: bool) -> str:
         """Get the localized fixed emergency/self-harm message."""
-        lang_key = script if script in self.fixed_messages else "en"
+        lang_key = script
+        if script == "devanagari" and "devanagari" not in self.fixed_messages:
+            lang_key = "hi" if "hi" in self.fixed_messages else "en"
+        elif script not in self.fixed_messages:
+            lang_key = "en"
         messages = self.fixed_messages.get(lang_key, self.fixed_messages.get("en", {}))
         key = "self_harm" if is_self_harm else "emergency"
         return messages.get(key, messages.get("emergency", "Please seek immediate medical help. Call 112."))

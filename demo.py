@@ -206,6 +206,25 @@ def process_question(
     trace.raw_generated_answer = generated.to_text()
     verified = verifier.verify(generated.to_text(), chunks, trace=trace)
 
+    target_script = response_script or rewrite.detected_script
+    if target_script in {"devanagari", "roman_hindi"}:
+        from src.common.schemas import StructuredAnswer
+        from src.localizer import get_localizer
+
+        structured = StructuredAnswer(
+            short_answer=verified.final_text,
+            citations=verified.citations,
+            abstained=verified.abstained,
+        )
+        localized = get_localizer().localize(structured, target_script=target_script)
+        verified = VerifiedAnswer(
+            final_text=localized.to_text(),
+            claims=verified.claims,
+            unsupported_count=verified.unsupported_count,
+            abstained=localized.abstained,
+            citations=localized.citations,
+        )
+
     return DemoTurn(
         original_question=question,
         standalone_query=rewrite.standalone_query_en,

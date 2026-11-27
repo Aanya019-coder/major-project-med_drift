@@ -23,6 +23,9 @@ format:
 eval:
 	python eval/run_eval.py --config configs/eval.yaml
 
+drift-eval:
+	python3 eval/run_drift_eval.py --exp_id drift_mini_001
+
 run-api:
 	uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8000
 

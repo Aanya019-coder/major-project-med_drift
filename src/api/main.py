@@ -64,6 +64,7 @@ class ChatResponse(BaseModel):
     response_language: Literal["English", "हिन्दी", "Hinglish"] = "English"
     is_emergency: bool = False
     triage_categories: list[str] = []
+    english_original: str | None = None
 
 
 class KnowledgeSource(BaseModel):

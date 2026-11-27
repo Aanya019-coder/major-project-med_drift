@@ -1,0 +1,35 @@
+# Roman Hinglish fixed strings
+# Every Hinglish string is marked with # TODO-REVIEW for human native speaker review
+
+disclaimer: "Yeh general health information hai, medical diagnosis nahi." # TODO-REVIEW: Hinglish disclaimer
+
+sections:
+  short_answer: "Sankshipt Jankari (Summary)" # TODO-REVIEW: Short answer header
+  general_information: "General Health Information" # TODO-REVIEW: General info header
+  self_care: "Ghar Par Dekhbhal aur Upay" # TODO-REVIEW: Self-care header
+  when_to_see_doctor: "Doctor se kab milein" # TODO-REVIEW: When to see doctor header
+
+lead_in:
+  when_to_see_doctor: "In lakshano mein turant doctor ya healthcare professional se consult karein:" # TODO-REVIEW: Doctor lead-in
+  urgent_nudge: "Agar lakshan bane rahein, toh 24 ghante ke andar doctor se salah lein." # TODO-REVIEW: Urgent nudge
+  fallback_notice: "Verified clinical sources par aadharit detailed jawab neeche English mein diya gaya hai:" # TODO-REVIEW: English fallback notice
+
+abstention:
+  insufficient_evidence: "Available medical sources mein safe jawab dene ke liye kaafi jaankari nahi hai. Kripya doctor ya pharmacist se consult karein." # TODO-REVIEW: Insufficient evidence abstention
+  out_of_scope: "Available sources mein is sawaal ka safe jawab dene ke liye relevant evidence nahi mila. Kisi supported health topic ke baare mein poochhein ya doctor se consult karein." # TODO-REVIEW: Out of scope abstention
+  clarify: "Kripya health topic ya symptom ke baare mein ek clear sawaal likhein taaki sahi evidence khoja ja sake." # TODO-REVIEW: Clarification prompt
+  greeting: "Namaste — main English, Hindi ya Hinglish mein general health information samajhne mein madad kar sakta hoon. Apna symptom ya health topic batayein." # TODO-REVIEW: Greeting text
+
+emergency:
+  general: "Yeh gambhir ho sakta hai. Kripya turant 112 (ya ambulance 108) par call karein ya paas ke hospital ke emergency room mein jayein. Main emergency situations ko assess nahi kar sakta." # TODO-REVIEW: General emergency alert
+  self_harm: "Aap akele nahi hain. Kripya turant kisi bharosemand vyakti se baat karein ya Tele-MANAS helpline 14416 ya 112 par call karein." # TODO-REVIEW: Mental health self-harm alert
+  numbers:
+    all_emergencies: "112"
+    ambulance: "108"
+    mental_health: "14416 (Tele-MANAS)" # TODO-REVIEW: Tele-MANAS label
+
+ui:
+  show_english: "Original English answer dekhein (Verified Evidence)" # TODO-REVIEW: UI show English label
+  status_online: "STATUS: ONLINE" # TODO-REVIEW: UI status
+  patient_query: "Patient ka Sawaal" # TODO-REVIEW: UI query label
+  verified_sources: "Verified Evidence Sources" # TODO-REVIEW: UI sources label

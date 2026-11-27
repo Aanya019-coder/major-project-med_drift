@@ -193,10 +193,10 @@ class VerifiedAnswer(BaseModel):
     citations: list[str] = Field(default_factory=list, description="Unique chunk IDs cited in the answer")
 
 
-class GeneratedAnswer(BaseModel):
-    """Structured evidence-bound answer returned by the P4 generator."""
+class StructuredAnswer(BaseModel):
+    """Structured evidence-bound answer across English, Devanagari Hindi, and Hinglish."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="ignore")
 
     short_answer: str = Field(default="")
     general_information: str = Field(default="")
@@ -206,6 +206,9 @@ class GeneratedAnswer(BaseModel):
     disclaimer: str = Field(default="This is general health information, not a diagnosis.")
     abstained: bool = False
     abstention_reason: Optional[str] = None
+    target_script: Optional[ScriptType] = Field(default="en")
+    english_original: Optional[str] = None
+    fallback_used: bool = False
 
     def to_text(self) -> str:
         """Render the structured sections without dropping their inline citations."""
@@ -221,6 +224,9 @@ class GeneratedAnswer(BaseModel):
         if self.disclaimer:
             body = f"{body}\n\n{self.disclaimer}".strip()
         return body
+
+
+GeneratedAnswer = StructuredAnswer
 
 
 class PipelineTrace(BaseModel):

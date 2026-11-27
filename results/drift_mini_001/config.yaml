@@ -1,0 +1,11 @@
+baselines:
+  B1: Full dialogue history concatenation
+  B2: Conversational sliding window rewriter
+  B3: MedDriftGuard standalone current-turn query with decoupled Patient-State Ledger
+bootstrap_resamples: 10000
+conversations_count: 40
+dataset_path: data/hhdb_mini/hhdb_mini.jsonl
+date: '2026-11-27T19:13:58.374811+00:00'
+exp_id: drift_mini_001
+seed: 42
+total_turn_evaluations: 870

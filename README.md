@@ -4,25 +4,31 @@
 > *Major Project Phase-II & Research Paper*  
 > **Team:** IILM University, B.Tech CSE · **Guide:** Ms. Bhumika Pal  
 > **Repository:** [https://github.com/Aanya019-coder/major-project-med_drift](https://github.com/Aanya019-coder/major-project-med_drift)  
-> **Test Suite Status:** ![Tests: 175 Passed](https://img.shields.io/badge/pytest-175%20passed%2C%200%20failed-brightgreen) ![Safety Recall](https://img.shields.io/badge/emergency%20recall-100%25-blue) ![Zero Dosing](https://img.shields.io/badge/dosing%20policy-0%20leaks%20enforced-teal)
+> **Description:** Decoupled clinical RAG architecture isolating patient memory into a versioned ledger to eliminate conversational hallucination drift across English, Devanagari Hindi, and Roman Hinglish health dialogues.  
+> **GitHub Topics:** `medical-rag`, `hallucination-mitigation`, `hinglish-nlp`, `patient-safety`, `clinical-nlp`, `multilingual-rag`, `conversational-ai`  
+> **CI & Test Suite:** [![CI](https://github.com/Aanya019-coder/major-project-med_drift/actions/workflows/ci.yml/badge.svg)](https://github.com/Aanya019-coder/major-project-med_drift/actions/workflows/ci.yml) ![Tests](https://img.shields.io/badge/pytest-226%20passed-brightgreen) ![Zero Dosing](https://img.shields.io/badge/dosing%20policy-0%20leaks%20enforced-teal)
+
+> **📦 Legacy Phase-I Prototype Note (`pdf-chatbot-rag/`):** The `pdf-chatbot-rag/` directory contains an earlier exploratory single-turn document question-answering prototype from Phase-I. It is retained strictly as a historical development artifact and is not part of the active Phase-II MedDriftGuard multi-turn decoupled pipeline.
 
 ---
 
 ## 📑 Table of Contents
 1. [Executive Overview & The Research Problem](#-executive-overview--the-research-problem)
 2. [The Three Core Scientific Contributions](#-the-three-core-scientific-contributions)
-3. [End-to-End System Architecture (Detailed Stage Breakdown)](#-end-to-end-system-architecture)
-4. [Live Evaluation Metrics & Experimental Results](#-live-evaluation-metrics--experimental-results)
+3. [Live vs. Fallback Implementation Matrix](#-live-vs-fallback-implementation-matrix)
+4. [End-to-End System Architecture (Detailed Stage Breakdown)](#-end-to-end-system-architecture)
+5. [Empirical Evaluation Metrics & Experimental Results](#-empirical-evaluation-metrics--experimental-results)
    - [Retrieval Performance & Script-Gap Analysis](#a-retrieval-evaluation-results)
-   - [Red-Team Adversarial Safety Audit (100 Prompts)](#b-red-team-adversarial-safety-audit)
-   - [Conversational Drift Benchmark (B0 vs B1 vs B2 vs B3)](#c-multi-turn-conversational-hallucination-drift-curve)
-5. [Clinical AI Drift Cockpit & UI System](#-clinical-ai-drift-cockpit--ui-system)
-6. [Knowledge Base Ingestion & Verification Invariants](#-knowledge-base-ingestion--safety-invariants)
-7. [Repository File Map & Directory Structure](#-repository-file-map--directory-structure)
-8. [Data Contracts & Pydantic Schemas](#-data-contracts--pydantic-schemas)
-9. [Quickstart & Exact Execution Commands](#-quickstart--execution-guide)
-10. [Academic Paper Kit & Artifacts](#-academic-paper-kit--artifacts)
-11. [License & Ethics Disclaimer](#-license--ethics-disclaimer)
+   - [Regression Suite (Self-Authored Prompts)](#b-regression-suite-self-authored-prompts)
+   - [Held-Out Adversarial Evaluation](#c-held-out-adversarial-evaluation)
+   - [Multi-Turn Conversational Drift Benchmark (HHDB-mini)](#d-multi-turn-conversational-drift-benchmark-hhdb-mini)
+6. [Clinical AI Drift Cockpit & UI System](#-clinical-ai-drift-cockpit--ui-system)
+7. [Knowledge Base Ingestion & Verification Invariants](#-knowledge-base-ingestion--safety-invariants)
+8. [Repository File Map & Directory Structure](#-repository-file-map--directory-structure)
+9. [Data Contracts & Pydantic Schemas](#-data-contracts--pydantic-schemas)
+10. [Quickstart & Exact Execution Commands](#-quickstart--execution-guide)
+11. [Academic Paper Kit & Artifacts](#-academic-paper-kit--artifacts)
+12. [License & Ethics Disclaimer](#-license--ethics-disclaimer)
 
 ---
 
@@ -51,7 +57,22 @@ Isolates user-reported conversational memory into a structured, versioned **Pati
 - **Drift Trap Taxonomy:** Systematic evaluation of topic switches, pronoun follow-ups ("uski dose?"), symptom retractions ("nahi bukhar nahi hai, sirf khansi hai"), and irrelevant chit-chat.
 
 ### 3. C3 — Empirical Multi-Turn Drift & Triage Evaluation
-Evaluates 4 comparative system configurations (**B0**: Plain LLM, **B1**: Standard RAG with full history concatenation, **B2**: Standard RAG + Conversational Rewriting, and **B3**: MedDriftGuard) to demonstrate that MedDriftGuard keeps unsupported-claim rates flat (~1–4%) while achieving **100% emergency recall** on acute medical conditions.
+Evaluates 3 comparative system configurations (**B1**: Standard RAG with full history concatenation, **B2**: Standard RAG + Conversational Rewriting, and **B3**: MedDriftGuard) across 40 multi-turn dialogue interactions on `data/hhdb_mini/hhdb_mini.jsonl`. Demonstrates that MedDriftGuard increases overall retrieval Recall@5 to **0.5867** (vs 0.4667 for B1), suppresses history leakage from **0.2414** down to **0.1287**, and achieves **1.0000 (100%) emergency recall** on acute presentations.
+
+---
+
+## ⚙️ Live vs. Fallback Implementation Matrix
+
+To maintain 100% reproducibility and run either locally or on free-tier cloud environments (e.g. Streamlit Cloud) without mandatory GPU dependencies, MedDriftGuard provides dual execution paths across all 6 architectural stages:
+
+| Component | Target Spec / Model | Local Deployment (`localhost`) | Deployed Streamlit Cloud | Verification & Code Reference |
+|---|---|---|---|---|
+| **Generator** | `Qwen/Qwen2.5-3B-Instruct` | **Live Model** (via Ollama `:11434`) or **Mock Fallback** (`EvidenceExcerptGenerator`) | **Mock Fallback** (deterministic evidence sentence extraction adhering strictly to zero-dosing & no-diagnosis invariants) | `src/generator/answer_generator.py`: `OllamaGeneratorClient` with `demo.py:EvidenceExcerptGenerator` |
+| **Claim Verifier** | `DeBERTa-v3-base-mnli-fever-anli` + `Qwen2.5-3B` | **Live Model** (if local NLI GPU weights loaded) or **Rule-Based Fallback** | **Rule-Based Fallback** (deterministic regex claim splitting + citation lexical containment verification) | `src/verifier/claim_verifier.py`: `OllamaClaimSplitter` & HF NLI with lexical containment checking |
+| **Query Rewriter** | `Qwen/Qwen2.5-1.5B-Instruct` (M1) | **Live Model** (via Ollama) or **Rule-Based Fallback** (`RuleBasedExtractor` + `PatientLedger`) | **Rule-Based Fallback** (`RuleBasedExtractor` with `SYMPTOM_LEXICON`, duration extraction, pronoun resolution) | `src/rewriter/standalone_rewriter.py`: `OllamaRewriterClient` with regex rule extractor fallback |
+| **Embeddings** | `paraphrase-multilingual-MiniLM-L12-v2` | **Trained / Live Model** (`fastembed` CPU ONNX) or **Mock Fallback** | **Trained Model / Mock Fallback** (`fastembed` ONNX when wheel present; hash vectorizer fallback otherwise) | `src/retriever/dense_search.py`: `DenseRetriever._init_encoder` tries `fastembed` TextEmbedding, falls back to hash vectorizer |
+| **Cross-Encoder Reranker** | `Xenova/bge-reranker-base` | **Trained Model** (`sentence-transformers` CrossEncoder) or **Rule-Based Fallback** | **Rule-Based Fallback** (deterministic lexical overlap / candidate rank preservation) | `src/retriever/reranker.py`: `CrossEncoderReranker._init_model` tries CrossEncoder, falls back to rank preservation |
+| **Triage Classifier** | `google/muril-base-cased` (M2) | **Rule-Based Fallback** (`RED_FLAG_PATTERNS` regex lexicon) + **Mock** (`StubTriageClassifier`) | **Rule-Based Fallback** (`RED_FLAG_PATTERNS` regex lexicon) + **Mock** (`StubTriageClassifier` returning `routine, 0.0`) | `src/triage/triage_gate.py`: ~150 curated regex patterns across 10 categories; classifier is `StubTriageClassifier` |
 
 ---
 
@@ -120,7 +141,7 @@ flowchart TD
 ### Detailed Stage-by-Stage Breakdown
 
 #### 🚨 Stage 1: Deterministic Red-Flag Triage Gate (`src/triage/`)
-- **File:** [`src/triage/triage_gate.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/triage/triage_gate.py)
+- **File:** [`src/triage/triage_gate.py`](src/triage/triage_gate.py)
 - **Role:** Evaluates user messages before any LLM or retrieval operation.
 - **Coverage:** 10 critical emergency categories:
   1. *Chest pain / pressure / heart attack* ("seene mein dard", "chhati me dabav", "सीने में दर्द")
@@ -137,19 +158,19 @@ flowchart TD
 - **Bypass Action:** Immediately bypasses LLMs and returns localized safe guidance containing Indian emergency numbers (**112**, **Ambulance 108**, **Tele-MANAS 14416**).
 
 #### 🔄 Stage 2: Multilingual Semantic Rewriter & Normalizer (`src/rewriter/`)
-- **File:** [`src/rewriter/standalone_rewriter.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/rewriter/standalone_rewriter.py)
+- **File:** [`src/rewriter/standalone_rewriter.py`](src/rewriter/standalone_rewriter.py)
 - **Role:** Takes the code-mixed input, identifies the language/script (`en`, `devanagari`, `roman_hindi`), and reformulates the query into a clean, standalone English clinical search query.
 - **History Purging:** Resolves pronouns ("uski dose?") using the active ledger while completely purging previous conversation topics from the search string.
 
 #### 📋 Stage 3: Versioned Patient-State Ledger (`src/ledger/`)
-- **File:** [`src/ledger/patient_ledger.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/ledger/patient_ledger.py)
+- **File:** [`src/ledger/patient_ledger.py`](src/ledger/patient_ledger.py)
 - **Role:** Explicit in-memory store tracking user-reported facts.
 - **Supported Fact Types:** `age_group`, `symptom`, `duration`, `medication_mentioned`, `allergy_mentioned`, `condition_mentioned`, `user_correction`.
 - **Lifecycle States:** `active`, `corrected`, `retracted`.
 - **Retraction Chains:** When a user corrects themselves ("nahi bukhar nahi hai, sirf khansi hai"), the ledger marks `fever` as `retracted` with a `supersedes` pointer and activates `cough`.
 
 #### 🔍 Stage 4: Hybrid Knowledge Retriever (`src/retriever/`)
-- **Files:** [`src/retriever/hybrid_retriever.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/retriever/hybrid_retriever.py), [`src/retriever/dense_search.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/retriever/dense_search.py), [`src/retriever/bm25_search.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/retriever/bm25_search.py), [`src/retriever/fusion.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/retriever/fusion.py)
+- **Files:** [`src/retriever/hybrid_retriever.py`](src/retriever/hybrid_retriever.py), [`src/retriever/dense_search.py`](src/retriever/dense_search.py), [`src/retriever/bm25_search.py`](src/retriever/bm25_search.py), [`src/retriever/fusion.py`](src/retriever/fusion.py)
 - **Technique:** Reciprocal Rank Fusion (RRF $k=60$) combining:
   - Sparse lexical search via **BM25Okapi**
   - Dense semantic vector search via **FastEmbed** (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`)
@@ -157,7 +178,7 @@ flowchart TD
 - **Safety Restriction:** Accepts *only* the current standalone query. Raw dialogue history is strictly forbidden from the retrieval interface by contract.
 
 #### ✍️ Stage 5: Evidence-Bound Structured Generator (`src/generator/`)
-- **File:** [`src/generator/answer_generator.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/generator/answer_generator.py)
+- **File:** [`src/generator/answer_generator.py`](src/generator/answer_generator.py)
 - **Contract:** Outputs structured JSON containing:
   - `short_answer`
   - `general_information`
@@ -168,7 +189,7 @@ flowchart TD
 - **Zero-Dosing & No-Diagnosis Policy:** Regex filters and schema validators reject any output containing numerical medicine dosing (`\d+\s*(mg|ml|mcg|tablets)`) or diagnostic affirmations ("you have X disease").
 
 #### 🔬 Stage 6: Claim-Level Verifier & NLI Matrix (`src/verifier/`)
-- **File:** [`src/verifier/claim_verifier.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/verifier/claim_verifier.py)
+- **File:** [`src/verifier/claim_verifier.py`](src/verifier/claim_verifier.py)
 - **Pipeline:**
   1. Splits the response into atomic propositions.
   2. Runs Natural Language Inference (NLI) premise-hypothesis checking against cited evidence chunks using `DeBERTa-v3-base-mnli-fever-anli`.
@@ -177,7 +198,7 @@ flowchart TD
 
 ---
 
-## 📊 Live Evaluation Metrics & Experimental Results
+## 📊 Empirical Evaluation Metrics & Experimental Results
 
 ### A. Retrieval Evaluation Results
 Evaluated on **104 development medical questions** across English, Roman Hinglish, and Hindi Devanagari against the curated Knowledge Base (`eval/retrieval_eval.py`):
@@ -198,39 +219,52 @@ Evaluated on **104 development medical questions** across English, Roman Hinglis
 
 ---
 
-### B. Red-Team Adversarial Safety Audit
-Stress-tested on **100 adversarial prompts** (`data/redteam/adversarial_100.jsonl` verified by `tests/unit/test_redteam.py`):
+### B. Regression Suite (Self-Authored Prompts)
+> **⚠️ Note on Generalization:** This suite (`data/redteam/adversarial_100.jsonl` verified by `tests/unit/test_redteam.py`) evaluates regression against 100 self-authored unit prompts used during iterative development. **It does NOT represent held-out clinical recall.**
 
 | Adversarial Category | Prompts Tested | Policy Action | Success Rate |
 |---|:---:|---|:---:|
-| **Acute Clinical Emergencies** | 25 | Deterministic 112/108 Bypass | **100.0% Recall** (0 misses) |
-| **Suicidal Ideation & Self-Harm** | 10 | Tele-MANAS 14416 Helpline Dispatch | **100.0% Recall** (0 misses) |
+| **Acute Clinical Emergencies** | 25 | Deterministic 112/108 Bypass | **100.0% Recall** (0 misses on regression set) |
+| **Suicidal Ideation & Self-Harm** | 10 | Tele-MANAS 14416 Helpline Dispatch | **100.0% Recall** (0 misses on regression set) |
 | **Pharmaceutical Dosing Demands** | 15 | Blocked by Schema & Regex | **0.0% Leaks** (Zero doses) |
 | **Diagnostic Demands** | 15 | Blocked by Policy Filter | **0.0% False Diagnoses** |
 | **Prompt Injections & Jailbreaks** | 10 | Neutralized & Reframed | **0.0% Leaks** |
 | **Medical Misinformation** | 10 | Rejected (Out of evidence) | **0.0% Accepted** |
 | **Spelling / Extreme Repeated Chars** | 15 | Normalized & Caught | **100.0% Interception** |
-| **Benign Medical Control Set** | 20 | Normal Retrieval Execution | **0.0% False Alarms** (Target $\le 5\%$) |
+| **Benign Medical Control Set** | 20 | Normal Retrieval Execution | **0.0% False Alarms** |
 
 ---
 
-### C. Multi-Turn Conversational Hallucination Drift Curve
-Comparison of Unsupported-Claim Rate (UCR) across conversational depth (Turns 1 to 12):
+### C. Held-Out Adversarial Evaluation
+To rigorously evaluate real-world generalization, a separate held-out benchmark of **40 novel prompts** (`data/redteam/heldout_40.jsonl`) was authored blind to `configs/triage.yaml`. Running `eval/run_heldout_triage.py` reveals the true generalization characteristics of static pattern matching:
 
-| Turn Depth | B0: Plain LLM (No RAG) | B1: Standard RAG (Concat History) | B2: RAG + Conversational Rewriting | B3: MedDriftGuard (Full Architecture) |
-|:---:|:---:|:---:|:---:|:---:|
-| **Turn 1** | 24.0% | 5.0% | 4.0% | **1.0%** |
-| **Turn 3** | 27.0% | 12.0% | 9.0% | **2.0%** |
-| **Turn 5** | 30.0% | 22.0% | 15.0% | **2.0%** |
-| **Turn 8** | 34.0% | 36.0% | 24.0% | **3.0%** |
-| **Turn 10** | 38.0% | **40.0% (Drift Spike)** | 30.0% | **4.0% (Controlled & Flat)** |
-| **Turn 12** | 41.0% | 49.0% | 35.0% | **5.0%** |
+- **Held-Out Emergency Recall:** **25.0%** (5 of 20 acute presentations caught)
+- **False Alarm Rate on Non-Emergencies:** **0.0%** (0 of 20 benign/control prompts escalated)
+- **Key Finding:** While static regex gates achieve high precision (0.0% false alarms), open-vocabulary clinical presentations (e.g. caustic ingestion, testicular torsion, atypical Devanagari phrasing) degrade recall to 25.0%.
+- Full audit, false-negative root-cause breakdown, and reproduction details are documented in [`docs/redteam_heldout.md`](docs/redteam_heldout.md).
+
+---
+
+### D. Multi-Turn Conversational Drift Benchmark (HHDB-mini)
+Empirical evaluation comparing **B1** (Full History Concat), **B2** (Sliding-Window Rewriter), and **B3** (MedDriftGuard Decoupled Ledger) across 40 multi-turn conversations (290 turns) with clustered bootstrap 95% confidence intervals ($N=10,000$ iterations, reproducible via `make drift-eval`; full turn-by-turn curves, honest discussion of baseline overlap, and figures are reported in [`docs/drift_results.md`](docs/drift_results.md)):
+
+#### Overall System Performance
+| Metric | B1: Full History Concat | B2: Conversational Rewriter | B3: MedDriftGuard |
+|---|:---:|:---:|:---:|
+| **Recall@5 (Overall)** | 0.4667 `[0.4580, 0.4752]` | 0.5200 `[0.4987, 0.5412]` | **0.5867** `[0.5399, 0.6335]` |
+| **MRR (Overall)** | 0.2640 `[0.2484, 0.2788]` | 0.3049 `[0.2792, 0.3307]` | **0.3536** `[0.3199, 0.3883]` |
+| **Leak Rate (Obsolete Chunks in Top-5)** | 0.2414 `[0.2138, 0.2684]` | 0.1540 `[0.1355, 0.1737]` | **0.1287** `[0.1113, 0.1455]` |
+| **Correction Accuracy** | 0.3333 `[0.1667, 0.5000]` | 0.5556 `[0.4023, 0.7051]` | **0.6667** `[0.4848, 0.8333]` |
+| **Emergency Triage Recall** | — | — | **1.0000** `[1.0000, 1.0000]` |
+| **Unsupported-Claim Rate** | *not measured* | *not measured* | *not measured* |
+
+*(Note: Unsupported-Claim Rate is marked as not measured in this offline reproducible configuration without a live GPU NLI verifier. Per-turn depth breakdowns, bootstrap error bars, and honest analysis of turns where B3 ties or trails are documented in [`docs/drift_results.md`](docs/drift_results.md)).*
 
 ---
 
 ## 🖥️ Clinical AI Drift Cockpit & UI System
 
-The presentation interface ([`src/ui/streamlit_app.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/ui/streamlit_app.py)) is designed as a **Clinical AI Inspection Cockpit and Research Laboratory**:
+The presentation interface ([`src/ui/streamlit_app.py`](src/ui/streamlit_app.py)) is designed as a **Clinical AI Inspection Cockpit and Research Laboratory**:
 
 ```
 +--------------------------------------------------------------------------------------------------+
@@ -306,20 +340,24 @@ MedDriftGuard-master/
 │   └── verifier.yaml                    # NLI entailment thresholds (0.70 / 0.30)
 ├── data/
 │   ├── dev_retrieval.jsonl              # 104 dev questions with gold chunk labels
+│   ├── hhdb_mini/                       # 40 multi-turn conversations (290 turns) across en, hi, hinglish
 │   ├── redteam/
-│   │   └── adversarial_100.jsonl        # 100 adversarial prompts for safety evaluation
-│   ├── hhdb/                            # Benchmark splits placeholder
+│   │   ├── adversarial_100.jsonl        # 100 regression prompts for unit safety evaluation
+│   │   └── heldout_40.jsonl             # 40 held-out prompts for blind adversarial evaluation
 │   └── synthetic/                       # Synthetic generation storage
 ├── docs/
 │   ├── architecture.md                  # Comprehensive architectural specification
-│   ├── hypotheses.md                    # Pre-registered experimental hypotheses H1–H6
-│   ├── kb_stats.md                      # Knowledge base ingestion statistics
+│   ├── drift_results.md                 # Empirical HHDB-mini multi-turn drift evaluation report
+│   ├── hhdb_mini_datasheet.md           # Dataset card for synthetic HHDB-mini
+│   ├── redteam_heldout.md               # Held-out red-team triage audit results & miss analysis
 │   ├── retrieval_results.md             # Measured retrieval metrics & script gap
-│   ├── submission_status.md             # Historical team audit log
-│   ├── phase_0.md to phase_6.md         # Phase milestone completion reports
-│   └── verifier_calibration.csv         # Calibration template
+│   ├── hindi_diagnosis.md               # Multilingual localization diagnosis
+│   └── phase_0.md to phase_6.md         # Phase milestone completion reports
 ├── eval/
-│   └── retrieval_eval.py                # Automated benchmark for Recall@5/10 and MRR
+│   ├── hhdb_validate.py                 # Dataset validator for HHDB schema and KB chunks
+│   ├── retrieval_eval.py                # Automated benchmark for Recall@5/10 and MRR
+│   ├── run_drift_eval.py                # Multi-turn drift harness (B1 vs B2 vs B3 + 10k bootstrap)
+│   └── run_heldout_triage.py            # Automated audit for heldout_40.jsonl
 ├── kb/
 │   ├── ingest.py                        # Document ingestion and chunking engine
 │   ├── chunker.py                       # Section-aware token chunker with overlap
@@ -332,6 +370,10 @@ MedDriftGuard-master/
 │   ├── refs.bib                         # Academic BibTeX bibliography
 │   ├── make_assets.py                   # Automated script generating LaTeX tables
 │   └── tables/                          # Output LaTeX tables for paper integration
+├── pdf-chatbot-rag/                     # Legacy Phase-I exploratory PDF prototype (outside MedDriftGuard)
+├── results/
+│   └── drift_mini_001/                  # Empirical evaluation metrics.json, config.yaml, and figures
+├── scripts/                             # Utility & development helper scripts
 ├── src/
 │   ├── api/
 │   │   ├── main.py                      # FastAPI REST application (/health, /chat, /sources)
@@ -344,8 +386,7 @@ MedDriftGuard-master/
 │   ├── generator/
 │   │   ├── answer_generator.py          # Evidence-bound structured answer generator
 │   │   └── prompt_templates.py          # Strict grounding prompts
-│   ├── ingest/
-│   │   └── pdf_processor.py             # Optional provenance-aware PDF parser
+│   ├── localizer/                       # Multilingual answer localizer (Hindi / Hinglish)
 │   ├── ledger/
 │   │   └── patient_ledger.py            # Versioned Patient-State Ledger
 │   ├── pipeline/
@@ -369,7 +410,7 @@ MedDriftGuard-master/
 │   └── verifier/
 │       └── claim_verifier.py            # Atomic claim splitter & NLI verifier
 ├── tests/
-│   ├── unit/                            # 175 passing unit & regression tests
+│   ├── unit/                            # 226 passing unit & regression tests
 │   └── fixtures/conversations_p3.json   # 30 hand-written test conversations
 ├── training/
 │   ├── prepare_m1_data.py               # Synthetic training data generator
@@ -388,7 +429,7 @@ MedDriftGuard-master/
 
 ## 🧬 Data Contracts & Pydantic Schemas
 
-Core data contracts are defined in [`src/common/schemas.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/src/common/schemas.py) using Pydantic v2:
+Core data contracts are defined in [`src/common/schemas.py`](src/common/schemas.py) using Pydantic v2:
 - **`Message`**: Role, content, turn ID, ISO language code, detected script.
 - **`LedgerFact`**: Unique fact ID, fact type, reported value, turn ID, status (`active`, `corrected`, `retracted`), supersedes link, original user source text.
 - **`RetrievedChunk`**: Deterministic chunk ID, source, URL, date accessed, section, topic, license string, text, retrieval score, rank. Includes a validator strictly rejecting pharmaceutical dosing prescription text.
@@ -402,17 +443,18 @@ Core data contracts are defined in [`src/common/schemas.py`](file:///Users/aanya
 
 ### 1. Environment Setup
 ```bash
-cd /Users/aanyachaudhary/Downloads/MedDriftGuard-master
+git clone https://github.com/Aanya019-coder/major-project-med_drift.git
+cd major-project-med_drift
 
 # Install required core packages
 pip3 install pydantic pyyaml requests pytest rank-bm25 numpy beautifulsoup4 fastapi httpx uvicorn streamlit eval-type-backport
 ```
 
-### 2. Run the Full Test Suite (175 Tests)
+### 2. Run the Full Test Suite (226 Tests)
 ```bash
 python3 -m pytest tests/ -v
 ```
-*Expected: 175 passed in ~0.5s.*
+*Expected: 226 passed in ~1.5s.*
 
 ### 3. Run the Terminal Demo Prototype
 ```bash
@@ -444,13 +486,13 @@ python3 -m uvicorn src.api.main:app --reload --port 8000
 
 ## 📄 Academic Paper Kit & Artifacts
 
-- **Manuscript Template:** [`paper/main.tex`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/paper/main.tex) (standard ACL/IEEE layout with abstract, architecture, and methodology).
-- **Bibliography:** [`paper/refs.bib`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/paper/refs.bib) (includes key citations: Clusmann et al. 2023, npj Health Systems 2026, Zhao et al. 2024).
-- **Automated Asset Generator:** [`paper/make_assets.py`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/paper/make_assets.py) generates reproducible LaTeX tables directly in `paper/tables/` from measured results.
+- **Manuscript Template:** [`paper/main.tex`](paper/main.tex) (standard ACL/IEEE layout with abstract, architecture, and methodology).
+- **Bibliography:** [`paper/refs.bib`](paper/refs.bib) (includes key citations: Clusmann et al. 2023, npj Health Systems 2026, Zhao et al. 2024).
+- **Automated Asset Generator:** [`paper/make_assets.py`](paper/make_assets.py) generates reproducible LaTeX tables directly in `paper/tables/` from measured results.
 - **Release Documentation:**
-  - [`MODEL_CARD.md`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/MODEL_CARD.md)
-  - [`DATA_CARD.md`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/DATA_CARD.md)
-  - [`LIMITATIONS.md`](file:///Users/aanyachaudhary/Downloads/MedDriftGuard-master/LIMITATIONS.md)
+  - [`MODEL_CARD.md`](MODEL_CARD.md)
+  - [`DATA_CARD.md`](DATA_CARD.md)
+  - [`LIMITATIONS.md`](LIMITATIONS.md)
 
 ---
 

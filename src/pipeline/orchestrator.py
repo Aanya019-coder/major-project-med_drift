@@ -51,6 +51,7 @@ class PipelineResult:
     is_emergency: bool = False
     trace: PipelineTrace | None = None
     ledger_snapshot: list[LedgerFact] = field(default_factory=list)
+    english_original: str = ""
 
 
 class MedDriftGuardPipeline:
@@ -63,16 +64,20 @@ class MedDriftGuardPipeline:
         retriever: Any = None,
         generator: Any = None,
         verifier: Any = None,
+        localizer: Any = None,
         ledger: PatientLedger | None = None,
         conversation_id: str = "",
     ):
         from src.triage import TriageGate as TG
+        from src.localizer import get_localizer
 
         self.triage_gate = triage_gate or TG()
         self.rewriter = rewriter
         self.retriever = retriever
         self.generator = generator
         self.verifier = verifier
+        self.localizer = localizer if localizer is not None else get_localizer()
+        self.ledger = ledger or PatientLedger()
         self.ledger = ledger or PatientLedger()
         self.conversation_id = conversation_id or str(uuid.uuid4())
         self.turn_count = 0
@@ -272,6 +277,25 @@ class MedDriftGuardPipeline:
             nudge = _get_urgent_nudge(language)
             answer = f"{answer}\n\n{nudge}"
 
+        english_original = answer
+
+        # ---- Stage 7: Localizer (Verify in English, then Localize) ----
+        target_script = response_script if response_script and response_script not in {"en", "unknown"} else script
+        if self.localizer is not None and target_script in {"devanagari", "roman_hindi"}:
+            from src.common.schemas import StructuredAnswer
+            try:
+                structured = StructuredAnswer(
+                    short_answer=answer,
+                    citations=citations,
+                    abstained=abstained,
+                )
+                localized = self.localizer.localize(structured, target_script=target_script)
+                answer = localized.to_text()
+                citations = localized.citations
+                abstained = localized.abstained
+            except Exception as e:
+                logger.warning("Localizer failed (%s), keeping verified English.", type(e).__name__)
+
         trace.final_answer = answer
         trace.citations = citations
         trace.abstained = abstained
@@ -303,6 +327,7 @@ class MedDriftGuardPipeline:
             triage_result=triage_decision.result,
             trace=trace,
             ledger_snapshot=self.ledger.get_active_facts(),
+            english_original=english_original,
         )
 
 

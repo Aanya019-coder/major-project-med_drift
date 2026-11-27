@@ -24,3 +24,14 @@ embeddings:
 reranker:
   name: "BAAI/bge-reranker-large"
   device: "cpu"
+
+localizer:
+  provider: "ollama"  # "ollama", "api", or "offline"
+  model_name: "Qwen/Qwen2.5-3B-Instruct"
+  base_url: "http://127.0.0.1:11434"
+  timeout: 30.0
+  temperature: 0.1
+  offline_fallback: true
+  back_translation:
+    enabled: false
+    similarity_threshold: 0.75

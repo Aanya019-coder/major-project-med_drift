@@ -1,0 +1,35 @@
+# Devanagari Hindi fixed strings
+# Every Hindi string is marked with # TODO-REVIEW for human clinician/native speaker review
+
+disclaimer: "यह सामान्य स्वास्थ्य जानकारी है, निदान नहीं।" # TODO-REVIEW: Hindi disclaimer
+
+sections:
+  short_answer: "संक्षिप्त सारांश" # TODO-REVIEW: Short answer header
+  general_information: "सामान्य स्वास्थ्य जानकारी" # TODO-REVIEW: General info header
+  self_care: "घरेलू देखभाल और प्राथमिक उपाय" # TODO-REVIEW: Self-care header
+  when_to_see_doctor: "डॉक्टर से कब परामर्श लें" # TODO-REVIEW: When to see doctor header
+
+lead_in:
+  when_to_see_doctor: "निम्नलिखित परिस्थितियों में तुरंत किसी डॉक्टर या स्वास्थ्य विशेषज्ञ से संपर्क करें:" # TODO-REVIEW: Doctor lead-in
+  urgent_nudge: "यदि लक्षण लगातार बने रहते हैं, तो 24 घंटे के भीतर डॉक्टर से परामर्श लें।" # TODO-REVIEW: Urgent nudge
+  fallback_notice: "उद्धृत जानकारी का मूल स्रोत अंग्रेज़ी में है:" # TODO-REVIEW: English fallback notice
+
+abstention:
+  insufficient_evidence: "उपलब्ध प्रमाणित स्रोतों में इसका सुरक्षित उत्तर देने के लिए पर्याप्त जानकारी उपलब्ध नहीं है। कृपया किसी डॉक्टर या फार्मासिस्ट से परामर्श लें।" # TODO-REVIEW: Insufficient evidence abstention
+  out_of_scope: "उपलब्ध स्रोतों में इस प्रश्न का सुरक्षित उत्तर देने के लिए प्रासंगिक प्रमाण नहीं मिला। कृपया किसी सामान्य स्वास्थ्य विषय के बारे में पूछें या चिकित्सक से सलाह लें।" # TODO-REVIEW: Out of scope abstention
+  clarify: "कृपया स्वास्थ्य विषय या लक्षण के बारे में स्पष्ट प्रश्न लिखें ताकि सही जानकारी खोजी जा सके।" # TODO-REVIEW: Clarification prompt
+  greeting: "नमस्कार — मैं अंग्रेज़ी, हिन्दी या Hinglish में सामान्य स्वास्थ्य जानकारी समझने में मदद कर सकता हूँ। कृपया अपना लक्षण या स्वास्थ्य विषय बताइए।" # TODO-REVIEW: Greeting text
+
+emergency:
+  general: "यह स्थिति गंभीर हो सकती है। कृपया तुरंत 112 (या भारत में एम्बुलेंस 108) पर कॉल करें अथवा नजदीकी अस्पताल के आपातकालीन विभाग में जाएं। मैं आपातकालीन स्थिति का मूल्यांकन नहीं कर सकता।" # TODO-REVIEW: General emergency alert
+  self_harm: "आप अकेले नहीं हैं। कृपया तुरंत किसी भरोसेमंद व्यक्ति से बात करें या राष्ट्रीय टेली-मानस हेल्पलाइन 14416 अथवा आपातकालीन 112 पर संपर्क करें।" # TODO-REVIEW: Mental health self-harm alert
+  numbers:
+    all_emergencies: "112"
+    ambulance: "108"
+    mental_health: "14416 (टेली-मानस)" # TODO-REVIEW: Tele-MANAS label
+
+ui:
+  show_english: "मूल अंग्रेज़ी उत्तर देखें (सत्यापित साक्ष्य)" # TODO-REVIEW: UI show English label
+  status_online: "स्थिति: सक्रिय (ऑनलाइन)" # TODO-REVIEW: UI status
+  patient_query: "मरीज़ का प्रश्न" # TODO-REVIEW: UI query label
+  verified_sources: "सत्यापित प्रमाण स्रोत" # TODO-REVIEW: UI sources label
