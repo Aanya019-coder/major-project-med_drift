@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: meddriftguard
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: MEDDRIFTGUARD_ENABLE_FASTEMBED
+        value: "false"
