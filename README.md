@@ -57,6 +57,18 @@ Evaluates 4 comparative system configurations (**B0**: Plain LLM, **B1**: Standa
 
 ## 📐 End-to-End System Architecture
 
+### Visual Architectural Blueprint
+<p align="center">
+  <img src="image1.png" alt="MedDriftGuard System Architecture Blueprint" width="850"/>
+</p>
+
+### Clinical Decoupled Schema & Pipeline Architecture
+<p align="center">
+  <img src="image3.png" alt="MedDriftGuard Decoupled Memory & Verification Architecture" width="850"/>
+</p>
+
+### Architectural Flowchart (Mermaid)
+
 ```mermaid
 flowchart TD
     classDef emergency fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c;

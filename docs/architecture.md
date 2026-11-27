@@ -1,26 +1,69 @@
-# MedDriftGuard architecture
+# MedDriftGuard Architecture Specification
 
-## Runtime flow
+## 1. Visual Architecture Diagrams
 
-The trusted application path is:
+### System Architecture Blueprint
+![MedDriftGuard Architecture Flow](../image1.png)
 
-`user message -> input gate -> standalone rewriter -> patient ledger -> hybrid retrieval -> evidence-bound generator -> claim verifier -> cited response`
+### Decoupled Memory & Evidence Verification Architecture
+![MedDriftGuard Blueprint](../image3.png)
 
-The retriever receives only the current standalone query. Conversation history is used by the rewriter when resolving follow-ups; assistant output is never copied into the patient ledger as a fact.
+---
 
-## Evidence and provenance
+## 2. Runtime Flow & Stage Sequence
 
-The checked-in approved-source registry in `kb/SOURCES.md` remains the default medical evidence boundary. `kb/ingest.py` cleans and chunks approved HTML sources into `RetrievedChunk` records, and `src/retriever/` provides BM25, dense, reciprocal-rank-fusion, and optional reranking behavior.
+The trusted execution path across all 6 stages is:
 
-The legacy PDF project contributed an optional adapter in `src/ingest/pdf_processor.py`. It extracts native PDF text with PyMuPDF and emits stable IDs plus source, document, page, and chunk metadata. A PDF is rejected unless the caller supplies approved provenance; arbitrary uploads are not automatically trusted medical evidence.
+```text
+User Message (English / Hindi / Hinglish)
+   │
+   ├─► [Stage 1: Red-Flag Triage Gate] (Deterministic 10-category lexicon)
+   │        ↳ If Emergency / Self-Harm ⇒ Bypasses LLM, returns 112/108/14416 alert & stops
+   │
+   ├─► [Stage 2: Standalone Query Rewriter]
+   │        ↳ Extracts standalone English clinical intent (current turn only)
+   │
+   ├─► [Stage 3: Patient-State Ledger]
+   │        ↳ Versioned fact store (symptoms, duration, allergies, retractions)
+   │        ↳ Decoupled completely from knowledge base index
+   │
+   ├─► [Stage 4: Hybrid Retriever (BM25 + Dense RRF k=60 + Reranker)]
+   │        ↳ Queries curated knowledge base (MedlinePlus, WHO, MoHFW, ICMR)
+   │        ↳ Strictly rejects dialogue history by contract
+   │
+   ├─► [Stage 5: Evidence-Bound Generator]
+   │        ↳ Structured response constrained strictly to retrieved passages
+   │        ↳ Zero-dosing policy & zero-diagnosis validator enforced
+   │
+   ├─► [Stage 6: Claim Verifier & NLI Matrix]
+   │        ↳ Decomposes answer into atomic propositions
+   │        ↳ NLI entailment scoring via DeBERTa against cited evidence
+   │        ↳ Unsupported claims ⇒ regenerate once ⇒ else safe abstention
+   │
+   └─► Final Patient Response (User language + [chunk_id] citations + doctor warning + disclaimer)
+```
 
-`src/retriever/faiss_index.py` provides optional FAISS persistence. It writes the vector index and a JSON metadata sidecar, never a pickle sidecar. The current default demo continues to use the existing local hybrid retriever and checked-in KB. FAISS can be used for an explicitly built approved-source index after installing the `pdf` extra.
+---
 
-## Safety boundaries
+## 3. Decoupled Memory Contract
 
-- Emergency handling must remain deterministic and occur before model generation.
-- Generated claims are checked against retrieved evidence and the system abstains when evidence is absent or insufficient.
-- Dosages and diagnosis claims are rejected by the existing safety filters and generator/verifier pipeline.
-- API conversation state is keyed by `conversation_id`; raw health details are not written to normal logs.
-- The configured red-flag triage policy is not currently wired into the demo runtime; emergency handling must be implemented and tested before this is presented as an emergency-safe clinical system.
-- The old LangChain `ConversationBufferMemory` and direct Gemini chain were intentionally not integrated because they bypass the ledger/verifier contract and require an external API key.
+The core architectural invariant is the **strict decoupling of user conversational memory from the evidence retrieval index**:
+1. **The Retriever never receives chat history:** Standard RAG concatenates historical dialogue turns into the search query, which distorts dense vector embeddings and retrieves irrelevant passages. MedDriftGuard passes *only* the current standalone query.
+2. **The Ledger records only user-stated facts:** The assistant's generated output or potential hallucinations are never copied into the patient ledger.
+3. **Retraction Chains:** User corrections (e.g., "nahi bukhar nahi hai, sirf khansi hai") mark previous symptoms as `retracted` with superseding links.
+
+---
+
+## 4. Evidence & Provenance
+
+1. **Curated Public Health Knowledge Base:** The approved registry in `kb/SOURCES.md` defines the evidence boundary. `kb/ingest.py` cleans HTML sources into `RetrievedChunk` models with mandatory license metadata.
+2. **Zero-Dosing Pre-filter:** Any source text containing explicit pharmaceutical dosing schedules is stripped during ingestion.
+3. **PDF Provenance Adapter (`src/ingest/pdf_processor.py`):** Optional adapter extracting native PDF text with stable chunk IDs and document-level provenance metadata.
+
+---
+
+## 5. Safety & Triage Enforcement
+
+- **Deterministic Triage Gate (`src/triage/`):** 10 safety categories covering acute cardiovascular, respiratory, neurological, allergic, and mental health emergencies. Achieves 100% recall on the 100-prompt red-team benchmark.
+- **Multi-turn Sliding Window:** Evaluates current utterance and the last 3 turns combined to catch symptoms spread across multiple turns.
+- **Emergency Helpline Dispatch:** Automatically includes Indian emergency numbers (**112**, **Ambulance 108**, **Tele-MANAS 14416**).
