@@ -30,15 +30,15 @@
   :root {
     --bg: #000000;
     --section: #1c1c1e;
-    --surface: #121214;
+    --surface: #242426;
     --text: #f5f5f7;
-    --secondary: #86868b;
+    --secondary: #a1a1a6;
     --border: #38383a;
     --line: #2c2c2e;
     --accent: #2997ff;
     --accent-soft: rgba(41, 151, 255, 0.15);
     --danger: #ff453a;
-    --danger-soft: rgba(255, 69, 58, 0.15);
+    --danger-soft: rgba(255, 69, 58, 0.18);
     --success: #30d158;
     --success-soft: rgba(48, 209, 88, 0.15);
     --shadow: rgba(0, 0, 0, 0.4);
@@ -47,11 +47,178 @@
 }
 
 /* Global Typography & Centered Container */
-html, body, [class*="st-"] {
+html, body, .stApp, [data-testid="stAppViewContainer"], .main {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Noto Sans Devanagari", "Segoe UI", sans-serif;
-  color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure all typography is strictly contrasting */
+p, span, div, h1, h2, h3, h4, h5, h6, label, li {
+  color: var(--text);
+}
+
+/* Streamlit Markdown Container Text Color */
+[data-testid="stMarkdownContainer"] > p,
+[data-testid="stMarkdownContainer"] > div,
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3 {
+  color: var(--text) !important;
+}
+
+/* Buttons (Prompt Chips, General Buttons) */
+.stButton > button,
+button[kind="secondary"],
+button[data-testid="baseButton-secondary"] {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 500 !important;
+  padding: 0.5rem 1rem !important;
+  min-height: 44px !important;
+}
+
+.stButton > button *,
+button[kind="secondary"] *,
+button[data-testid="baseButton-secondary"] * {
+  color: var(--text) !important;
+}
+
+.stButton > button:hover,
+button[kind="secondary"]:hover,
+button[data-testid="baseButton-secondary"]:hover {
+  background-color: var(--section) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 2px 8px var(--shadow-hover) !important;
+}
+
+.stButton > button:hover *,
+button[kind="secondary"]:hover *,
+button[data-testid="baseButton-secondary"]:hover * {
+  color: var(--accent) !important;
+}
+
+/* Streamlit 1.50 Segmented Control & Pills */
+div.stButtonGroup,
+[data-testid="stButtonGroup"] {
+  background-color: transparent !important;
+}
+
+div.stButtonGroup button,
+button[data-testid="stBaseButton-segmented_control"],
+button[data-testid="stBaseButton-pills"],
+button[kind="segmented_control"],
+button[kind="pills"] {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 500 !important;
+  min-height: 38px !important;
+}
+
+div.stButtonGroup button *,
+button[data-testid="stBaseButton-segmented_control"] *,
+button[data-testid="stBaseButton-pills"] *,
+button[kind="segmented_control"] *,
+button[kind="pills"] * {
+  color: var(--text) !important;
+}
+
+div.stButtonGroup button:hover,
+button[data-testid="stBaseButton-segmented_control"]:hover,
+button[data-testid="stBaseButton-pills"]:hover {
+  background-color: var(--section) !important;
+  border-color: var(--accent) !important;
+}
+
+div.stButtonGroup button:hover *,
+button[data-testid="stBaseButton-segmented_control"]:hover *,
+button[data-testid="stBaseButton-pills"]:hover * {
+  color: var(--accent) !important;
+}
+
+/* Active / Selected Segmented Control & Pills */
+div.stButtonGroup button[data-testid="stBaseButton-segmented_controlActive"],
+div.stButtonGroup button[data-testid="stBaseButton-pillsActive"],
+div.stButtonGroup button[kind="segmented_controlActive"],
+div.stButtonGroup button[kind="pillsActive"],
+button[data-testid="stBaseButton-segmented_controlActive"],
+button[data-testid="stBaseButton-pillsActive"],
+button[kind="segmented_controlActive"],
+button[kind="pillsActive"] {
+  background-color: var(--accent) !important;
+  color: #ffffff !important;
+  border-color: var(--accent) !important;
+}
+
+div.stButtonGroup button[data-testid="stBaseButton-segmented_controlActive"] *,
+div.stButtonGroup button[data-testid="stBaseButton-pillsActive"] *,
+div.stButtonGroup button[kind="segmented_controlActive"] *,
+div.stButtonGroup button[kind="pillsActive"] *,
+button[data-testid="stBaseButton-segmented_controlActive"] *,
+button[data-testid="stBaseButton-pillsActive"] *,
+button[kind="segmented_controlActive"] *,
+button[kind="pillsActive"] * {
+  color: #ffffff !important;
+}
+
+/* Chat Input Styling */
+[data-testid="stChatInput"] {
+  background-color: var(--surface) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: 0 2px 12px var(--shadow) !important;
+}
+
+[data-testid="stChatInput"]:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+
+[data-testid="stChatInput"] textarea {
+  color: var(--text) !important;
+  background-color: transparent !important;
+  font-size: 1rem !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+  color: var(--secondary) !important;
+}
+
+/* Expander Styling */
+[data-testid="stExpander"] {
+  background-color: var(--section) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-subtle) !important;
+  margin-bottom: 0.75rem !important;
+}
+
+[data-testid="stExpander"] summary {
+  color: var(--text) !important;
+  font-weight: 600 !important;
+  padding: 0.75rem 1rem !important;
+}
+
+[data-testid="stExpander"] summary * {
+  color: var(--text) !important;
+}
+
+[data-testid="stExpander"] summary:hover,
+[data-testid="stExpander"] summary:hover * {
+  color: var(--accent) !important;
+}
+
+[data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+  background-color: var(--surface) !important;
+  border-top: 1px solid var(--line) !important;
+  padding: 1rem !important;
+  border-bottom-left-radius: var(--radius-subtle) !important;
+  border-bottom-right-radius: var(--radius-subtle) !important;
 }
 
 /* Centered 840px Layout */
