@@ -1,25 +1,28 @@
 /* ==========================================================================
-   MedDriftGuard Calm Apple-Inspired Design System
+   MedDriftGuard Calm Apple-Inspired Design System (Ultra-Readable Edition)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
 
 :root {
   --bg: #ffffff;
-  --section: #f5f5f7;
+  --section: #f4f4f6;
   --surface: #ffffff;
-  --text: #1d1d1f;
-  --secondary: #6e6e73;
-  --border: #d2d2d7;
-  --line: #e5e5ea;
-  --accent: #0071e3;
-  --accent-soft: rgba(0, 113, 227, 0.08);
+  --text: #000000;
+  --secondary: #3a3a3c;
+  --border: #c7c7cc;
+  --line: #d1d1d6;
+  --accent: #0066cc;
+  --accent-soft: rgba(0, 102, 204, 0.12);
   --danger: #d70015;
   --danger-soft: rgba(215, 0, 21, 0.08);
   --success: #1d8348;
-  --success-soft: rgba(29, 131, 72, 0.08);
-  --shadow: rgba(0, 0, 0, 0.04);
-  --shadow-hover: rgba(0, 0, 0, 0.08);
+  --success-soft: rgba(29, 131, 72, 0.10);
+  --shadow: rgba(0, 0, 0, 0.06);
+  --shadow-hover: rgba(0, 0, 0, 0.12);
+  --code-bg: #e5e5ea;
+  --code-text: #000000;
+  --code-border: #c7c7cc;
   --radius-card: 20px;
   --radius-pill: 9999px;
   --radius-subtle: 12px;
@@ -30,19 +33,22 @@
   :root {
     --bg: #000000;
     --section: #1c1c1e;
-    --surface: #242426;
-    --text: #f5f5f7;
-    --secondary: #a1a1a6;
-    --border: #38383a;
-    --line: #2c2c2e;
-    --accent: #2997ff;
-    --accent-soft: rgba(41, 151, 255, 0.15);
+    --surface: #2c2c2e;
+    --text: #ffffff;
+    --secondary: #e5e5ea;
+    --border: #48484a;
+    --line: #38383a;
+    --accent: #0071e3;
+    --accent-soft: rgba(0, 113, 227, 0.25);
     --danger: #ff453a;
-    --danger-soft: rgba(255, 69, 58, 0.18);
-    --success: #30d158;
-    --success-soft: rgba(48, 209, 88, 0.15);
-    --shadow: rgba(0, 0, 0, 0.4);
-    --shadow-hover: rgba(0, 0, 0, 0.6);
+    --danger-soft: rgba(255, 69, 58, 0.20);
+    --success: #32d74b;
+    --success-soft: rgba(50, 215, 75, 0.18);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --shadow-hover: rgba(0, 0, 0, 0.7);
+    --code-bg: #38383a;
+    --code-text: #ffffff;
+    --code-border: #48484a;
   }
 }
 
@@ -55,18 +61,50 @@ html, body, .stApp, [data-testid="stAppViewContainer"], .main {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ensure all typography is strictly contrasting */
-p, span, div, h1, h2, h3, h4, h5, h6, label, li {
+/* Base Headings & Paragraphs */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text) !important;
+  font-weight: 700 !important;
+}
+
+.main p, .main li, .main label {
   color: var(--text);
 }
 
 /* Streamlit Markdown Container Text Color */
-[data-testid="stMarkdownContainer"] > p,
-[data-testid="stMarkdownContainer"] > div,
-[data-testid="stMarkdownContainer"] h1,
-[data-testid="stMarkdownContainer"] h2,
-[data-testid="stMarkdownContainer"] h3 {
+[data-testid="stMarkdownContainer"] p {
   color: var(--text) !important;
+  line-height: 1.6 !important;
+}
+
+[data-testid="stMarkdownContainer"] strong,
+[data-testid="stMarkdownContainer"] b {
+  color: var(--text) !important;
+  font-weight: 700 !important;
+}
+
+/* Code & Chunk Tags */
+code {
+  background-color: var(--code-bg) !important;
+  color: var(--code-text) !important;
+  border: 1px solid var(--code-border) !important;
+  padding: 0.18rem 0.45rem !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 0.88em !important;
+  font-family: "SF Mono", Menlo, Consolas, Monaco, monospace !important;
+}
+
+pre {
+  background-color: var(--section) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-subtle) !important;
+  padding: 1rem !important;
+}
+
+pre code {
+  background: transparent !important;
+  border: none !important;
 }
 
 /* Buttons (Prompt Chips, General Buttons) */
@@ -75,10 +113,10 @@ button[kind="secondary"],
 button[data-testid="baseButton-secondary"] {
   background-color: var(--surface) !important;
   color: var(--text) !important;
-  border: 1px solid var(--border) !important;
+  border: 1.5px solid var(--border) !important;
   border-radius: var(--radius-pill) !important;
-  font-weight: 500 !important;
-  padding: 0.5rem 1rem !important;
+  font-weight: 600 !important;
+  padding: 0.55rem 1.15rem !important;
   min-height: 44px !important;
 }
 
@@ -86,6 +124,7 @@ button[data-testid="baseButton-secondary"] {
 button[kind="secondary"] *,
 button[data-testid="baseButton-secondary"] * {
   color: var(--text) !important;
+  font-weight: 600 !important;
 }
 
 .stButton > button:hover,
@@ -93,7 +132,7 @@ button[kind="secondary"]:hover,
 button[data-testid="baseButton-secondary"]:hover {
   background-color: var(--section) !important;
   border-color: var(--accent) !important;
-  box-shadow: 0 2px 8px var(--shadow-hover) !important;
+  box-shadow: 0 2px 10px var(--shadow-hover) !important;
 }
 
 .stButton > button:hover *,
@@ -115,9 +154,9 @@ button[kind="segmented_control"],
 button[kind="pills"] {
   background-color: var(--surface) !important;
   color: var(--text) !important;
-  border: 1px solid var(--border) !important;
+  border: 1.5px solid var(--border) !important;
   border-radius: var(--radius-pill) !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   min-height: 38px !important;
 }
 
@@ -127,6 +166,7 @@ button[data-testid="stBaseButton-pills"] *,
 button[kind="segmented_control"] *,
 button[kind="pills"] * {
   color: var(--text) !important;
+  font-weight: 600 !important;
 }
 
 div.stButtonGroup button:hover,
@@ -154,6 +194,7 @@ button[kind="pillsActive"] {
   background-color: var(--accent) !important;
   color: #ffffff !important;
   border-color: var(--accent) !important;
+  box-shadow: 0 2px 8px var(--shadow-hover) !important;
 }
 
 div.stButtonGroup button[data-testid="stBaseButton-segmented_controlActive"] *,
@@ -165,6 +206,7 @@ button[data-testid="stBaseButton-pillsActive"] *,
 button[kind="segmented_controlActive"] *,
 button[kind="pillsActive"] * {
   color: #ffffff !important;
+  font-weight: 700 !important;
 }
 
 /* Chat Input Styling */
@@ -172,7 +214,7 @@ button[kind="pillsActive"] * {
   background-color: var(--surface) !important;
   border: 1.5px solid var(--border) !important;
   border-radius: var(--radius-pill) !important;
-  box-shadow: 0 2px 12px var(--shadow) !important;
+  box-shadow: 0 2px 14px var(--shadow) !important;
 }
 
 [data-testid="stChatInput"]:focus-within {
@@ -183,25 +225,43 @@ button[kind="pillsActive"] * {
 [data-testid="stChatInput"] textarea {
   color: var(--text) !important;
   background-color: transparent !important;
-  font-size: 1rem !important;
+  font-size: 1.05rem !important;
 }
 
 [data-testid="stChatInput"] textarea::placeholder {
   color: var(--secondary) !important;
+  opacity: 1 !important;
+}
+
+/* Text Input in Sources */
+[data-testid="stTextInput"] input {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0.65rem 1.25rem !important;
+  font-size: 1rem !important;
+}
+
+[data-testid="stTextInput"] input::placeholder {
+  color: var(--secondary) !important;
+  opacity: 1 !important;
 }
 
 /* Expander Styling */
 [data-testid="stExpander"] {
   background-color: var(--section) !important;
-  border: 1px solid var(--border) !important;
+  border: 1.5px solid var(--border) !important;
   border-radius: var(--radius-subtle) !important;
-  margin-bottom: 0.75rem !important;
+  margin-bottom: 0.85rem !important;
 }
 
 [data-testid="stExpander"] summary {
+  background-color: var(--section) !important;
   color: var(--text) !important;
   font-weight: 600 !important;
-  padding: 0.75rem 1rem !important;
+  padding: 0.85rem 1.15rem !important;
+  border-radius: var(--radius-subtle) !important;
 }
 
 [data-testid="stExpander"] summary * {
@@ -213,12 +273,71 @@ button[kind="pillsActive"] * {
   color: var(--accent) !important;
 }
 
+@media (prefers-color-scheme: dark) {
+  [data-testid="stExpander"] summary:hover,
+  [data-testid="stExpander"] summary:hover * {
+    color: #64b5f6 !important;
+  }
+}
+
 [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
   background-color: var(--surface) !important;
-  border-top: 1px solid var(--line) !important;
-  padding: 1rem !important;
+  border-top: 1px solid var(--border) !important;
+  padding: 1.25rem !important;
   border-bottom-left-radius: var(--radius-subtle) !important;
   border-bottom-right-radius: var(--radius-subtle) !important;
+}
+
+[data-testid="stExpander"] [data-testid="stExpanderDetails"] * {
+  color: var(--text);
+}
+
+/* Metrics in Evidence */
+[data-testid="stMetric"] {
+  background-color: var(--surface) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: var(--radius-card) !important;
+  padding: 1.25rem 1.5rem !important;
+  box-shadow: 0 2px 10px var(--shadow) !important;
+}
+
+[data-testid="stMetricLabel"] p {
+  color: var(--secondary) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+}
+
+[data-testid="stMetricValue"] div {
+  color: var(--text) !important;
+  font-size: 2.1rem !important;
+  font-weight: 700 !important;
+}
+
+[data-testid="stMetricDelta"] {
+  background: var(--section) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0.2rem 0.65rem !important;
+  width: fit-content !important;
+  margin-top: 0.35rem !important;
+}
+
+[data-testid="stMetricDelta"] svg {
+  vertical-align: middle !important;
+}
+
+div[data-testid="stMetricDelta"] > div {
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  color: var(--text) !important;
+}
+
+/* Captions */
+[data-testid="stCaptionContainer"] p,
+[data-testid="stCaptionContainer"] span {
+  color: var(--secondary) !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
 }
 
 /* Centered 840px Layout */
@@ -286,13 +405,13 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid transparent;
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  letter-spacing: 0.02em;
 }
 
 /* Hero Section */
@@ -304,7 +423,7 @@ footer {
 
 .hero-title {
   font-size: clamp(38px, 5.5vw, 54px);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: var(--text);
@@ -317,7 +436,7 @@ footer {
   color: var(--secondary);
   max-width: 580px;
   margin: 0 auto 1.75rem;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 /* Prompt Chips */
@@ -332,11 +451,12 @@ footer {
 /* Consumer Answer Card */
 .answer-card {
   background: var(--section);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-card);
   padding: 1.75rem 2rem;
   margin-bottom: 1.5rem;
   box-shadow: 0 4px 20px var(--shadow);
+  color: var(--text);
 }
 
 .answer-card:hover {
@@ -345,7 +465,7 @@ footer {
 
 .answer-short {
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
   color: var(--text);
   margin-bottom: 1.2rem;
@@ -358,7 +478,7 @@ footer {
 }
 
 .section-title {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -367,7 +487,7 @@ footer {
 }
 
 .section-body {
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   line-height: 1.6;
   color: var(--text);
 }
@@ -377,22 +497,29 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.25rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--accent);
-  border: 1px solid var(--border);
-  margin-right: 0.35rem;
+  border: 1.5px solid var(--border);
+  margin-right: 0.4rem;
   margin-top: 0.4rem;
   text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .citation-chip {
+    color: #64b5f6 !important;
+    border-color: #48484a !important;
+  }
 }
 
 /* Emergency Red Card */
 .emergency-card {
   background: var(--danger-soft);
-  border: 1.5px solid var(--danger);
+  border: 2px solid var(--danger);
   border-radius: var(--radius-card);
   padding: 2.5rem 2rem;
   text-align: center;
@@ -401,18 +528,19 @@ footer {
 
 .emergency-title {
   font-size: 1.85rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--danger);
   letter-spacing: -0.02em;
   margin-bottom: 0.5rem;
 }
 
 .emergency-subtitle {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   line-height: 1.5;
   color: var(--text);
   max-width: 520px;
   margin: 0 auto 1.5rem;
+  font-weight: 500;
 }
 
 .emergency-targets {
@@ -454,11 +582,11 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
+  padding: 0.25rem 0.7rem;
   border-radius: var(--radius-pill);
   background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 0.76rem;
+  border: 1.5px solid var(--border);
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text);
 }
@@ -487,15 +615,16 @@ footer {
 }
 
 .timeline-title {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: var(--text);
 }
 
 .timeline-detail {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--secondary);
   margin-top: 0.15rem;
+  line-height: 1.45;
 }
 
 /* Stat Cards (Evidence Page) */
@@ -508,37 +637,39 @@ footer {
 
 .stat-card {
   background: var(--section);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-card);
   padding: 1.5rem;
   text-align: center;
+  color: var(--text);
 }
 
 .stat-value {
   font-size: 2.25rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text);
   letter-spacing: -0.03em;
   margin-bottom: 0.25rem;
 }
 
 .stat-label {
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: 0.88rem;
+  font-weight: 700;
   color: var(--secondary);
 }
 
 .stat-delta {
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
   margin-top: 0.35rem;
 }
 
 /* Muted Footer */
 .app-footer {
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   color: var(--secondary);
+  font-weight: 500;
   padding: 2.5rem 1rem 1rem;
   border-top: 1px solid var(--line);
   margin-top: 3rem;
