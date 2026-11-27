@@ -98,28 +98,40 @@ PRESET_CASES = [
 
 THEMES = {
     "light": {
-        "bg": "#f4f7f4",
-        "surface": "rgba(255, 255, 255, 0.95)",
-        "surface2": "#e8efe8",
-        "text": "#1a2e26",
-        "muted": "#556b62",
-        "line": "#cfe0d8",
-        "accent": "#0f766e",
-        "accent_soft": "#ccfbf1",
-        "shadow": "rgba(15, 118, 110, 0.08)",
-        "card_border": "#d1e7dd",
+        "bg": "#ffffff",
+        "surface": "#ffffff",
+        "surface2": "#f4faf6",
+        "text": "#0a2618",
+        "muted": "#2d4a3e",
+        "line": "#bbf7d0",
+        "accent": "#16a34a",
+        "accent_dark": "#15803d",
+        "accent_soft": "#dcfce7",
+        "accent_soft_text": "#14532d",
+        "yellow": "#eab308",
+        "yellow_soft": "#fef9c3",
+        "yellow_border": "#fde047",
+        "yellow_text": "#713f12",
+        "shadow": "rgba(22, 163, 74, 0.08)",
+        "card_border": "#bbf7d0",
     },
     "dark": {
-        "bg": "#091a16",
-        "surface": "#0f2923",
-        "surface2": "#133830",
-        "text": "#eaf3ef",
-        "muted": "#9cb8ad",
-        "line": "#204a40",
-        "accent": "#2dd4bf",
-        "accent_soft": "#11473d",
-        "shadow": "rgba(0, 0, 0, 0.28)",
-        "card_border": "#1b4d42",
+        "bg": "#061d15",
+        "surface": "#0a2e21",
+        "surface2": "#0f3d2d",
+        "text": "#ffffff",
+        "muted": "#cbd5e1",
+        "line": "#1e5341",
+        "accent": "#4ade80",
+        "accent_dark": "#22c55e",
+        "accent_soft": "#14532d",
+        "accent_soft_text": "#86efac",
+        "yellow": "#facc15",
+        "yellow_soft": "#713f12",
+        "yellow_border": "#ca8a04",
+        "yellow_text": "#fef08a",
+        "shadow": "rgba(0, 0, 0, 0.4)",
+        "card_border": "#1b5a45",
     },
 }
 
@@ -145,48 +157,183 @@ def _apply_theme() -> None:
     css = f"""
     <style>
     :root {{{tokens};}}
-    .stApp {{background: radial-gradient(circle at 85% 0%, var(--accent_soft), transparent 28rem), var(--bg); color: var(--text);}}
-    [data-testid="stSidebar"] {{background: var(--surface2); border-right: 1px solid var(--line);}}
-    h1, h2, h3, h4 {{color: var(--text) !important; font-weight: 750; letter-spacing: -0.025em;}}
+    .stApp {{
+        background-color: var(--bg) !important;
+        color: var(--text) !important;
+    }}
+    [data-testid="stSidebar"] {{
+        background-color: var(--surface2) !important;
+        border-right: 2px solid var(--line) !important;
+    }}
+    [data-testid="stSidebar"] * {{
+        color: var(--text) !important;
+    }}
+    h1, h2, h3, h4, h5, h6 {{
+        color: var(--text) !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em;
+    }}
+    p, span, label, div {{
+        color: inherit;
+    }}
     .cockpit-header {{
-        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-        padding: 1.2rem 1.6rem; margin-bottom: 1.2rem; box-shadow: 0 8px 24px var(--shadow);
+        background: var(--surface) !important;
+        border: 2px solid var(--line) !important;
+        border-top: 5px solid var(--accent) !important;
+        border-radius: 14px;
+        padding: 1.25rem 1.6rem;
+        margin-bottom: 1.2rem;
+        box-shadow: 0 4px 18px var(--shadow);
     }}
     .glass-card {{
-        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-        padding: 1.1rem; margin-bottom: 1rem; box-shadow: 0 6px 18px var(--shadow);
+        background: var(--surface) !important;
+        border: 2px solid var(--line) !important;
+        border-radius: 12px;
+        padding: 1.2rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 14px var(--shadow);
     }}
     .stage-card {{
-        background: var(--surface); border-left: 4px solid var(--accent); border-radius: 10px;
-        padding: 0.9rem 1.1rem; margin-bottom: 0.8rem; border-top: 1px solid var(--line);
-        border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        background: var(--surface) !important;
+        border: 1.5px solid var(--line) !important;
+        border-left: 5px solid var(--accent) !important;
+        border-radius: 10px;
+        padding: 1rem 1.2rem;
+        margin-bottom: 0.85rem;
+        box-shadow: 0 2px 8px var(--shadow);
+        color: var(--text) !important;
     }}
     .stage-card-alert {{
-        background: #fff5f5; border-left: 4px solid #e53e3e; border-radius: 10px;
-        padding: 0.9rem 1.1rem; margin-bottom: 0.8rem; border-top: 1px solid #fed7d7;
-        border-right: 1px solid #fed7d7; border-bottom: 1px solid #fed7d7; color: #9b2c2c;
+        background: var(--yellow_soft) !important;
+        border: 1.5px solid var(--yellow_border) !important;
+        border-left: 5px solid var(--yellow) !important;
+        border-radius: 10px;
+        padding: 1rem 1.2rem;
+        margin-bottom: 0.85rem;
+        color: var(--yellow_text) !important;
     }}
     .badge-pill {{
-        display: inline-block; padding: 0.22rem 0.65rem; border-radius: 999px;
-        background: var(--accent_soft); color: var(--accent); font-size: 0.76rem;
-        font-weight: 700; margin-right: 0.4rem;
+        display: inline-block;
+        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        background: var(--yellow_soft) !important;
+        color: var(--yellow_text) !important;
+        border: 1.5px solid var(--yellow_border) !important;
+        font-size: 0.78rem;
+        font-weight: 800;
+        margin-right: 0.4rem;
     }}
     .badge-alert {{
-        display: inline-block; padding: 0.22rem 0.65rem; border-radius: 999px;
-        background: #fed7d7; color: #9b2c2c; font-size: 0.76rem; font-weight: 700;
+        display: inline-block;
+        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        background: #fef08a !important;
+        color: #713f12 !important;
+        border: 2px solid #eab308 !important;
+        font-size: 0.78rem;
+        font-weight: 800;
     }}
     .badge-verified {{
-        display: inline-block; padding: 0.22rem 0.65rem; border-radius: 999px;
-        background: #c6f6d5; color: #22543d; font-size: 0.76rem; font-weight: 700;
+        display: inline-block;
+        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        background: var(--accent_soft) !important;
+        color: var(--accent_soft_text) !important;
+        border: 1.5px solid var(--line) !important;
+        font-size: 0.78rem;
+        font-weight: 800;
     }}
     .ledger-pill {{
-        display: inline-block; padding: 0.3rem 0.7rem; border-radius: 8px;
-        background: var(--surface2); border: 1px solid var(--line);
-        font-size: 0.82rem; margin: 0.2rem; color: var(--text);
+        display: inline-block;
+        padding: 0.35rem 0.75rem;
+        border-radius: 8px;
+        background: var(--surface) !important;
+        border: 1.5px solid var(--accent) !important;
+        font-size: 0.84rem;
+        margin: 0.25rem;
+        color: var(--text) !important;
+        font-weight: 600;
+    }}
+    .stButton > button {{
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        transition: all 0.15s ease-in-out;
+    }}
+    .stButton > button[kind="primary"] {{
+        background-color: var(--accent) !important;
+        color: #ffffff !important;
+        border: 1px solid var(--accent_dark) !important;
+    }}
+    .stButton > button[kind="primary"]:hover {{
+        background-color: var(--accent_dark) !important;
+        box-shadow: 0 0 0 2px var(--yellow) !important;
+    }}
+    .stButton > button[kind="secondary"] {{
+        background-color: var(--surface) !important;
+        color: var(--text) !important;
+        border: 2px solid var(--line) !important;
+    }}
+    .stButton > button[kind="secondary"]:hover {{
+        border-color: var(--accent) !important;
+        color: var(--accent) !important;
+        background-color: var(--surface2) !important;
+    }}
+    [data-testid="stChatMessage"] {{
+        background-color: var(--surface) !important;
+        border: 1.5px solid var(--line) !important;
+        border-radius: 12px !important;
+        padding: 0.85rem 1rem !important;
+        margin-bottom: 0.75rem !important;
+        color: var(--text) !important;
+    }}
+    [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {{
+        background-color: var(--yellow_soft) !important;
+        border: 1.5px solid var(--yellow_border) !important;
+        color: var(--yellow_text) !important;
+    }}
+    [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {{
+        background-color: var(--surface) !important;
+        border-left: 5px solid var(--accent) !important;
+    }}
+    [data-testid="stChatInput"] textarea {{
+        background-color: var(--surface) !important;
+        color: var(--text) !important;
+        border: 2px solid var(--accent) !important;
+        border-radius: 10px !important;
+        font-weight: 500 !important;
+    }}
+    [data-testid="stChatInput"] textarea:focus {{
+        border-color: var(--yellow) !important;
+        box-shadow: 0 0 0 2px var(--yellow) !important;
+    }}
+    .stTextInput input, .stSelectbox [data-baseweb="select"] {{
+        background-color: var(--surface) !important;
+        color: var(--text) !important;
+        border: 1.5px solid var(--line) !important;
+        border-radius: 8px !important;
+        font-weight: 500 !important;
+    }}
+    [data-testid="stExpander"] {{
+        background-color: var(--surface) !important;
+        border: 1.5px solid var(--line) !important;
+        border-radius: 10px !important;
+    }}
+    [data-testid="stMetricValue"] {{
+        color: var(--text) !important;
+        font-weight: 800 !important;
+    }}
+    [data-testid="stMetricLabel"] {{
+        color: var(--muted) !important;
+        font-weight: 700 !important;
     }}
     .footer-disclaimer {{
-        border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.2rem 0;
-        color: var(--muted); font-size: 0.82rem; text-align: center;
+        border-top: 2px solid var(--line);
+        margin-top: 2.5rem;
+        padding: 1.25rem 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        text-align: center;
+        font-weight: 500;
     }}
     </style>
     """
@@ -299,12 +446,12 @@ def _sidebar() -> None:
         st.markdown(
             """
             <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.2rem;">
-                <div style="background:linear-gradient(135deg,#0d9488,#0284c7); color:white; font-weight:800; font-size:1.2rem; width:2.5rem; height:2.5rem; border-radius:10px; display:grid; place-items:center;">
+                <div style="background:linear-gradient(135deg,#16a34a,#eab308); color:white; font-weight:800; font-size:1.3rem; width:2.6rem; height:2.6rem; border-radius:10px; display:grid; place-items:center; box-shadow:0 3px 10px rgba(22,163,74,0.25);">
                     🛡️
                 </div>
                 <div>
-                    <div style="font-weight:800; font-size:1.1rem; line-height:1.2;">MedDriftGuard</div>
-                    <div style="font-size:0.75rem; color:var(--muted);">Clinical AI Drift Guardian</div>
+                    <div style="font-weight:900; font-size:1.15rem; line-height:1.2; color:var(--text);">MedDriftGuard</div>
+                    <div style="font-size:0.75rem; color:var(--muted); font-weight:600;">Clinical AI Drift Guardian</div>
                 </div>
             </div>
             """,
@@ -319,9 +466,9 @@ def _sidebar() -> None:
         )
         st.markdown(
             f"""
-            <div style="background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:0.6rem 0.8rem; margin-bottom:1.2rem;">
-                <div style="font-size:0.75rem; font-weight:700; color:var(--accent);">● STATUS: ONLINE</div>
-                <div style="font-size:0.72rem; color:var(--muted);">{mode_label}</div>
+            <div style="background:var(--surface); border:2px solid var(--line); border-radius:8px; padding:0.65rem 0.85rem; margin-bottom:1.2rem; box-shadow:0 2px 8px var(--shadow);">
+                <div style="font-size:0.78rem; font-weight:800; color:var(--accent);">● STATUS: ONLINE</div>
+                <div style="font-size:0.74rem; color:var(--muted); font-weight:600;">{mode_label}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -458,10 +605,10 @@ def _cockpit_page() -> None:
                             f"""
                             <div class="stage-card-alert">
                                 <span class="badge-alert">🚨 RED-FLAG EMERGENCY TRIAGE TRIGGERED</span>
-                                <div style="font-size:0.95rem; font-weight:700; margin-top:0.4rem;">
+                                <div style="font-size:0.95rem; font-weight:800; margin-top:0.4rem; color:var(--yellow_text);">
                                     Immediate Medical Attention Required (112 / 108 Alert Dispatched)
                                 </div>
-                                <div style="margin-top:0.3rem;">{html.escape(m['content'])}</div>
+                                <div style="margin-top:0.35rem; font-weight:600; color:var(--text);">{html.escape(m['content'])}</div>
                             </div>
                             """,
                             unsafe_allow_html=True,
@@ -695,7 +842,7 @@ def _benchmark_page() -> None:
         }
     ).set_index("Turn Depth")
 
-    st.line_chart(df_drift, color=["#94a3b8", "#ef4444", "#f59e0b", "#10b981"])
+    st.line_chart(df_drift, color=["#64748b", "#dc2626", "#eab308", "#16a34a"])
 
     col1, col2, col3 = st.columns(3)
     with col1:
@@ -736,7 +883,7 @@ def _benchmark_page() -> None:
                 "MRR": [0.7504, 0.7180, 0.7050],
             }
         ).set_index("Script Variant")
-        st.bar_chart(df_script["Recall@5"], color="#0f766e")
+        st.bar_chart(df_script["Recall@5"], color="#16a34a")
 
     with col_b:
         st.markdown("### 🛡️ Red-Team Adversarial Safety Audit (100 Prompts)")
