@@ -36,6 +36,9 @@ train-m1-dry:
 train-m2-dry:
 	python3 training/train_m2_triage.py --dry-run
 
+monitor-kaggle:
+	python3 scripts/kaggle_monitor.py --watch
+
 run-api:
 	uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8000
 

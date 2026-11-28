@@ -116,7 +116,7 @@ Rules:
 # Check if repo was cloned; if not, clone repo to get evaluation and scripts
 if not os.path.exists("src"):
     print("Cloning MedDriftGuard repository for source modules...")
-    !git clone --depth 1 https://github.com/aanyachaudhary/MedDriftGuard.git repo_clone || true
+    !git clone --depth 1 https://github.com/Aanya019-coder/major-project-med_drift.git repo_clone || true
     if os.path.exists("repo_clone/src"):
         !cp -r repo_clone/src ./src
         !cp -r repo_clone/configs ./configs
@@ -347,7 +347,7 @@ os.makedirs("data/redteam", exist_ok=True)
 os.makedirs("results/train_m2/model", exist_ok=True)
 
 if not os.path.exists("src"):
-    !git clone --depth 1 https://github.com/aanyachaudhary/MedDriftGuard.git repo_clone || true
+    !git clone --depth 1 https://github.com/Aanya019-coder/major-project-med_drift.git repo_clone || true
     if os.path.exists("repo_clone/src"):
         !cp -r repo_clone/src ./src
         !cp -r repo_clone/configs ./configs
