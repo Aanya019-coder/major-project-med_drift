@@ -6,22 +6,25 @@
 
 :root {
   --bg: #ffffff;
-  --section: #f4f4f6;
+  --section: #f4f4f7;
   --surface: #ffffff;
-  --text: #000000;
-  --secondary: #3a3a3c;
+  --text: #0a0a0c;
+  --text-muted: #1c1c1e;
+  --secondary: #2c2c2e;
   --border: #c7c7cc;
   --line: #d1d1d6;
-  --accent: #0066cc;
-  --accent-soft: rgba(0, 102, 204, 0.12);
+  --accent: #0071e3;
+  --accent-soft: rgba(0, 113, 227, 0.12);
   --danger: #d70015;
   --danger-soft: rgba(215, 0, 21, 0.08);
   --success: #1d8348;
   --success-soft: rgba(29, 131, 72, 0.10);
   --shadow: rgba(0, 0, 0, 0.06);
   --shadow-hover: rgba(0, 0, 0, 0.12);
+  --user-bubble-bg: #0071e3;
+  --user-bubble-text: #ffffff;
   --code-bg: #e5e5ea;
-  --code-text: #000000;
+  --code-text: #0a0a0c;
   --code-border: #c7c7cc;
   --radius-card: 20px;
   --radius-pill: 9999px;
@@ -35,6 +38,7 @@
     --section: #1c1c1e;
     --surface: #2c2c2e;
     --text: #ffffff;
+    --text-muted: #f5f5f7;
     --secondary: #e5e5ea;
     --border: #48484a;
     --line: #38383a;
@@ -46,6 +50,8 @@
     --success-soft: rgba(50, 215, 75, 0.18);
     --shadow: rgba(0, 0, 0, 0.5);
     --shadow-hover: rgba(0, 0, 0, 0.7);
+    --user-bubble-bg: #0a84ff;
+    --user-bubble-text: #ffffff;
     --code-bg: #38383a;
     --code-text: #ffffff;
     --code-border: #48484a;
@@ -157,7 +163,7 @@ button[kind="pills"] {
   border: 1.5px solid var(--border) !important;
   border-radius: var(--radius-pill) !important;
   font-weight: 600 !important;
-  min-height: 38px !important;
+  min-height: 40px !important;
 }
 
 div.stButtonGroup button *,
@@ -362,15 +368,28 @@ footer {
   display: none !important;
 }
 
-/* Motion Rules (200ms ease, disabled for prefers-reduced-motion) */
-* {
-  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+/* Smooth Apple-style micro-interactions */
+button,
+a,
+input,
+textarea,
+.answer-card,
+.stat-card,
+.citation-chip,
+.ledger-chip,
+[data-testid="stExpander"],
+[data-testid="stExpander"] summary,
+.emergency-btn,
+.mode-pill {
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -478,18 +497,19 @@ footer {
 }
 
 .section-title {
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--secondary);
-  margin-bottom: 0.4rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
 }
 
 .section-body {
-  font-size: 1.04rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
+  line-height: 1.65;
   color: var(--text);
+  font-weight: 450;
 }
 
 /* Citation Chips */
@@ -621,10 +641,10 @@ footer {
 }
 
 .timeline-detail {
-  font-size: 0.85rem;
-  color: var(--secondary);
-  margin-top: 0.15rem;
-  line-height: 1.45;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  line-height: 1.5;
 }
 
 /* Stat Cards (Evidence Page) */
@@ -653,9 +673,9 @@ footer {
 }
 
 .stat-label {
-  font-size: 0.88rem;
+  font-size: 0.90rem;
   font-weight: 700;
-  color: var(--secondary);
+  color: var(--text-muted);
 }
 
 .stat-delta {
@@ -667,9 +687,9 @@ footer {
 /* Muted Footer */
 .app-footer {
   text-align: center;
-  font-size: 0.85rem;
-  color: var(--secondary);
-  font-weight: 500;
+  font-size: 0.90rem;
+  color: var(--text-muted);
+  font-weight: 600;
   padding: 2.5rem 1rem 1rem;
   border-top: 1px solid var(--line);
   margin-top: 3rem;

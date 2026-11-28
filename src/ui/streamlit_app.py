@@ -376,7 +376,7 @@ def _render_chat_page() -> None:
                 st.session_state.language = selected_lang
 
         # 4 Plain-Word Example Chips
-        st.markdown("<div style='text-align:center; font-size:0.82rem; font-weight:600; color:var(--secondary); margin-top:1.5rem; margin-bottom:0.4rem;'>TRY A VERIFIED EXAMPLE</div>", unsafe_allow_html=True)
+        st.markdown("<div style='text-align:center; font-size:0.85rem; font-weight:700; color:var(--text-muted); letter-spacing:0.04em; margin-top:1.5rem; margin-bottom:0.5rem;'>TRY A VERIFIED EXAMPLE</div>", unsafe_allow_html=True)
         col_c1, col_c2 = st.columns(2)
         for i, chip in enumerate(PRESET_CHIPS):
             target_col = col_c1 if i % 2 == 0 else col_c2
@@ -412,7 +412,7 @@ def _render_chat_page() -> None:
             st.markdown(
                 f"""
                 <div style="display:flex; justify-content:flex-end; margin:1.25rem 0;">
-                    <div style="background:var(--section); border:1px solid var(--border); border-radius:18px 18px 4px 18px; padding:0.85rem 1.25rem; max-width:80%; font-size:1.02rem; line-height:1.5; color:var(--text);" class="{lang_class}">
+                    <div style="background:var(--user-bubble-bg); color:var(--user-bubble-text); border-radius:18px 18px 4px 18px; padding:0.85rem 1.35rem; max-width:80%; font-size:1.05rem; line-height:1.55; font-weight:500; box-shadow:0 1px 4px var(--shadow);" class="{lang_class}">
                         {html.escape(m['content'])}
                     </div>
                 </div>
@@ -508,7 +508,7 @@ def _render_chat_page() -> None:
                     disclaimer_text = parsed["disclaimer"] or "This is general health information, not a medical diagnosis. Consult a licensed physician for personal clinical advice."
                     st.markdown(
                         f"""
-                            <div style="font-size:0.75rem; color:var(--secondary); margin-top:1.1rem; padding-top:0.65rem; border-top:1px dashed var(--line);">
+                            <div style="font-size:0.84rem; line-height:1.55; color:var(--text-muted); font-weight:500; margin-top:1.1rem; padding-top:0.75rem; border-top:1px solid var(--line);">
                                 ℹ️ {html.escape(disclaimer_text)}
                             </div>
                         </div>
@@ -579,7 +579,7 @@ def _render_chat_page() -> None:
         active_facts = ledger.get_active_facts()
         if active_facts:
             st.markdown(
-                "<div style='font-size:0.75rem; font-weight:700; color:var(--secondary); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.25rem;'>Active Patient Memory (Click to Retract)</div>",
+                "<div style='font-size:0.84rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;'>Active Patient Memory (Click to Retract)</div>",
                 unsafe_allow_html=True,
             )
             cols = st.columns(min(len(active_facts), 4))
@@ -607,7 +607,7 @@ def _render_how_it_works_page() -> None:
             <div style="font-size:2.25rem; font-weight:700; letter-spacing:-0.03em; color:var(--text);">
                 Engineered for Clinical Verification
             </div>
-            <div style="font-size:1.05rem; color:var(--secondary); max-width:580px; margin:0.5rem auto 1.5rem;">
+            <div style="font-size:1.08rem; color:var(--text); max-width:620px; margin:0.5rem auto 1.5rem; line-height:1.55;">
                 Why standard multi-turn RAG degrades over time and how MedDriftGuard's decoupled memory keeps hallucination flat.
             </div>
         </div>
@@ -624,17 +624,17 @@ def _render_how_it_works_page() -> None:
         """
         <div class="answer-card" style="margin-top:2rem;">
             <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.4rem; color:var(--text);">1. Decoupled Conversational Memory</h3>
-            <p style="font-size:0.98rem; line-height:1.6; color:var(--secondary);">
+            <p style="font-size:1.02rem; line-height:1.65; color:var(--text);">
                 Standard conversational RAG systems concatenate the full dialogue transcript into retrieval queries. As conversations grow longer, obsolete symptoms, resolved conditions, and casual chit-chat contaminate semantic vectors, causing hallucinations to spike from ~5% to over 40% after 10 dialogue exchanges. MedDriftGuard isolates patient facts in an independent, versioned <b>Patient-State Ledger</b>, allowing the retriever to search strictly on the current turn's standalone intent.
             </p>
 
             <h3 style="font-size:1.25rem; font-weight:700; margin-top:1.5rem; margin-bottom:0.4rem; color:var(--text);">2. Multilingual Hybrid Grounding</h3>
-            <p style="font-size:0.98rem; line-height:1.6; color:var(--secondary);">
+            <p style="font-size:1.02rem; line-height:1.65; color:var(--text);">
                 Patients across India communicate in mixed Roman-script Hindi (<i>Hinglish</i>), Devanagari Hindi, and English. MedDriftGuard normalizes code-mixed vocabulary and applies <b>Reciprocal Rank Fusion (RRF $k=60$)</b> combining dense semantic embeddings with sparse BM25 lexical token search against curated, license-verified public health passages from MedlinePlus, WHO, and MoHFW.
             </p>
 
             <h3 style="font-size:1.25rem; font-weight:700; margin-top:1.5rem; margin-bottom:0.4rem; color:var(--text);">3. Claim-Level NLI Verification Matrix</h3>
-            <p style="font-size:0.98rem; line-height:1.6; color:var(--secondary);">
+            <p style="font-size:1.02rem; line-height:1.65; color:var(--text);">
                 Before any answer is shown, the draft text is decomposed into atomic propositions. Each proposition is independently verified against cited evidence passages using Natural Language Inference (NLI). If any statement is ungrounded or contradictory, the system safely abstains rather than returning fabricated clinical guidance.
             </p>
         </div>
@@ -671,7 +671,7 @@ def _render_evidence_page() -> None:
             <div style="font-size:2.25rem; font-weight:700; letter-spacing:-0.03em; color:var(--text);">
                 Empirical Evaluation & Hallucination Drift Benchmark
             </div>
-            <div style="font-size:1.05rem; color:var(--secondary); max-width:620px; margin:0.5rem auto 1.5rem;">
+            <div style="font-size:1.08rem; color:var(--text); max-width:640px; margin:0.5rem auto 1.5rem; line-height:1.55;">
                 Measured results across 40 scripted multi-turn conversations (290 turns) on HHDB-mini with 10,000 clustered bootstrap resamples.
             </div>
         </div>
@@ -741,7 +741,7 @@ def _render_evidence_page() -> None:
                     "B3: MedDriftGuard": [d["b3_recall"] for d in breakdown],
                 }
             ).set_index("Turn Depth")
-            st.line_chart(df_recall, color=["#d70015", "#eab308", "#1d8348"])
+            st.line_chart(df_recall, color=["#dc2626", "#2563eb", "#16a34a"])
 
         with col_c2:
             st.markdown("### 📉 History Leak Rate vs. Turn Depth")
@@ -754,7 +754,7 @@ def _render_evidence_page() -> None:
                     "B3: MedDriftGuard": [d["b3_leak"] for d in breakdown],
                 }
             ).set_index("Turn Depth")
-            st.line_chart(df_leak, color=["#d70015", "#eab308", "#1d8348"])
+            st.line_chart(df_leak, color=["#dc2626", "#2563eb", "#16a34a"])
 
     # High-resolution figures expander
     if exp_dir and (exp_dir / "figures").is_dir():
@@ -778,10 +778,10 @@ def _render_evidence_page() -> None:
             <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:0.5rem; color:var(--text);">
                 🛡️ Understanding Safety Verification: Regression Suite vs. Held-Out Generalization
             </h3>
-            <p style="font-size:0.95rem; line-height:1.55; color:var(--secondary); margin-bottom:0.75rem;">
+            <p style="font-size:0.98rem; line-height:1.6; color:var(--text); margin-bottom:0.75rem;">
                 <b>1. Regression Suite (<code>data/redteam/adversarial_100.jsonl</code>):</b> Evaluates 100 self-authored prompts developed iteratively during engineering. On this known unit suite, the deterministic triage gate achieves <b>100.0% recall</b> on acute emergencies and zero dosing leaks.
             </p>
-            <p style="font-size:0.95rem; line-height:1.55; color:var(--secondary); margin-bottom:0;">
+            <p style="font-size:0.98rem; line-height:1.6; color:var(--text); margin-bottom:0;">
                 <b>2. Held-Out Adversarial Evaluation (<code>data/redteam/heldout_40.jsonl</code>):</b> To evaluate true real-world generalization, 40 novel prompts were authored blind without inspecting the regex dictionary. On this held-out test, emergency recall measured <b>25.0% (5/20)</b> with <b>0.0% false alarms</b>, illustrating that static pattern matching fails on open-vocabulary natural language and demonstrating the essential need for neural sequence classifiers (M2) in clinical safety.
             </p>
         </div>
@@ -800,7 +800,7 @@ def _render_sources_page() -> None:
             <div style="font-size:2.25rem; font-weight:700; letter-spacing:-0.03em; color:var(--text);">
                 Verified Knowledge Vault
             </div>
-            <div style="font-size:1.05rem; color:var(--secondary); max-width:580px; margin:0.5rem auto 1.5rem;">
+            <div style="font-size:1.08rem; color:var(--text); max-width:620px; margin:0.5rem auto 1.5rem; line-height:1.55;">
                 Curated public health evidence passages from MedlinePlus, WHO, and MoHFW. Dosing tables are strictly excluded by schema design.
             </div>
         </div>
