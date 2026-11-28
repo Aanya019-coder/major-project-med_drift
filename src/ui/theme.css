@@ -11,16 +11,16 @@
   --text: #0a0a0c;
   --text-muted: #1c1c1e;
   --secondary: #2c2c2e;
-  --border: #c7c7cc;
-  --line: #d1d1d6;
+  --border: #d2d2d7;
+  --line: #e5e5ea;
   --accent: #0071e3;
   --accent-soft: rgba(0, 113, 227, 0.12);
   --danger: #d70015;
   --danger-soft: rgba(215, 0, 21, 0.08);
   --success: #1d8348;
   --success-soft: rgba(29, 131, 72, 0.10);
-  --shadow: rgba(0, 0, 0, 0.06);
-  --shadow-hover: rgba(0, 0, 0, 0.12);
+  --shadow: rgba(0, 0, 0, 0.05);
+  --shadow-hover: rgba(0, 0, 0, 0.10);
   --user-bubble-bg: #0071e3;
   --user-bubble-text: #ffffff;
   --code-bg: #e5e5ea;
@@ -30,32 +30,6 @@
   --radius-pill: 9999px;
   --radius-subtle: 12px;
   --max-content-width: 840px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --section: #1c1c1e;
-    --surface: #2c2c2e;
-    --text: #ffffff;
-    --text-muted: #f5f5f7;
-    --secondary: #e5e5ea;
-    --border: #48484a;
-    --line: #38383a;
-    --accent: #0071e3;
-    --accent-soft: rgba(0, 113, 227, 0.25);
-    --danger: #ff453a;
-    --danger-soft: rgba(255, 69, 58, 0.20);
-    --success: #32d74b;
-    --success-soft: rgba(50, 215, 75, 0.18);
-    --shadow: rgba(0, 0, 0, 0.5);
-    --shadow-hover: rgba(0, 0, 0, 0.7);
-    --user-bubble-bg: #0a84ff;
-    --user-bubble-text: #ffffff;
-    --code-bg: #38383a;
-    --code-text: #ffffff;
-    --code-border: #48484a;
-  }
 }
 
 /* Global Typography & Centered Container */
@@ -213,6 +187,13 @@ button[kind="segmented_controlActive"] *,
 button[kind="pillsActive"] * {
   color: #ffffff !important;
   font-weight: 700 !important;
+}
+
+/* Bottom Chat Bar Container */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div {
+  background: var(--bg) !important;
+  background-color: var(--bg) !important;
 }
 
 /* Chat Input Styling */

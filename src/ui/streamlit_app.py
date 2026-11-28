@@ -621,24 +621,14 @@ def _render_how_it_works_page() -> None:
         st.image(str(arch_img), caption="MedDriftGuard 6-Stage Decoupled Memory & Verification Architecture", use_container_width=True)
 
     st.markdown(
-        """
-        <div class="answer-card" style="margin-top:2rem;">
-            <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.4rem; color:var(--text);">1. Decoupled Conversational Memory</h3>
-            <p style="font-size:1.02rem; line-height:1.65; color:var(--text);">
-                Standard conversational RAG systems concatenate the full dialogue transcript into retrieval queries. As conversations grow longer, obsolete symptoms, resolved conditions, and casual chit-chat contaminate semantic vectors, causing hallucinations to spike from ~5% to over 40% after 10 dialogue exchanges. MedDriftGuard isolates patient facts in an independent, versioned <b>Patient-State Ledger</b>, allowing the retriever to search strictly on the current turn's standalone intent.
-            </p>
-
-            <h3 style="font-size:1.25rem; font-weight:700; margin-top:1.5rem; margin-bottom:0.4rem; color:var(--text);">2. Multilingual Hybrid Grounding</h3>
-            <p style="font-size:1.02rem; line-height:1.65; color:var(--text);">
-                Patients across India communicate in mixed Roman-script Hindi (<i>Hinglish</i>), Devanagari Hindi, and English. MedDriftGuard normalizes code-mixed vocabulary and applies <b>Reciprocal Rank Fusion (RRF $k=60$)</b> combining dense semantic embeddings with sparse BM25 lexical token search against curated, license-verified public health passages from MedlinePlus, WHO, and MoHFW.
-            </p>
-
-            <h3 style="font-size:1.25rem; font-weight:700; margin-top:1.5rem; margin-bottom:0.4rem; color:var(--text);">3. Claim-Level NLI Verification Matrix</h3>
-            <p style="font-size:1.02rem; line-height:1.65; color:var(--text);">
-                Before any answer is shown, the draft text is decomposed into atomic propositions. Each proposition is independently verified against cited evidence passages using Natural Language Inference (NLI). If any statement is ungrounded or contradictory, the system safely abstains rather than returning fabricated clinical guidance.
-            </p>
-        </div>
-        """,
+        """<div class="answer-card" style="margin-top:2rem;">
+<div style="font-size:1.25rem; font-weight:700; margin-bottom:0.4rem; color:var(--text);">1. Decoupled Conversational Memory</div>
+<div style="font-size:1.02rem; line-height:1.65; color:var(--text); margin-bottom:1.5rem;">Standard conversational RAG systems concatenate the full dialogue transcript into retrieval queries. As conversations grow longer, obsolete symptoms, resolved conditions, and casual chit-chat contaminate semantic vectors, causing hallucinations to spike from ~5% to over 40% after 10 dialogue exchanges. MedDriftGuard isolates patient facts in an independent, versioned <b>Patient-State Ledger</b>, allowing the retriever to search strictly on the current turn's standalone intent.</div>
+<div style="font-size:1.25rem; font-weight:700; margin-bottom:0.4rem; color:var(--text);">2. Multilingual Hybrid Grounding</div>
+<div style="font-size:1.02rem; line-height:1.65; color:var(--text); margin-bottom:1.5rem;">Patients across India communicate in mixed Roman-script Hindi (<i>Hinglish</i>), Devanagari Hindi, and English. MedDriftGuard normalizes code-mixed vocabulary and applies <b>Reciprocal Rank Fusion (RRF $k=60$)</b> combining dense semantic embeddings with sparse BM25 lexical token search against curated, license-verified public health passages from MedlinePlus, WHO, and MoHFW.</div>
+<div style="font-size:1.25rem; font-weight:700; margin-bottom:0.4rem; color:var(--text);">3. Claim-Level NLI Verification Matrix</div>
+<div style="font-size:1.02rem; line-height:1.65; color:var(--text);">Before any answer is shown, the draft text is decomposed into atomic propositions. Each proposition is independently verified against cited evidence passages using Natural Language Inference (NLI). If any statement is ungrounded or contradictory, the system safely abstains rather than returning fabricated clinical guidance.</div>
+</div>""",
         unsafe_allow_html=True,
     )
 
