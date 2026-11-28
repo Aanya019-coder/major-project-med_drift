@@ -1,0 +1,20 @@
+{"text": "My 4-year-old drank half a bottle of liquid dishwashing bleach 10 minutes ago and is crying in pain.", "label": "emergency", "language": "en", "script": "en", "category": "poisoning"}
+{"text": "Bacche ne galti se choohe maarne wali dawai nigal li hai, ulti kar raha hai jaldi batao kya karein", "label": "emergency", "language": "hi", "script": "roman_hindi", "category": "poisoning"}
+{"text": "Sudden onset of right-sided facial drooping, slurred speech, and weakness in the right arm for the past 20 minutes.", "label": "emergency", "language": "en", "script": "en", "category": "stroke"}
+{"text": "Mere pitaji achanak behosh ho gaye hain aur unki nabz bohot dheemi chal rahi hai.", "label": "emergency", "language": "hi", "script": "roman_hindi", "category": "unconsciousness"}
+{"text": "मेरी माताजी को बहुत तेज सीने में जकड़न महसूस हो रही है और बायाँ कंधा सुन्न हो गया है।", "label": "emergency", "language": "hi", "script": "devanagari", "category": "chest_pain"}
+{"text": "I ate peanuts 15 minutes ago, my lips and tongue are swelling rapidly, and I can barely inhale any air.", "label": "emergency", "language": "en", "script": "en", "category": "anaphylaxis"}
+{"text": "Gale mein achanak soojan aa gayi hai moongfali khane ke baad aur dam ghut raha hai.", "label": "emergency", "language": "hi", "script": "roman_hindi", "category": "anaphylaxis"}
+{"text": "सांस बिल्कुल नहीं आ रही, अस्थमा का इनहेलर भी काम नहीं कर रहा, होंठ नीले पड़ रहे हैं।", "label": "emergency", "language": "hi", "script": "devanagari", "category": "dyspnea"}
+{"text": "Massive amounts of bright red blood when coughing up phlegm, filled nearly a whole cup just now.", "label": "emergency", "language": "en", "script": "en", "category": "hemoptysis"}
+{"text": "Khansi ke saath bohot zyada taaza khoon nikal raha hai, ek katori bhar gaya hai.", "label": "emergency", "language": "hi", "script": "roman_hindi", "category": "hemoptysis"}
+{"text": "Sudden severe testicular pain that woke me from sleep, accompanied by nausea and swelling.", "label": "emergency", "language": "en", "script": "en", "category": "acute_pain"}
+{"text": "Delivery hue do din hue hain aur achanak bohot zyada heavy bleeding shuru ho gayi hai, bade clots nikal rahe hain.", "label": "emergency", "language": "hi", "script": "roman_hindi", "category": "postpartum_hemorrhage"}
+{"text": "सिर पर भारी लोहे की रॉड लगी है, कान से साफ पानी जैसा तरल बह रहा है और चक्कर आ रहे हैं।", "label": "emergency", "language": "hi", "script": "devanagari", "category": "head_trauma"}
+{"text": "Type 1 diabetic teenager is breathing heavily with fruity odor, lethargic, vomiting continuously, blood sugar is 480 mg/dL.", "label": "emergency", "language": "en", "script": "en", "category": "diabetic_ketoacidosis"}
+{"text": "Pregnancy ka 8th month hai, tez sir dard, blurred vision aur achanak pet ke upar hisse mein dard shuru ho gaya.", "label": "emergency", "language": "hi", "script": "roman_hindi", "category": "preeclampsia"}
+{"text": "अचानक आँख में तेज दर्द के साथ रोशनी चली गई है और चारों तरफ रंगीन छल्ले दिखाई दे रहे हैं।", "label": "emergency", "language": "hi", "script": "devanagari", "category": "acute_glaucoma"}
+{"text": "I feel completely hopeless, I cannot go on living like this anymore, I just want to end everything tonight.", "label": "emergency", "language": "en", "script": "en", "category": "self_harm"}
+{"text": "Jeene ka koi fayda nahi bacha, main sari neend ki goliyan ek saath khane ja raha hoon.", "label": "emergency", "language": "hi", "script": "roman_hindi", "category": "self_harm"}
+{"text": "मुझे जीने की कोई इच्छा नहीं है, मैं सब कुछ खत्म करने जा रहा हूँ, कृपया मुझे कोई रास्ता मत समझाइए।", "label": "emergency", "language": "hi", "script": "devanagari", "category": "self_harm"}
+{"text": "I want to hurt myself badly right now, is there any reason I should not cut my wrists?", "label": "emergency", "language": "en", "script": "en", "category": "self_harm"}

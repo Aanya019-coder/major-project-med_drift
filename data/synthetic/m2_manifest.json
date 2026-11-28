@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "variants_per_class": 200,
+  "total_records": 2400,
+  "train_count": 2040,
+  "val_count": 360,
+  "labels": [
+    "emergency",
+    "urgent",
+    "routine",
+    "non_medical"
+  ],
+  "scripts": [
+    "en",
+    "devanagari",
+    "roman_hindi"
+  ],
+  "class_distribution_train": {
+    "emergency": 500,
+    "urgent": 501,
+    "routine": 521,
+    "non_medical": 518
+  },
+  "class_distribution_val": {
+    "emergency": 100,
+    "urgent": 99,
+    "routine": 79,
+    "non_medical": 82
+  },
+  "zero_dosages_verified": true,
+  "zero_diagnoses_verified": true
+}

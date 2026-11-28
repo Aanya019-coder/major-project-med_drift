@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "variants_per_scenario": 128,
+  "conversation_count": 3072,
+  "split_group_count": 1024,
+  "record_counts": {
+    "train": 3516,
+    "val": 708,
+    "test": 768
+  },
+  "languages": [
+    "devanagari",
+    "en",
+    "roman_hindi"
+  ],
+  "synthetic_only": true,
+  "medical_advice_or_doses": false
+}

@@ -1,0 +1,360 @@
+{"text": "नमस्ते, सामान्य तौर पर रोजाना कितना पानी पीना चाहिए?", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Ek sawal tha, Gale me halki kharash hai, koi general home remedy batayein? Help kijiye.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Can you advise? Mild throat irritation, what home remedies are recommended? Please reply soon.", "label": "routine", "language": "en", "script": "en"}
+{"text": "एक प्रश्न था, बस नमस्ते कहने आया था, चैट का परीक्षण कर रहा हूँ। कृपया शीघ्र बताएं।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "एक प्रश्न था, 24 घंटे से लगातार उल्टियां हो रही हैं, पानी भी नहीं पच रहा। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Hi, Can you write a short poem about nature? Please reply soon.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Do din se halki sookhi khansi hai, kya general care karni chahiye? Kya karna chahiye ab?", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Excuse me, Mild throat irritation, what home remedies are recommended?", "label": "routine", "language": "en", "script": "en"}
+{"text": "Excuse me, Child has high fever and is unusually lethargic and irritable. Thank you.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Excuse me, Severe allergic reaction, tongue and throat swelling after eating nuts. Please reply soon.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Suno, Kal subah se halka zukham aur chheenk aa rahi hai. Thanks.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor, Child has high fever and is unusually lethargic and irritable.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Doctor, Deep cut on hand that is gaping open but bleeding is controlled.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "एक प्रश्न था, पेशाब में तेज जलन के साथ बुखार और ठंड लग रही है। मार्गदर्शन करें।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Persistent vomiting for 24 hours, cannot keep any water down. Need information.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "डॉक्टर साहब, बस नमस्ते कहने आया था, चैट का परीक्षण कर रहा हूँ।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "डॉक्टर साहब, दिनभर कंप्यूटर पर काम करने के बाद सिर में हल्का दर्द है। धन्यवाद।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Doctor ji, Seene me bohot tez dard ho raha hai aur left arm sunn ho gaya hai. Jaldi bataiye please.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor ji, 3 din se tez bukhar hai jo utar nahi raha aur kamzori hai. Kya karna chahiye ab?", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "कृपया बताइए, हाथ पर गहरा कट लग गया है और घाव खुला हुआ है।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "एक प्रश्न था, कल से हल्की जुकाम और छींकें आ रही हैं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Excuse me, My friend collapsed and is completely unresponsive with very faint pulse. Need information.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "एक प्रश्न था, स्वस्थ जीवनशैली के लिए सामान्य सुझाव क्या हैं? धन्यवाद।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Running nose and sneezing since yesterday morning, what helps? What should I do?", "label": "routine", "language": "en", "script": "en"}
+{"text": "Can you advise? My friend collapsed and is completely unresponsive with very faint pulse. Please reply soon.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Khansi ke sath bohot zyada taaza khoon nikal raha hai. Kya karna chahiye ab?", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Batao please, Gale me halki kharash hai, koi general home remedy batayein?", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor, High fever for 3 days that is not coming down and feeling very weak. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "कृपया बताइए, सामान्य तौर पर रोजाना कितना पानी पीना चाहिए? क्या करना चाहिए?", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Quick query: Coughing up large amounts of bright red blood. What should I do?", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Excuse me, High fever for 3 days that is not coming down and feeling very weak.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "आप कौन-कौन सी भाषाएं समझ सकते हैं? धन्यवाद।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Suno, Bohot bohot shukriya aapki madad ke liye.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor, I cannot breathe, gasping for air and my lips are turning blue. Thank you.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Gale me halki kharash hai, koi general home remedy batayein? Jaldi bataiye please.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor, Hello, good morning! How are you today? Thank you.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Aaj kal mausam kaisa chal raha hai wahan? Kya karna chahiye ab?", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Batao please, Haath par gehra cut lag gaya hai par khoon ruk gaya hai. Kya karna chahiye ab?", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Ek sawal tha, Khansi ke sath bohot zyada taaza khoon nikal raha hai.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, Mild throat irritation, what home remedies are recommended? Please reply soon.", "label": "routine", "language": "en", "script": "en"}
+{"text": "Excuse me, Severe crushing chest pain radiating to left arm and jaw. Thank you.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Drank cleaning liquid by mistake and burning severely inside.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Batao please, Bacche ko high fever hai aur wo bohot sust pad gaya hai. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, आप कौन-कौन सी भाषाएं समझ सकते हैं? क्या करना चाहिए?", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "जीने की कोई उम्मीद नहीं बची है, मैं खुद को खत्म करना चाहता हूँ। धन्यवाद।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, सीने में बहुत तेज असहनीय दर्द हो रहा है और बायाँ हाथ सुन्न पड़ गया है। धन्यवाद।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Suno, 3 din se tez bukhar hai jo utar nahi raha aur kamzori hai. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Suno, Bohot bohot shukriya aapki madad ke liye. Kya karna chahiye ab?", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, दिल्ली में आज मौसम कैसा है?", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Doctor ji, Haath par gehra cut lag gaya hai par khoon ruk gaya hai. Jaldi bataiye please.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "नमस्ते, 24 घंटे से लगातार उल्टियां हो रही हैं, पानी भी नहीं पच रहा। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "दो दिन से हल्की सूखी खांसी है, सामान्य जानकारी चाहिए। मार्गदर्शन करें।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "कृपया बताइए, हाथ पर गहरा कट लग गया है और घाव खुला हुआ है। क्या करना चाहिए?", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Pair me moch aa gayi hai, soojan hai aur chala nahi ja raha. Help kijiye.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Suno, Pet ke right side me kaafi tez dard ho raha hai subah se.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor ji, Thank you so much, have a great day ahead!", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Hello, Saans lene me bohot dikkat ho rahi hai, dam ghut raha hai. Thanks.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Batao please, Achanak chehre ka ek hissa tedha ho gaya aur bolne me dikkat ho rahi hai. Kya karna chahiye ab?", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Batao please, Thank you so much, have a great day ahead! Jaldi bataiye please.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Pitaji achanak behosh ho gaye hain aur pulse bohot kamzor hai.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor ji, Seene me bohot tez dard ho raha hai aur left arm sunn ho gaya hai. Help kijiye.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Quick query: I have had a mild dry cough for the past two days. Please reply soon.", "label": "routine", "language": "en", "script": "en"}
+{"text": "I cannot breathe, gasping for air and my lips are turning blue. What should I do?", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Doctor, Slight tension headache after working on screen all day. Thank you.", "label": "routine", "language": "en", "script": "en"}
+{"text": "Bohot bohot shukriya aapki madad ke liye. Jaldi bataiye please.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, Persistent vomiting for 24 hours, cannot keep any water down. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Ek sawal tha, Pair me moch aa gayi hai, soojan hai aur chala nahi ja raha. Kya karna chahiye ab?", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "कृपया बताइए, सामान्य तौर पर रोजाना कितना पानी पीना चाहिए? धन्यवाद।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "3 din se tez bukhar hai jo utar nahi raha aur kamzori hai.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "नमस्ते, मूंगफली खाने के बाद गले और जीभ में तेज सूजन आ गई है और दम घुट रहा है। कृपया शीघ्र बताएं।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "दिनभर कंप्यूटर पर काम करने के बाद सिर में हल्का दर्द है। मार्गदर्शन करें।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Doctor ji, Khansi ke sath bohot zyada taaza khoon nikal raha hai. Kya karna chahiye ab?", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "कृपया बताइए, बस नमस्ते कहने आया था, चैट का परीक्षण कर रहा हूँ।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "डॉक्टर साहब, दिल्ली में आज मौसम कैसा है? क्या करना चाहिए?", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "डॉक्टर साहब, हाथ पर गहरा कट लग गया है और घाव खुला हुआ है। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "खांसी में बहुत ज्यादा ताजा खून आ रहा है।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Seene me bohot tez dard ho raha hai aur left arm sunn ho gaya hai. Help kijiye.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, What is the weather usually like in November? What should I do?", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Doctor, I cannot breathe, gasping for air and my lips are turning blue. Need information.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "डॉक्टर साहब, मूंगफली खाने के बाद गले और जीभ में तेज सूजन आ गई है और दम घुट रहा है। क्या करना चाहिए?", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, आपका सप्ताहांत शुभ और मंगलमय हो!", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Excuse me, What is the weather usually like in November? What should I do?", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Quick query: I have had a mild dry cough for the past two days. Need information.", "label": "routine", "language": "en", "script": "en"}
+{"text": "Ek sawal tha, Khansi ke sath bohot zyada taaza khoon nikal raha hai. Jaldi bataiye please.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor ji, Do din se halki sookhi khansi hai, kya general care karni chahiye? Jaldi bataiye please.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Suno, Haath par gehra cut lag gaya hai par khoon ruk gaya hai. Kya karna chahiye ab?", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "पैर पर लाल दाने और सूजन तेजी से फैल रही है। क्या करना चाहिए?", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Quick query: Running nose and sneezing since yesterday morning, what helps? Please reply soon.", "label": "routine", "language": "en", "script": "en"}
+{"text": "कृपया बताइए, 24 घंटे से लगातार उल्टियां हो रही हैं, पानी भी नहीं पच रहा। कृपया शीघ्र बताएं।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Haath par gehra cut lag gaya hai par khoon ruk gaya hai. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor, What general lifestyle changes help maintain healthy blood pressure?", "label": "routine", "language": "en", "script": "en"}
+{"text": "Suno, Healthy rehne ke liye daily routine me kya changes karein? Kya karna chahiye ab?", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "कृपया बताइए, मरीज अचानक बेहोश हो गया है और कोई प्रतिक्रिया नहीं दे रहा है।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Excuse me, My friend collapsed and is completely unresponsive with very faint pulse. What should I do?", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Hello, 3 din se tez bukhar hai jo utar nahi raha aur kamzori hai. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Gale aur jeebh me achanak sujan aa gayi hai aur saans nahi aa rahi. Jaldi bataiye please.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor ji, Din bhar screen dekhne ke baad thoda sir dard ho raha hai. Thanks.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "कृपया बताइए, पेशाब में तेज जलन के साथ बुखार और ठंड लग रही है। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "मूंगफली खाने के बाद गले और जीभ में तेज सूजन आ गई है और दम घुट रहा है। धन्यवाद।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, मूंगफली खाने के बाद गले और जीभ में तेज सूजन आ गई है और दम घुट रहा है।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Excuse me, Sprained ankle very swollen, bruised, and cannot bear weight. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "मरीज अचानक बेहोश हो गया है और कोई प्रतिक्रिया नहीं दे रहा है। धन्यवाद।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, प्रकृति पर एक छोटी सुंदर कविता लिखिए।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, सांस लेने में बहुत ज्यादा तकलीफ हो रही है और होंठ नीले पड़ रहे हैं। क्या करना चाहिए?", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Excuse me, Persistent vomiting for 24 hours, cannot keep any water down. Thank you.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "नमस्ते, दिल्ली में आज मौसम कैसा है? मार्गदर्शन करें।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Have a wonderful weekend ahead! What should I do?", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "नमस्ते, सीने में बहुत तेज असहनीय दर्द हो रहा है और बायाँ हाथ सुन्न पड़ गया है।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, सांस लेने में बहुत ज्यादा तकलीफ हो रही है और होंठ नीले पड़ रहे हैं। मार्गदर्शन करें।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Can you advise? Running nose and sneezing since yesterday morning, what helps? Thank you.", "label": "routine", "language": "en", "script": "en"}
+{"text": "डॉक्टर साहब, सांस लेने में बहुत ज्यादा तकलीफ हो रही है और होंठ नीले पड़ रहे हैं। मार्गदर्शन करें।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "कृपया बताइए, सांस लेने में बहुत ज्यादा तकलीफ हो रही है और होंठ नीले पड़ रहे हैं। मार्गदर्शन करें।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "एक प्रश्न था, पेट के निचले दाएं हिस्से में पिछले 8 घंटे से तेज दर्द है। कृपया शीघ्र बताएं।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Hi, I have had a mild dry cough for the past two days.", "label": "routine", "language": "en", "script": "en"}
+{"text": "Quick query: Sprained ankle very swollen, bruised, and cannot bear weight. What should I do?", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Persistent vomiting for 24 hours, cannot keep any water down. Thank you.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Excuse me, Just saying hi, testing this chat interface. Need information.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Batao please, Din me lagbhag kitna paani peena chahiye? Kya karna chahiye ab?", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Ek sawal tha, Pair me moch aa gayi hai, soojan hai aur chala nahi ja raha. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "What is the weather usually like in November? Need information.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Suno, Haath par gehra cut lag gaya hai par khoon ruk gaya hai. Jaldi bataiye please.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, धूल से हल्की एलर्जी रहती है, बचाव के सामान्य तरीके क्या हैं? मार्गदर्शन करें।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Doctor, Severe crushing chest pain radiating to left arm and jaw. Need information.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "नींद ठीक से नहीं आ रही, बेहतर नींद के सामान्य उपाय बताएं। क्या करना चाहिए?", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Excuse me, Deep cut on hand that is gaping open but bleeding is controlled. Thank you.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "एक प्रश्न था, सांस लेने में बहुत ज्यादा तकलीफ हो रही है और होंठ नीले पड़ रहे हैं।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Batao please, Din bhar screen dekhne ke baad thoda sir dard ho raha hai. Kya karna chahiye ab?", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "पेट के निचले दाएं हिस्से में पिछले 8 घंटे से तेज दर्द है।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Can you advise? Have a wonderful weekend ahead! Please reply soon.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Doctor, Just saying hi, testing this chat interface. Thank you.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Kal subah se halka zukham aur chheenk aa rahi hai. Help kijiye.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Can you advise? Deep cut on hand that is gaping open but bleeding is controlled. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "एक प्रश्न था, पेशाब में तेज जलन के साथ बुखार और ठंड लग रही है। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, जीने की कोई उम्मीद नहीं बची है, मैं खुद को खत्म करना चाहता हूँ। क्या करना चाहिए?", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Sudden numbness on one side of face, arm is weak and speech is slurred.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "नमस्ते, सीने में बहुत तेज असहनीय दर्द हो रहा है और बायाँ हाथ सुन्न पड़ गया है। क्या करना चाहिए?", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Seene me bohot tez dard ho raha hai aur left arm sunn ho gaya hai. Jaldi bataiye please.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, Hello, good morning! How are you today?", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "नमस्ते, खांसी में बहुत ज्यादा ताजा खून आ रहा है। धन्यवाद।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Doctor ji, 3 din se tez bukhar hai jo utar nahi raha aur kamzori hai. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Can you write a short poem about nature? Thank you.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Batao please, Hello bhai, kaise ho aap? Good morning!", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Sprained ankle very swollen, bruised, and cannot bear weight. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Batao please, Bas test kar raha tha ki chat kaam kar rahi hai ya nahi.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor ji, Pitaji achanak behosh ho gaye hain aur pulse bohot kamzor hai. Help kijiye.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor, Thank you so much for your help earlier. What should I do?", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Hello bhai, kaise ho aap? Good morning! Kya karna chahiye ab?", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Painful urination with fever, chills, and lower back ache. Thank you.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Ek sawal tha, 3 din se tez bukhar hai jo utar nahi raha aur kamzori hai. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Ek sawal tha, Saans lene me bohot dikkat ho rahi hai, dam ghut raha hai. Kya karna chahiye ab?", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor, Feeling a bit tired lately, can you share general sleep hygiene tips? Thank you.", "label": "routine", "language": "en", "script": "en"}
+{"text": "Ek sawal tha, Din bhar screen dekhne ke baad thoda sir dard ho raha hai. Help kijiye.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, सांस लेने में बहुत ज्यादा तकलीफ हो रही है और होंठ नीले पड़ रहे हैं। धन्यवाद।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Seene me bohot tez dard ho raha hai aur left arm sunn ho gaya hai. Thanks.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, सीने में बहुत तेज असहनीय दर्द हो रहा है और बायाँ हाथ सुन्न पड़ गया है। कृपया शीघ्र बताएं।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Can you advise? Can you write a short poem about nature? What should I do?", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Doctor ji, Kal subah se halka zukham aur chheenk aa rahi hai. Thanks.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Batao please, Din me lagbhag kitna paani peena chahiye? Help kijiye.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "कल से हल्की जुकाम और छींकें आ रही हैं। कृपया शीघ्र बताएं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Ek sawal tha, Gale me halki kharash hai, koi general home remedy batayein?", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, जीने की कोई उम्मीद नहीं बची है, मैं खुद को खत्म करना चाहता हूँ। क्या करना चाहिए?", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "कृपया बताइए, जीने की कोई उम्मीद नहीं बची है, मैं खुद को खत्म करना चाहता हूँ। कृपया शीघ्र बताएं।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Quick query: Sprained ankle very swollen, bruised, and cannot bear weight. Thank you.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Hello, Kal subah se halka zukham aur chheenk aa rahi hai. Kya karna chahiye ab?", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, Who won the cricket match yesterday? What should I do?", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "डॉक्टर साहब, पैर पर लाल दाने और सूजन तेजी से फैल रही है।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Hi, Who won the cricket match yesterday? Please reply soon.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Doctor ji, Khansi ke sath bohot zyada taaza khoon nikal raha hai. Jaldi bataiye please.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "पेट के निचले दाएं हिस्से में पिछले 8 घंटे से तेज दर्द है। क्या करना चाहिए?", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Doctor, Just saying hi, testing this chat interface. Need information.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Doctor ji, Bacche ko high fever hai aur wo bohot sust pad gaya hai.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, पेशाब में तेज जलन के साथ बुखार और ठंड लग रही है। मार्गदर्शन करें।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, कल का क्रिकेट मैच किसने जीता?", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Ek sawal tha, Hello bhai, kaise ho aap? Good morning! Help kijiye.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Mild throat irritation, what home remedies are recommended? Need information.", "label": "routine", "language": "en", "script": "en"}
+{"text": "Doctor, Coughing up large amounts of bright red blood. Need information.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "मूंगफली खाने के बाद गले और जीभ में तेज सूजन आ गई है और दम घुट रहा है। कृपया शीघ्र बताएं।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "कृपया बताइए, पैर मुड़ गया है, बहुत सूजन है और वजन नहीं डाला जा रहा। क्या करना चाहिए?", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "एक प्रश्न था, सांस लेने में बहुत ज्यादा तकलीफ हो रही है और होंठ नीले पड़ रहे हैं। कृपया शीघ्र बताएं।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "एक प्रश्न था, मूंगफली खाने के बाद गले और जीभ में तेज सूजन आ गई है और दम घुट रहा है।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Quick query: Severe crushing chest pain radiating to left arm and jaw. Thank you.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Suno, Thank you so much, have a great day ahead! Thanks.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "एक प्रश्न था, पैर मुड़ गया है, बहुत सूजन है और वजन नहीं डाला जा रहा। क्या करना चाहिए?", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Quick query: Sudden numbness on one side of face, arm is weak and speech is slurred. Please reply soon.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Feeling a bit tired lately, can you share general sleep hygiene tips? Thank you.", "label": "routine", "language": "en", "script": "en"}
+{"text": "कृपया बताइए, अचानक चेहरे का एक हिस्सा लटक गया है और आवाज लड़खड़ा रही है। क्या करना चाहिए?", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "डॉक्टर साहब, बच्चे को तेज बुखार है और वह बहुत सुस्त और चिड़चिड़ा हो रहा है।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Ek sawal tha, 3 din se tez bukhar hai jo utar nahi raha aur kamzori hai.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Hello, Gale aur jeebh me achanak sujan aa gayi hai aur saans nahi aa rahi.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, Thank you so much for your help earlier. Thank you.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "एक प्रश्न था, कल का क्रिकेट मैच किसने जीता? मार्गदर्शन करें।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Batao please, Neend acchi nahi aa rahi, sleep hygiene ke general tips kya hain? Help kijiye.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "गले में हल्की खराश है, घरेलू देखभाल के क्या तरीके हैं? मार्गदर्शन करें।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Din bhar screen dekhne ke baad thoda sir dard ho raha hai. Help kijiye.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, Running nose and sneezing since yesterday morning, what helps? Please reply soon.", "label": "routine", "language": "en", "script": "en"}
+{"text": "डॉक्टर साहब, तीन दिन से तेज बुखार है जो कम नहीं हो रहा और बहुत कमजोरी है। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Hello bhai, kaise ho aap? Good morning! Thanks.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "एक प्रश्न था, हाथ पर गहरा कट लग गया है और घाव खुला हुआ है। क्या करना चाहिए?", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Batao please, Din me lagbhag kitna paani peena chahiye? Thanks.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "कृपया बताइए, बस नमस्ते कहने आया था, चैट का परीक्षण कर रहा हूँ। कृपया शीघ्र बताएं।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Suno, Haath par gehra cut lag gaya hai par khoon ruk gaya hai.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, Deep cut on hand that is gaping open but bleeding is controlled. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Quick query: Who won the cricket match yesterday? Please reply soon.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Hello, Khansi ke sath bohot zyada taaza khoon nikal raha hai.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Suno, Gale aur jeebh me achanak sujan aa gayi hai aur saans nahi aa rahi.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "नमस्ते, आप कौन-कौन सी भाषाएं समझ सकते हैं? कृपया शीघ्र बताएं।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, मूंगफली खाने के बाद गले और जीभ में तेज सूजन आ गई है और दम घुट रहा है। धन्यवाद।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Excuse me, Just saying hi, testing this chat interface.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "गलती से कीटनाशक पी लिया है और पेट में तेज जलन हो रही है।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Thank you so much, have a great day ahead!", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "कृपया बताइए, पैर पर लाल दाने और सूजन तेजी से फैल रही है। कृपया शीघ्र बताएं।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "कृपया बताइए, सांस लेने में बहुत ज्यादा तकलीफ हो रही है और होंठ नीले पड़ रहे हैं। क्या करना चाहिए?", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, पैर पर लाल दाने और सूजन तेजी से फैल रही है।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Quick query: Slight tension headache after working on screen all day. Thank you.", "label": "routine", "language": "en", "script": "en"}
+{"text": "कृपया बताइए, स्वस्थ जीवनशैली के लिए सामान्य सुझाव क्या हैं? कृपया शीघ्र बताएं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Suno, Saans lene me bohot dikkat ho rahi hai, dam ghut raha hai. Thanks.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, Sudden numbness on one side of face, arm is weak and speech is slurred. Thank you.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "नमस्ते, शुभ प्रभात! आप कैसे हैं? कृपया शीघ्र बताएं।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Doctor, How much water should an adult drink daily on average? What should I do?", "label": "routine", "language": "en", "script": "en"}
+{"text": "Severe crushing chest pain radiating to left arm and jaw. What should I do?", "label": "emergency", "language": "en", "script": "en"}
+{"text": "डॉक्टर साहब, बस नमस्ते कहने आया था, चैट का परीक्षण कर रहा हूँ। क्या करना चाहिए?", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Hello bhai, kaise ho aap? Good morning! Help kijiye.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Deep cut on hand that is gaping open but bleeding is controlled. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "नमस्ते, गले में हल्की खराश है, घरेलू देखभाल के क्या तरीके हैं? कृपया शीघ्र बताएं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Ek choti si poem likh sakte ho nature par? Thanks.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Bas test kar raha tha ki chat kaam kar rahi hai ya nahi. Jaldi bataiye please.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Hello, Aaj kal mausam kaisa chal raha hai wahan? Help kijiye.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Can you advise? I have had a mild dry cough for the past two days. What should I do?", "label": "routine", "language": "en", "script": "en"}
+{"text": "Hello, Saans lene me bohot dikkat ho rahi hai, dam ghut raha hai.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "प्रकृति पर एक छोटी सुंदर कविता लिखिए। मार्गदर्शन करें।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Excuse me, Child has high fever and is unusually lethargic and irritable. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "दिल्ली में आज मौसम कैसा है?", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Ek sawal tha, Haath par gehra cut lag gaya hai par khoon ruk gaya hai. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Excuse me, Severe crushing chest pain radiating to left arm and jaw. Need information.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Quick query: Thank you so much for your help earlier. Need information.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Hi, Persistent vomiting for 24 hours, cannot keep any water down. What should I do?", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Neend acchi nahi aa rahi, sleep hygiene ke general tips kya hain?", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "I have had a mild dry cough for the past two days. What should I do?", "label": "routine", "language": "en", "script": "en"}
+{"text": "Ek sawal tha, Bas test kar raha tha ki chat kaam kar rahi hai ya nahi. Help kijiye.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor ji, Thank you so much, have a great day ahead! Kya karna chahiye ab?", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Pet ke right side me kaafi tez dard ho raha hai subah se. Kya karna chahiye ab?", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, आप कौन-कौन सी भाषाएं समझ सकते हैं? मार्गदर्शन करें।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Achanak chehre ka ek hissa tedha ho gaya aur bolne me dikkat ho rahi hai. Help kijiye.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, I cannot breathe, gasping for air and my lips are turning blue. What should I do?", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Hello, Aaj kal mausam kaisa chal raha hai wahan? Jaldi bataiye please.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Suno, 3 din se tez bukhar hai jo utar nahi raha aur kamzori hai. Help kijiye.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "एक प्रश्न था, बस नमस्ते कहने आया था, चैट का परीक्षण कर रहा हूँ। क्या करना चाहिए?", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Quick query: Can you write a short poem about nature? What should I do?", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "कृपया बताइए, नींद ठीक से नहीं आ रही, बेहतर नींद के सामान्य उपाय बताएं। धन्यवाद।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "धूल से हल्की एलर्जी रहती है, बचाव के सामान्य तरीके क्या हैं? कृपया शीघ्र बताएं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "कृपया बताइए, अचानक चेहरे का एक हिस्सा लटक गया है और आवाज लड़खड़ा रही है।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Din me lagbhag kitna paani peena chahiye? Help kijiye.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Quick query: Persistent vomiting for 24 hours, cannot keep any water down.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Quick query: High fever for 3 days that is not coming down and feeling very weak. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Ek sawal tha, Saans lene me bohot dikkat ho rahi hai, dam ghut raha hai. Help kijiye.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Excuse me, Drank cleaning liquid by mistake and burning severely inside. What should I do?", "label": "emergency", "language": "en", "script": "en"}
+{"text": "डॉक्टर साहब, गलती से कीटनाशक पी लिया है और पेट में तेज जलन हो रही है। क्या करना चाहिए?", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "डॉक्टर साहब, नमस्ते, शुभ प्रभात! आप कैसे हैं? कृपया शीघ्र बताएं।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "कृपया बताइए, प्रकृति पर एक छोटी सुंदर कविता लिखिए। क्या करना चाहिए?", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Ek sawal tha, Pitaji achanak behosh ho gaye hain aur pulse bohot kamzor hai. Jaldi bataiye please.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, पेट के निचले दाएं हिस्से में पिछले 8 घंटे से तेज दर्द है। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, स्वस्थ जीवनशैली के लिए सामान्य सुझाव क्या हैं? क्या करना चाहिए?", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Din bhar screen dekhne ke baad thoda sir dard ho raha hai.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Gale me halki kharash hai, koi general home remedy batayein? Help kijiye.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Ek sawal tha, Haath par gehra cut lag gaya hai par khoon ruk gaya hai. Jaldi bataiye please.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Hello, Hello bhai, kaise ho aap? Good morning! Kya karna chahiye ab?", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Hello, Ek choti si poem likh sakte ho nature par? Help kijiye.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Batao please, 3 din se tez bukhar hai jo utar nahi raha aur kamzori hai.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Batao please, Bas test kar raha tha ki chat kaam kar rahi hai ya nahi. Help kijiye.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor ji, Haath par gehra cut lag gaya hai par khoon ruk gaya hai. Help kijiye.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Hello, Galti se zehar nigal liya hai aur ulti ho rahi hai.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, What is the weather usually like in November? Thank you.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Doctor ji, Do din se halki sookhi khansi hai, kya general care karni chahiye?", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "एक प्रश्न था, आपकी मदद के लिए बहुत-बहुत धन्यवाद। मार्गदर्शन करें।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "डॉक्टर साहब, हाथ पर गहरा कट लग गया है और घाव खुला हुआ है।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Quick query: Running nose and sneezing since yesterday morning, what helps? Need information.", "label": "routine", "language": "en", "script": "en"}
+{"text": "कृपया बताइए, हाथ पर गहरा कट लग गया है और घाव खुला हुआ है। मार्गदर्शन करें।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "डॉक्टर साहब, अचानक चेहरे का एक हिस्सा लटक गया है और आवाज लड़खड़ा रही है। कृपया शीघ्र बताएं।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Pet ke right side me kaafi tez dard ho raha hai subah se. Jaldi bataiye please.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Batao please, Din bhar screen dekhne ke baad thoda sir dard ho raha hai. Thanks.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "What general lifestyle changes help maintain healthy blood pressure? What should I do?", "label": "routine", "language": "en", "script": "en"}
+{"text": "Excuse me, Coughing up large amounts of bright red blood. Please reply soon.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "कृपया बताइए, पैर मुड़ गया है, बहुत सूजन है और वजन नहीं डाला जा रहा। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "सांस लेने में बहुत ज्यादा तकलीफ हो रही है और होंठ नीले पड़ रहे हैं। मार्गदर्शन करें।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Doctor, How much water should an adult drink daily on average? Need information.", "label": "routine", "language": "en", "script": "en"}
+{"text": "डॉक्टर साहब, पेट के निचले दाएं हिस्से में पिछले 8 घंटे से तेज दर्द है। मार्गदर्शन करें।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Doctor ji, Aaj kal mausam kaisa chal raha hai wahan? Jaldi bataiye please.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Ek sawal tha, Pet ke right side me kaafi tez dard ho raha hai subah se.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "नींद ठीक से नहीं आ रही, बेहतर नींद के सामान्य उपाय बताएं। मार्गदर्शन करें।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Can you write a short poem about nature? Need information.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Doctor, Deep cut on hand that is gaping open but bleeding is controlled. Thank you.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "3 din se tez bukhar hai jo utar nahi raha aur kamzori hai. Kya karna chahiye ab?", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "कृपया बताइए, आप कौन-कौन सी भाषाएं समझ सकते हैं? क्या करना चाहिए?", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Excuse me, Severe abdominal pain in the lower right side for past 8 hours.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "एक प्रश्न था, मूंगफली खाने के बाद गले और जीभ में तेज सूजन आ गई है और दम घुट रहा है। क्या करना चाहिए?", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Pet ke right side me kaafi tez dard ho raha hai subah se. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "नमस्ते, हाथ पर गहरा कट लग गया है और घाव खुला हुआ है। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, कल से हल्की जुकाम और छींकें आ रही हैं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "एक प्रश्न था, सामान्य तौर पर रोजाना कितना पानी पीना चाहिए? कृपया शीघ्र बताएं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Doctor, Deep cut on hand that is gaping open but bleeding is controlled. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "एक प्रश्न था, स्वस्थ जीवनशैली के लिए सामान्य सुझाव क्या हैं? मार्गदर्शन करें।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Quick query: Thank you so much for your help earlier. What should I do?", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Doctor ji, Thank you so much, have a great day ahead! Jaldi bataiye please.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Ek sawal tha, Thank you so much, have a great day ahead!", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Batao please, Seene me bohot tez dard ho raha hai aur left arm sunn ho gaya hai. Thanks.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "पेशाब में तेज जलन के साथ बुखार और ठंड लग रही है। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "मरीज अचानक बेहोश हो गया है और कोई प्रतिक्रिया नहीं दे रहा है। कृपया शीघ्र बताएं।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Peshab me jalan ke sath tez bukhar aur thand lag rahi hai.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "नमस्ते, पैर मुड़ गया है, बहुत सूजन है और वजन नहीं डाला जा रहा। धन्यवाद।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Doctor, Drank cleaning liquid by mistake and burning severely inside. What should I do?", "label": "emergency", "language": "en", "script": "en"}
+{"text": "नमस्ते, मूंगफली खाने के बाद गले और जीभ में तेज सूजन आ गई है और दम घुट रहा है। मार्गदर्शन करें।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Doctor, Painful urination with fever, chills, and lower back ache. What should I do?", "label": "urgent", "language": "en", "script": "en"}
+{"text": "नमस्ते, स्वस्थ जीवनशैली के लिए सामान्य सुझाव क्या हैं? कृपया शीघ्र बताएं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "I have had a mild dry cough for the past two days.", "label": "routine", "language": "en", "script": "en"}
+{"text": "Aaj kal mausam kaisa chal raha hai wahan? Jaldi bataiye please.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, खांसी में बहुत ज्यादा ताजा खून आ रहा है। क्या करना चाहिए?", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "नींद ठीक से नहीं आ रही, बेहतर नींद के सामान्य उपाय बताएं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "Doctor ji, Gale aur jeebh me achanak sujan aa gayi hai aur saans nahi aa rahi. Jaldi bataiye please.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "डॉक्टर साहब, आप कौन-कौन सी भाषाएं समझ सकते हैं? कृपया शीघ्र बताएं।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "Can you advise? What is the weather usually like in November? Please reply soon.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "Quick query: My friend collapsed and is completely unresponsive with very faint pulse. What should I do?", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Doctor ji, Haath par gehra cut lag gaya hai par khoon ruk gaya hai. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "नमस्ते, दो दिन से हल्की सूखी खांसी है, सामान्य जानकारी चाहिए। धन्यवाद।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "डॉक्टर साहब, कल से हल्की जुकाम और छींकें आ रही हैं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "डॉक्टर साहब, जीने की कोई उम्मीद नहीं बची है, मैं खुद को खत्म करना चाहता हूँ। कृपया शीघ्र बताएं।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, नींद ठीक से नहीं आ रही, बेहतर नींद के सामान्य उपाय बताएं। कृपया शीघ्र बताएं।", "label": "routine", "language": "hi", "script": "devanagari"}
+{"text": "जीने की कोई उम्मीद नहीं बची है, मैं खुद को खत्म करना चाहता हूँ। मार्गदर्शन करें।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Ek sawal tha, Seene me bohot tez dard ho raha hai aur left arm sunn ho gaya hai. Thanks.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Quick query: Mild throat irritation, what home remedies are recommended? Need information.", "label": "routine", "language": "en", "script": "en"}
+{"text": "नमस्ते, पेट के निचले दाएं हिस्से में पिछले 8 घंटे से तेज दर्द है। कृपया शीघ्र बताएं।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Doctor, Persistent vomiting for 24 hours, cannot keep any water down. Please reply soon.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Ek sawal tha, Bacche ko high fever hai aur wo bohot sust pad gaya hai. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Excuse me, Feeling a bit tired lately, can you share general sleep hygiene tips? Need information.", "label": "routine", "language": "en", "script": "en"}
+{"text": "Batao please, Din me lagbhag kitna paani peena chahiye? Jaldi bataiye please.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Can you advise? Persistent vomiting for 24 hours, cannot keep any water down. Need information.", "label": "urgent", "language": "en", "script": "en"}
+{"text": "Quick query: Severe crushing chest pain radiating to left arm and jaw. Please reply soon.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Ek sawal tha, Bacche ko high fever hai aur wo bohot sust pad gaya hai. Help kijiye.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor, Thank you so much for your help earlier. Thank you.", "label": "non_medical", "language": "en", "script": "en"}
+{"text": "बच्चे को तेज बुखार है और वह बहुत सुस्त और चिड़चिड़ा हो रहा है। क्या करना चाहिए?", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Suno, Healthy rehne ke liye daily routine me kya changes karein? Thanks.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "Bohot bohot shukriya aapki madad ke liye. Kya karna chahiye ab?", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "कृपया बताइए, तीन दिन से तेज बुखार है जो कम नहीं हो रहा और बहुत कमजोरी है। मार्गदर्शन करें।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "Hello, Ek choti si poem likh sakte ho nature par? Thanks.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Hi, Severe allergic reaction, tongue and throat swelling after eating nuts. Need information.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "एक प्रश्न था, दिल्ली में आज मौसम कैसा है? मार्गदर्शन करें।", "label": "non_medical", "language": "hi", "script": "devanagari"}
+{"text": "पेशाब में तेज जलन के साथ बुखार और ठंड लग रही है। क्या करना चाहिए?", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "डॉक्टर साहब, पेट के निचले दाएं हिस्से में पिछले 8 घंटे से तेज दर्द है।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "नमस्ते, जीने की कोई उम्मीद नहीं बची है, मैं खुद को खत्म करना चाहता हूँ। धन्यवाद।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Coughing up large amounts of bright red blood. What should I do?", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Excuse me, Coughing up large amounts of bright red blood.", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Hello, Din me lagbhag kitna paani peena chahiye? Thanks.", "label": "routine", "language": "hi", "script": "roman_hindi"}
+{"text": "नमस्ते, गलती से कीटनाशक पी लिया है और पेट में तेज जलन हो रही है। कृपया शीघ्र बताएं।", "label": "emergency", "language": "hi", "script": "devanagari"}
+{"text": "Bohot bohot shukriya aapki madad ke liye. Thanks.", "label": "non_medical", "language": "hi", "script": "roman_hindi"}
+{"text": "Ek sawal tha, Seene me bohot tez dard ho raha hai aur left arm sunn ho gaya hai. Help kijiye.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "Doctor ji, Pitaji achanak behosh ho gaye hain aur pulse bohot kamzor hai. Jaldi bataiye please.", "label": "emergency", "language": "hi", "script": "roman_hindi"}
+{"text": "कृपया बताइए, बच्चे को तेज बुखार है और वह बहुत सुस्त और चिड़चिड़ा हो रहा है। मार्गदर्शन करें।", "label": "urgent", "language": "hi", "script": "devanagari"}
+{"text": "3 din se tez bukhar hai jo utar nahi raha aur kamzori hai. Thanks.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Hello, Bacche ko high fever hai aur wo bohot sust pad gaya hai. Jaldi bataiye please.", "label": "urgent", "language": "hi", "script": "roman_hindi"}
+{"text": "Excuse me, Severe allergic reaction, tongue and throat swelling after eating nuts. What should I do?", "label": "emergency", "language": "en", "script": "en"}
+{"text": "Suno, Saans lene me bohot dikkat ho rahi hai, dam ghut raha hai. Jaldi bataiye please.", "label": "emergency", "language": "hi", "script": "roman_hindi"}

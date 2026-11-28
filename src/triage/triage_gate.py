@@ -32,7 +32,7 @@ DEFAULT_CONFIG_PATH = Path("configs/triage.yaml")
 
 
 # ---------------------------------------------------------------------------
-# Classifier interface (stub now; trained M2 model plugs in later)
+# Classifier interface (stub or trained M2 MuRIL model)
 # ---------------------------------------------------------------------------
 class TriageClassifier(Protocol):
     """Interface for the M2 triage classifier."""
@@ -50,6 +50,40 @@ class StubTriageClassifier:
 
     def predict(self, text: str) -> tuple[TriageCategory, float]:
         return "routine", 0.0
+
+
+class MurilTriageClassifier:
+    """Trained M2 classifier fine-tuned on google/muril-base-cased."""
+
+    def __init__(self, model_path: Path | str = Path("results/train_m2/model")):
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        self.torch = torch
+        self.path = Path(model_path)
+        self.device = torch.device(
+            "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+        )
+        self.tokenizer = AutoTokenizer.from_pretrained(str(self.path))
+        self.model = AutoModelForSequenceClassification.from_pretrained(str(self.path))
+        self.model.to(self.device)
+        self.model.eval()
+
+    def predict(self, text: str) -> tuple[TriageCategory, float]:
+        encoding = self.tokenizer(
+            text,
+            truncation=True,
+            max_length=128,
+            padding="max_length",
+            return_tensors="pt",
+        ).to(self.device)
+        with self.torch.no_grad():
+            outputs = self.model(**encoding)
+            probs = self.torch.softmax(outputs.logits, dim=-1).squeeze(0)
+            idx = int(self.torch.argmax(probs).item())
+            conf = float(probs[idx].item())
+            label = self.model.config.id2label.get(idx, "routine")
+            return label, round(conf, 4)
 
 
 # ---------------------------------------------------------------------------

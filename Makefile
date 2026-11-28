@@ -26,6 +26,16 @@ eval:
 drift-eval:
 	python3 eval/run_drift_eval.py --exp_id drift_mini_001
 
+train-data:
+	python3 training/prepare_m1_data.py --output-dir data/synthetic
+	python3 training/prepare_m2_data.py --output-dir data/synthetic --redteam-dir data/redteam
+
+train-m1-dry:
+	python3 training/train_m1_qlora.py --dry-run
+
+train-m2-dry:
+	python3 training/train_m2_triage.py --dry-run
+
 run-api:
 	uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8000
 
