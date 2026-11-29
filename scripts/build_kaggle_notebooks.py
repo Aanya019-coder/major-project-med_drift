@@ -248,33 +248,46 @@ val_dataset = M1Dataset("data/synthetic/m1_val.jsonl", tokenizer)
 print(f"Training samples: {len(train_dataset)}, Validation samples: {len(val_dataset)}")"""),
 
         code_cell("""# 7. Fine-Tuning Execution
+import inspect
 from transformers import Trainer, TrainingArguments
 
 OUTPUT_DIR = "results/train_m1/adapter"
 CHECKPOINT_DIR = "results/train_m1/checkpoints"
 
-training_args = TrainingArguments(
-    output_dir=CHECKPOINT_DIR,
-    num_train_epochs=3,
-    per_device_train_batch_size=4,
-    gradient_accumulation_steps=4,
-    learning_rate=2e-4,
-    lr_scheduler_type="cosine",
-    warmup_ratio=0.03,
-    logging_steps=25,
-    evaluation_strategy="steps",
-    eval_steps=100,
-    save_strategy="steps",
-    save_steps=100,
-    save_total_limit=2,
-    load_best_model_at_end=True,
-    metric_for_best_model="eval_loss",
-    greater_is_better=False,
-    fp16=not torch.cuda.is_bf16_supported(),
-    bf16=torch.cuda.is_bf16_supported(),
-    report_to="none",
-    dataloader_num_workers=0,
-)
+sig = inspect.signature(TrainingArguments.__init__).parameters
+args_dict = {
+    "output_dir": CHECKPOINT_DIR,
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 2e-4,
+    "lr_scheduler_type": "cosine",
+    "logging_steps": 25,
+    "save_steps": 100,
+    "eval_steps": 100,
+    "save_total_limit": 2,
+    "load_best_model_at_end": True,
+    "metric_for_best_model": "eval_loss",
+    "greater_is_better": False,
+    "fp16": not torch.cuda.is_bf16_supported(),
+    "bf16": torch.cuda.is_bf16_supported(),
+    "report_to": "none",
+    "dataloader_num_workers": 0,
+}
+if "warmup_ratio" in sig:
+    args_dict["warmup_ratio"] = 0.03
+elif "warmup_steps" in sig:
+    args_dict["warmup_steps"] = 50
+
+if "eval_strategy" in sig:
+    args_dict["eval_strategy"] = "steps"
+elif "evaluation_strategy" in sig:
+    args_dict["evaluation_strategy"] = "steps"
+
+if "save_strategy" in sig:
+    args_dict["save_strategy"] = "steps"
+
+training_args = TrainingArguments(**args_dict)
 
 trainer = Trainer(
     model=model,

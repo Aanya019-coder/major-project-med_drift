@@ -294,29 +294,43 @@ def train_m1(
     output_dir.mkdir(parents=True, exist_ok=True)
     checkpoint_dir = output_dir.parent / "checkpoints"
 
-    training_args = TrainingArguments(
-        output_dir=str(checkpoint_dir),
-        num_train_epochs=epochs,
-        per_device_train_batch_size=batch_size,
-        per_device_eval_batch_size=batch_size,
-        gradient_accumulation_steps=gradient_accumulation_steps,
-        learning_rate=learning_rate,
-        lr_scheduler_type="cosine",
-        warmup_ratio=0.03,
-        logging_steps=25,
-        evaluation_strategy="steps",
-        eval_steps=100,
-        save_strategy="steps",
-        save_steps=100,
-        save_total_limit=2,
-        load_best_model_at_end=True,
-        metric_for_best_model="eval_loss",
-        greater_is_better=False,
-        fp16=(compute_dtype == torch.float16 and torch.cuda.is_available()),
-        bf16=(compute_dtype == torch.bfloat16 and torch.cuda.is_available()),
-        report_to="none",
-        dataloader_num_workers=0,
-    )
+    import inspect
+
+    sig = inspect.signature(TrainingArguments.__init__).parameters
+    train_args_kwargs: dict[str, Any] = {
+        "output_dir": str(checkpoint_dir),
+        "num_train_epochs": epochs,
+        "per_device_train_batch_size": batch_size,
+        "per_device_eval_batch_size": batch_size,
+        "gradient_accumulation_steps": gradient_accumulation_steps,
+        "learning_rate": learning_rate,
+        "lr_scheduler_type": "cosine",
+        "logging_steps": 25,
+        "save_steps": 100,
+        "eval_steps": 100,
+        "save_total_limit": 2,
+        "load_best_model_at_end": True,
+        "metric_for_best_model": "eval_loss",
+        "greater_is_better": False,
+        "fp16": (compute_dtype == torch.float16 and torch.cuda.is_available()),
+        "bf16": (compute_dtype == torch.bfloat16 and torch.cuda.is_available()),
+        "report_to": "none",
+        "dataloader_num_workers": 0,
+    }
+    if "warmup_ratio" in sig:
+        train_args_kwargs["warmup_ratio"] = 0.03
+    elif "warmup_steps" in sig:
+        train_args_kwargs["warmup_steps"] = 50
+
+    if "eval_strategy" in sig:
+        train_args_kwargs["eval_strategy"] = "steps"
+    elif "evaluation_strategy" in sig:
+        train_args_kwargs["evaluation_strategy"] = "steps"
+
+    if "save_strategy" in sig:
+        train_args_kwargs["save_strategy"] = "steps"
+
+    training_args = TrainingArguments(**train_args_kwargs)
 
     trainer = Trainer(
         model=model,

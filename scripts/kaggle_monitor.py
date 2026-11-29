@@ -51,24 +51,40 @@ def get_status(client: KaggleClient, slug: str) -> tuple[str, str]:
 
 
 def download_outputs(client: KaggleClient, slug: str, dest_dir: Path) -> bool:
+    import requests
+    from kagglesdk.kernels.types.kernels_api_service import ApiListKernelSessionOutputRequest
+
     print(f"Downloading outputs for {slug} to {dest_dir}...")
     dest_dir.mkdir(parents=True, exist_ok=True)
-    zip_path = dest_dir.parent / f"{slug}_output.zip"
+    out_parent = dest_dir.parent
 
-    req = ApiDownloadKernelOutputRequest()
+    req = ApiListKernelSessionOutputRequest()
     req.user_name = USER_NAME
     req.kernel_slug = slug
 
     try:
-        data = client.kernels.kernels_api_client.download_kernel_output_zip(req)
-        with open(zip_path, "wb") as f:
-            f.write(data)
-        print(f"Saved output zip to {zip_path} ({zip_path.stat().st_size} bytes)")
+        resp = client.kernels.kernels_api_client.list_kernel_session_output(req)
+        d = resp.to_dict()
+        downloaded = False
+        for f in d.get("files", []):
+            fname = f["fileName"]
+            url = f["url"]
+            if fname.endswith(".zip") or fname.endswith(".json"):
+                target = out_parent / Path(fname).name
+                print(f"Downloading {fname} -> {target}...")
+                r = requests.get(url, stream=True)
+                r.raise_for_status()
+                with open(target, "wb") as dst:
+                    for chunk in r.iter_content(chunk_size=8192):
+                        dst.write(chunk)
+                print(f"Saved {target} ({target.stat().st_size} bytes)")
+                if target.name.endswith(".zip"):
+                    print(f"Extracting {target} to {PROJECT_ROOT}...")
+                    with zipfile.ZipFile(target, "r") as z:
+                        z.extractall(PROJECT_ROOT)
+                    downloaded = True
 
-        with zipfile.ZipFile(zip_path, "r") as z:
-            z.extractall(dest_dir)
-        print(f"Extracted outputs to {dest_dir}")
-        return True
+        return downloaded
     except Exception as e:
         print(f"Error downloading outputs for {slug}: {e}")
         return False
