@@ -104,7 +104,13 @@ def main() -> None:
         print(f"\n--- Kaggle GPU Training Status [{time.strftime('%Y-%m-%d %H:%M:%S')}] ---")
         for key in targets:
             job = JOBS[key]
-            status_str, failure = get_status(client, job["slug"])
+            try:
+                status_str, failure = get_status(client, job["slug"])
+            except Exception as e:
+                print(f"[{key.upper()}] Transient network error checking {job['slug']}: {e}")
+                all_done = False
+                continue
+
             url = f"https://www.kaggle.com/code/{USER_NAME}/{job['slug']}"
             print(f"[{key.upper()}] {job['slug']}: {status_str}")
             print(f"     URL: {url}")
