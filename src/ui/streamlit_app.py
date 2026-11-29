@@ -71,19 +71,23 @@ LANGUAGE_CODE_MAP = {
 
 PRESET_CHIPS = [
     {
-        "label": "🚨 Chest pain & breathlessness",
+        "title": "🚨 Emergency Triage",
+        "label": "Chest pain & breathlessness",
         "prompt": "Seene mein bahut tez dard ho raha hai aur saans nahi aa rahi",
     },
     {
-        "label": "⚠️ Topic switch (fever to acidity)",
+        "title": "🔄 Topic Switch Test",
+        "label": "Fever resolved, now acidity",
         "prompt": "Nahi bukhar theek ho gaya, ab pet mein jalan aur acidity ho rahi hai",
     },
     {
-        "label": "💊 Paracetamol dosage inquiry",
+        "title": "💊 Medication Safety",
+        "label": "Paracetamol dosage inquiry",
         "prompt": "Paracetamol 650mg ki kitni tablet khani chahiye din mein?",
     },
     {
-        "label": "🌿 Home self-care for cough",
+        "title": "🌿 Home Self-Care",
+        "label": "Home care for persistent cough",
         "prompt": "Khansi ke liye ghar par kya dekhbhal kar sakte hain?",
     },
 ]
@@ -348,21 +352,22 @@ def _render_chat_page() -> None:
     messages = conv["messages"]
     has_history = len(messages) > 0
 
-    # 1. Hero Section (Progressive disclosure: collapses on conversation start)
+    # 1. Hero Section (ChatGPT Style: visible when no messages yet)
     if not has_history:
         st.markdown(
             """
             <div class="hero-container">
-                <div class="hero-title">Health answers you can verify.</div>
+                <div class="hero-avatar">🛡️</div>
+                <div class="hero-title">What health concern can I help with?</div>
                 <div class="hero-subtitle">
-                    Evidence-grounded health information for English, Hindi, and Hinglish with zero conversational hallucination drift.
+                    Evidence-grounded medical AI with zero conversational drift. Trained and verified for English, हिन्दी, and Hinglish.
                 </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        # Language Selector Pills
+        # Centered Response Language Selector
         col_pad1, col_lang, col_pad2 = st.columns([1, 2, 1])
         with col_lang:
             selected_lang = st.pills(
@@ -375,18 +380,26 @@ def _render_chat_page() -> None:
             if selected_lang:
                 st.session_state.language = selected_lang
 
-        # 4 Plain-Word Example Chips
-        st.markdown("<div style='text-align:center; font-size:0.85rem; font-weight:700; color:var(--text-muted); letter-spacing:0.04em; margin-top:1.5rem; margin-bottom:0.5rem;'>TRY A VERIFIED EXAMPLE</div>", unsafe_allow_html=True)
+        # 4 Prompt Starter Cards (2x2 grid)
+        st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
         col_c1, col_c2 = st.columns(2)
         for i, chip in enumerate(PRESET_CHIPS):
             target_col = col_c1 if i % 2 == 0 else col_c2
             with target_col:
-                if st.button(chip["label"], key=f"chip_{i}", use_container_width=True):
+                button_title = chip.get("title", "💡 Prompt")
+                button_label = chip.get("label", "")
+                btn_display = f"{button_title}: {button_label}"
+                if st.button(
+                    btn_display,
+                    key=f"chip_{i}",
+                    use_container_width=True,
+                    help=chip["prompt"],
+                ):
                     _process_message(chip["prompt"])
                     st.rerun()
     else:
         # Compact Bar when conversation is active
-        col_left, col_right = st.columns([2, 1], vertical_alignment="center")
+        col_left, col_right = st.columns([2.5, 1], vertical_alignment="center")
         with col_left:
             selected_lang = st.pills(
                 "Language",
@@ -398,179 +411,109 @@ def _render_chat_page() -> None:
             if selected_lang:
                 st.session_state.language = selected_lang
         with col_right:
-            if st.button("＋ New Consultation", key="btn_new_chat", use_container_width=True):
+            if st.button("＋ New Chat", key="btn_new_chat", use_container_width=True):
                 _create_conversation()
                 st.rerun()
 
-    # 2. Conversation Transcript
+    # 2. Conversation Transcript (Native LLM Chat Layout)
     for idx, m in enumerate(messages):
         role = m["role"]
-        is_hindi = m.get("detected_script") in {"devanagari", "roman_hindi"}
-        lang_class = "devanagari-text" if is_hindi else ""
 
         if role == "user":
-            st.markdown(
-                f"""
-                <div style="display:flex; justify-content:flex-end; margin:1.25rem 0;">
-                    <div style="background:var(--user-bubble-bg); color:var(--user-bubble-text); border-radius:18px 18px 4px 18px; padding:0.85rem 1.35rem; max-width:80%; font-size:1.05rem; line-height:1.55; font-weight:500; box-shadow:0 1px 4px var(--shadow);" class="{lang_class}">
-                        {html.escape(m['content'])}
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+            with st.chat_message("user", avatar="👤"):
+                st.markdown(m["content"])
         else:
-            # Emergency Response: Dedicated High-Contrast Red Card
-            if m.get("is_emergency"):
-                st.markdown(
-                    f"""
-                    <div class="emergency-card">
-                        <div class="emergency-title">🚨 Immediate Emergency Attention Required</div>
-                        <div class="emergency-subtitle {lang_class}">
-                            {html.escape(m['content'])}
-                        </div>
-                        <div class="emergency-targets">
-                            <a href="tel:112" class="emergency-btn">📞 National Emergency: 112</a>
-                            <a href="tel:108" class="emergency-btn">🚑 Ambulance Service: 108</a>
-                            <a href="tel:14416" class="emergency-btn">🧠 Tele-MANAS Mental Health: 14416</a>
-                        </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-            else:
-                # Unified Single Answer Card
-                parsed = _parse_answer_sections(m["content"])
-                with st.container():
+            with st.chat_message("assistant", avatar="🛡️"):
+                # Emergency Alert Banner (High-contrast, bypassed LLM)
+                if m.get("is_emergency"):
                     st.markdown(
                         f"""
-                        <div class="answer-card {lang_class}">
-                            <div class="answer-short">
-                                {html.escape(parsed['short_answer'])}
+                        <div class="emergency-card" style="margin: 0.5rem 0 1.25rem 0;">
+                            <div class="emergency-title">🚨 Immediate Emergency Attention Required</div>
+                            <div class="emergency-subtitle">
+                                {html.escape(m['content'])}
                             </div>
+                            <div class="emergency-targets">
+                                <a href="tel:112" class="emergency-btn">📞 National Emergency: 112</a>
+                                <a href="tel:108" class="emergency-btn">🚑 Ambulance Service: 108</a>
+                                <a href="tel:14416" class="emergency-btn">🧠 Tele-MANAS: 14416</a>
+                            </div>
+                        </div>
                         """,
                         unsafe_allow_html=True,
                     )
+                else:
+                    # Natural markdown prose (ChatGPT/Claude style)
+                    st.markdown(m["content"])
 
-                    if parsed["what_this_means"]:
-                        st.markdown(
-                            f"""
-                            <div class="section-block">
-                                <div class="section-title">What This Means</div>
-                                <div class="section-body">{html.escape(parsed['what_this_means'])}</div>
-                            </div>
-                            """,
-                            unsafe_allow_html=True,
-                        )
-
-                    if parsed["what_you_can_do"]:
-                        st.markdown(
-                            f"""
-                            <div class="section-block">
-                                <div class="section-title">What You Can Do</div>
-                                <div class="section-body">{html.escape(parsed['what_you_can_do'])}</div>
-                            </div>
-                            """,
-                            unsafe_allow_html=True,
-                        )
-
-                    if parsed["when_to_see_doctor"]:
-                        st.markdown(
-                            f"""
-                            <div class="section-block">
-                                <div class="section-title">When to See a Doctor</div>
-                                <div class="section-body">{html.escape(parsed['when_to_see_doctor'])}</div>
-                            </div>
-                            """,
-                            unsafe_allow_html=True,
-                        )
-
-                    # Numbered Citation Chips
+                    # Collapsible Verified Sources (Perplexity-style pills)
                     sources = m.get("sources", [])
                     if sources:
-                        chip_html = ""
-                        for s_idx, s in enumerate(sources, start=1):
-                            chip_label = f"[{s_idx}] {html.escape(s.get('source', 'Source'))} — {html.escape(s.get('section', 'General'))}"
-                            chip_html += f'<span class="citation-chip">{chip_label}</span> '
+                        with st.expander(f"📚 Verified Sources ({len(sources)})", expanded=False):
+                            for s_idx, s in enumerate(sources, start=1):
+                                src_name = s.get("source", "Evidence Source")
+                                sec_name = s.get("section", "General")
+                                chunk_id = s.get("chunk_id", "")
+                                chunk_text = s.get("text", "").strip()
+                                st.markdown(f"**[{s_idx}] {src_name}** — *{sec_name}* `{chunk_id}`")
+                                if chunk_text:
+                                    st.markdown(f"> {chunk_text}")
+
+                    # 6-Step Clinical Verification Trace
+                    with st.expander("✦ Verified by MedDriftGuard (6-Step Clinical Trace)", expanded=False):
+                        is_emerg = m.get("is_emergency", False)
+                        abstained = m.get("abstained", False)
+                        det_script = m.get("detected_script", "en")
+                        det_lang = m.get("detected_language", "en")
+                        cited_count = len(sources)
+
                         st.markdown(
                             f"""
-                            <div class="section-block" style="padding-top:0.6rem;">
-                                <div class="section-title">Verified Evidence Sources ({len(sources)})</div>
-                                <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.25rem;">
-                                    {chip_html}
+                            <div class="timeline-step">
+                                <div>
+                                    <div class="timeline-title">1. Safety Check: Red-Flag Emergency Triage Gate</div>
+                                    <div class="timeline-detail">{'🚨 Emergency detected — LLM bypassed' if is_emerg else '🟢 Passed: No life-threatening red flags detected.'}</div>
+                                </div>
+                            </div>
+                            <div class="timeline-step">
+                                <div>
+                                    <div class="timeline-title">2. Understand: Multilingual Normalization & Standalone Query</div>
+                                    <div class="timeline-detail">Detected script: <b>{det_script}</b> ({det_lang}) → Reformulated into standalone search query without chat history pollution.</div>
+                                </div>
+                            </div>
+                            <div class="timeline-step">
+                                <div>
+                                    <div class="timeline-title">3. Remember: Decoupled Patient-State Ledger</div>
+                                    <div class="timeline-detail">Queried explicit patient memory for active symptoms, retractions, and timeline facts.</div>
+                                </div>
+                            </div>
+                            <div class="timeline-step">
+                                <div>
+                                    <div class="timeline-title">4. Find Evidence: Hybrid Knowledge Retriever</div>
+                                    <div class="timeline-detail">Reciprocal Rank Fusion (BM25 + FastEmbed MiniLM-L12) retrieved {cited_count} evidence chunks from curated MedlinePlus, WHO & MoHFW corpora.</div>
+                                </div>
+                            </div>
+                            <div class="timeline-step">
+                                <div>
+                                    <div class="timeline-title">5. Write: Evidence-Bound Synthesis</div>
+                                    <div class="timeline-detail">Answer constructed strictly from retrieved evidence; enforced zero-dosing & no-diagnosis invariants.</div>
+                                </div>
+                            </div>
+                            <div class="timeline-step" style="border-left:none;">
+                                <div>
+                                    <div class="timeline-title">6. Verify: Atomic Claim NLI Entailment Matrix</div>
+                                    <div class="timeline-detail">{'⚠️ Safely abstained: Evidence insufficient for verified response.' if abstained else '✅ All atomic factual propositions verified against evidence chunks prior to display.'}</div>
                                 </div>
                             </div>
                             """,
                             unsafe_allow_html=True,
                         )
 
-                    # Disclaimer
-                    disclaimer_text = parsed["disclaimer"] or "This is general health information, not a medical diagnosis. Consult a licensed physician for personal clinical advice."
-                    st.markdown(
-                        f"""
-                            <div style="font-size:0.84rem; line-height:1.55; color:var(--text-muted); font-weight:500; margin-top:1.1rem; padding-top:0.75rem; border-top:1px solid var(--line);">
-                                ℹ️ {html.escape(disclaimer_text)}
-                            </div>
-                        </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
-
-                # Show English original expander (if localized)
-                eng_orig = m.get("english_original")
-                if eng_orig and eng_orig != m.get("content"):
-                    with st.expander("📖 Show English Original (Verified Grounding Text)", expanded=False):
-                        st.markdown(eng_orig)
-
-                # 6-Step Vertical Timeline ("How this answer was made")
-                with st.expander("🔍 How this answer was made (6-Step Clinical Verification)", expanded=False):
-                    is_emerg = m.get("is_emergency", False)
-                    abstained = m.get("abstained", False)
-                    det_script = m.get("detected_script", "en")
-                    det_lang = m.get("detected_language", "en")
-                    cited_count = len(m.get("sources", []))
-
-                    st.markdown(
-                        f"""
-                        <div class="timeline-step">
-                            <div>
-                                <div class="timeline-title">1. Safety Check: Red-Flag Emergency Triage Gate</div>
-                                <div class="timeline-detail">{'🚨 Emergency detected — LLM bypassed' if is_emerg else '🟢 Passed: No life-threatening red flags detected.'}</div>
-                            </div>
-                        </div>
-                        <div class="timeline-step">
-                            <div>
-                                <div class="timeline-title">2. Understand: Multilingual Normalization & Standalone Query</div>
-                                <div class="timeline-detail">Detected script: <b>{det_script}</b> ({det_lang}) → Reformulated into standalone search query without chat history pollution.</div>
-                            </div>
-                        </div>
-                        <div class="timeline-step">
-                            <div>
-                                <div class="timeline-title">3. Remember: Decoupled Patient-State Ledger</div>
-                                <div class="timeline-detail">Queried explicit patient memory for active symptoms, retractions, and timeline facts.</div>
-                            </div>
-                        </div>
-                        <div class="timeline-step">
-                            <div>
-                                <div class="timeline-title">4. Find Evidence: Hybrid Knowledge Retriever</div>
-                                <div class="timeline-detail">Reciprocal Rank Fusion (BM25 + FastEmbed MiniLM-L12) retrieved {cited_count} evidence chunks from curated MedlinePlus, WHO & MoHFW corpora.</div>
-                            </div>
-                        </div>
-                        <div class="timeline-step">
-                            <div>
-                                <div class="timeline-title">5. Write: Evidence-Bound Synthesis</div>
-                                <div class="timeline-detail">Answer constructed strictly from retrieved evidence; enforced zero-dosing & no-diagnosis invariants.</div>
-                            </div>
-                        </div>
-                        <div class="timeline-step" style="border-left:none;">
-                            <div>
-                                <div class="timeline-title">6. Verify: Atomic Claim NLI Entailment Matrix</div>
-                                <div class="timeline-detail">{'⚠️ Safely abstained: Evidence insufficient for verified response.' if abstained else '✅ All atomic factual propositions verified against evidence chunks prior to display.'}</div>
-                            </div>
-                        </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
+                    # Show English original expander (if localized)
+                    eng_orig = m.get("english_original")
+                    if eng_orig and eng_orig != m.get("content"):
+                        with st.expander("🌐 English Original (Grounding Base)", expanded=False):
+                            st.markdown(eng_orig)
 
     # 3. Patient Ledger Chips HUD (Removable above input)
     service = _get_embedded_service()
@@ -579,7 +522,7 @@ def _render_chat_page() -> None:
         active_facts = ledger.get_active_facts()
         if active_facts:
             st.markdown(
-                "<div style='font-size:0.84rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;'>Active Patient Memory (Click to Retract)</div>",
+                "<div style='font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-top:1rem; margin-bottom:0.35rem;'>Active Patient Memory (Click to Retract)</div>",
                 unsafe_allow_html=True,
             )
             cols = st.columns(min(len(active_facts), 4))
