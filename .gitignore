@@ -23,6 +23,10 @@ generated_indexes/
 *.faiss.json
 *.pkl
 *.bin
+*.safetensors
+*.zip
+*.pt
+*.pth
 
 # Environment and secrets
 .env
