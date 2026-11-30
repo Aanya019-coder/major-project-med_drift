@@ -98,11 +98,11 @@ def download_outputs(client: KaggleClient, slug: str, dest_dir: Path) -> bool:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--watch", action="store_true", help="Poll every 30 seconds until completed")
-    parser.add_argument("--job", choices=["m1", "m2", "all"], default="all")
+    parser.add_argument("--job", choices=["m1", "m2", "m3", "all"], default="all")
     args = parser.parse_args()
 
     client = KaggleClient()
-    targets = [args.job] if args.job != "all" else ["m2", "m1"]
+    targets = [args.job] if args.job != "all" else ["m3", "m2", "m1"]
 
     while True:
         all_done = True

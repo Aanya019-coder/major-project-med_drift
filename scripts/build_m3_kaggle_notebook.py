@@ -161,13 +161,13 @@ model.print_trainable_parameters()"""),
         code_cell("""# 6. Execute M3 Training with Assistant Loss Masking
 import inspect
 from transformers import Trainer, TrainingArguments
-from training.train_m3_generator import M3GenerationDataset, load_dataset_records, pad_collate_fn
+from training.train_m3_generator import M3GenerationDataset, load_dataset_records, collate_fn
 
 train_records = load_dataset_records(Path("data/synthetic/m3_train.jsonl"))
 val_records = load_dataset_records(Path("data/synthetic/m3_val.jsonl"))
 
-train_ds = M3GenerationDataset(train_records, tokenizer, max_seq_length=1536)
-val_ds = M3GenerationDataset(val_records, tokenizer, max_seq_length=1536)
+train_ds = M3GenerationDataset(train_records, tokenizer, max_seq_length=1024)
+val_ds = M3GenerationDataset(val_records, tokenizer, max_seq_length=1024)
 
 sig = inspect.signature(TrainingArguments.__init__).parameters
 args_kwargs = {
@@ -176,6 +176,7 @@ args_kwargs = {
     "per_device_train_batch_size": 2,
     "per_device_eval_batch_size": 2,
     "gradient_accumulation_steps": 4,
+    "gradient_checkpointing": True,
     "learning_rate": 2e-4,
     "logging_steps": 5,
     "save_strategy": "epoch",
@@ -200,7 +201,7 @@ trainer = Trainer(
     args=training_args,
     train_dataset=train_ds,
     eval_dataset=val_ds,
-    data_collator=lambda b: pad_collate_fn(b, tokenizer.pad_token_id),
+    data_collator=lambda b: collate_fn(b, tokenizer.pad_token_id),
 )
 
 print("Starting training loop...")

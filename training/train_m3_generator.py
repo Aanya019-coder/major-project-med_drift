@@ -105,35 +105,30 @@ class M3GenerationDataset:
         }
 
 
-def pad_collate_fn(batch: list[dict[str, Any]], pad_token_id: int) -> dict[str, Any]:
+def collate_fn(batch: list[dict[str, Any]], pad_token_id: int) -> dict[str, Any]:
     import torch
 
-    max_len = max(item["input_ids"].size(0) for item in batch)
-
-    batch_input_ids = []
-    batch_attention_mask = []
-    batch_labels = []
+    max_len = max(len(item["input_ids"]) for item in batch)
+    input_ids_batch = []
+    attention_mask_batch = []
+    labels_batch = []
 
     for item in batch:
-        seq_len = item["input_ids"].size(0)
-        pad_len = max_len - seq_len
-
-        input_ids = torch.cat(
-            [item["input_ids"], torch.full((pad_len,), pad_token_id, dtype=torch.long)]
+        pad_len = max_len - len(item["input_ids"])
+        input_ids_batch.append(
+            torch.cat([item["input_ids"], torch.full((pad_len,), pad_token_id, dtype=torch.long)])
         )
-        attention_mask = torch.cat(
-            [item["attention_mask"], torch.zeros((pad_len,), dtype=torch.long)]
+        attention_mask_batch.append(
+            torch.cat([item["attention_mask"], torch.zeros(pad_len, dtype=torch.long)])
         )
-        labels = torch.cat([item["labels"], torch.full((pad_len,), -100, dtype=torch.long)])
-
-        batch_input_ids.append(input_ids)
-        batch_attention_mask.append(attention_mask)
-        batch_labels.append(labels)
+        labels_batch.append(
+            torch.cat([item["labels"], torch.full((pad_len,), -100, dtype=torch.long)])
+        )
 
     return {
-        "input_ids": torch.stack(batch_input_ids),
-        "attention_mask": torch.stack(batch_attention_mask),
-        "labels": torch.stack(batch_labels),
+        "input_ids": torch.stack(input_ids_batch),
+        "attention_mask": torch.stack(attention_mask_batch),
+        "labels": torch.stack(labels_batch),
     }
 
 
@@ -222,6 +217,7 @@ def train_m3(
         "per_device_train_batch_size": batch_size,
         "per_device_eval_batch_size": batch_size,
         "gradient_accumulation_steps": gradient_accumulation_steps,
+        "gradient_checkpointing": True,
         "learning_rate": learning_rate,
         "logging_steps": 10,
         "save_strategy": "epoch",
@@ -246,7 +242,7 @@ def train_m3(
         args=training_args,
         train_dataset=train_dataset,
         eval_dataset=val_dataset,
-        data_collator=lambda batch: pad_collate_fn(batch, tokenizer.pad_token_id),
+        data_collator=lambda batch: collate_fn(batch, tokenizer.pad_token_id),
     )
 
     logger.info("Executing M3 training loop...")
