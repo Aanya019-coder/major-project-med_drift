@@ -56,6 +56,45 @@
     --code-text: #f0f6fc;
     --code-border: #30363d;
   }
+
+  [data-testid="stBottom"],
+  [data-testid="stBottom"] > div,
+  [data-testid="stBottom"] div {
+    background: #0e1117 !important;
+    background-color: #0e1117 !important;
+  }
+
+  [data-testid="stChatInput"],
+  [data-testid="stChatInput"] > div,
+  [data-testid="stChatInput"] div,
+  [data-testid="stChatFloatingInputContainer"] {
+    background: #1f242c !important;
+    background-color: #1f242c !important;
+    color: #f0f6fc !important;
+    border-color: #30363d !important;
+  }
+
+  [data-testid="stChatInput"] textarea,
+  [data-testid="stChatInputTextArea"],
+  div[data-testid="stChatInput"] textarea {
+    color: #f0f6fc !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    -webkit-text-fill-color: #f0f6fc !important;
+  }
+
+  [data-testid="stChatInput"] textarea::placeholder,
+  [data-testid="stChatInputTextArea"]::placeholder,
+  div[data-testid="stChatInput"] textarea::placeholder {
+    color: #8b949e !important;
+    -webkit-text-fill-color: #8b949e !important;
+  }
+
+  [data-testid="stChatInputSubmitButton"] svg,
+  [data-testid="stChatInput"] button svg {
+    fill: #58a6ff !important;
+    color: #58a6ff !important;
+  }
 }
 
 [data-theme="dark"], .stApp[data-theme="dark"], body.dark-mode {
@@ -80,6 +119,46 @@
   --code-bg: #161b22;
   --code-text: #f0f6fc;
   --code-border: #30363d;
+}
+
+[data-theme="dark"] [data-testid="stBottom"],
+[data-theme="dark"] [data-testid="stBottom"] > div,
+[data-theme="dark"] [data-testid="stBottom"] div,
+.stApp[data-theme="dark"] [data-testid="stBottom"],
+.stApp[data-theme="dark"] [data-testid="stBottom"] > div,
+.stApp[data-theme="dark"] [data-testid="stBottom"] div {
+  background: #0e1117 !important;
+  background-color: #0e1117 !important;
+}
+
+[data-theme="dark"] [data-testid="stChatInput"],
+[data-theme="dark"] [data-testid="stChatInput"] > div,
+[data-theme="dark"] [data-testid="stChatInput"] div,
+.stApp[data-theme="dark"] [data-testid="stChatInput"],
+.stApp[data-theme="dark"] [data-testid="stChatInput"] > div,
+.stApp[data-theme="dark"] [data-testid="stChatInput"] div {
+  background: #1f242c !important;
+  background-color: #1f242c !important;
+  color: #f0f6fc !important;
+  border-color: #30363d !important;
+}
+
+[data-theme="dark"] [data-testid="stChatInput"] textarea,
+[data-theme="dark"] [data-testid="stChatInputTextArea"],
+.stApp[data-theme="dark"] [data-testid="stChatInput"] textarea,
+.stApp[data-theme="dark"] [data-testid="stChatInputTextArea"] {
+  color: #f0f6fc !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-text-fill-color: #f0f6fc !important;
+}
+
+[data-theme="dark"] [data-testid="stChatInput"] textarea::placeholder,
+[data-theme="dark"] [data-testid="stChatInputTextArea"]::placeholder,
+.stApp[data-theme="dark"] [data-testid="stChatInput"] textarea::placeholder,
+.stApp[data-theme="dark"] [data-testid="stChatInputTextArea"]::placeholder {
+  color: #8b949e !important;
+  -webkit-text-fill-color: #8b949e !important;
 }
 
 /* Global Typography & Centered Container */
@@ -300,33 +379,76 @@ button[kind="pillsActive"] * {
 
 /* Bottom Chat Bar Container */
 [data-testid="stBottom"],
-[data-testid="stBottom"] > div {
+[data-testid="stBottom"] > div,
+[data-testid="stBottom"] div {
   background: var(--bg) !important;
   background-color: var(--bg) !important;
 }
 
-/* Chat Input Styling */
-[data-testid="stChatInput"] {
+/* Chat Input Styling (Container & Inner Elements) */
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] div,
+[data-testid="stChatFloatingInputContainer"],
+[data-testid="stChatFloatingInputContainer"] > div {
+  background: var(--surface) !important;
   background-color: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+[data-testid="stChatInput"] {
   border: 1.5px solid var(--border) !important;
   border-radius: var(--radius-pill) !important;
   box-shadow: 0 2px 14px var(--shadow) !important;
+  overflow: hidden !important;
 }
 
-[data-testid="stChatInput"]:focus-within {
+[data-testid="stChatInput"] > div {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+[data-testid="stChatInput"]:focus-within,
+[data-testid="stChatInput"] > div:focus-within {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 3px var(--accent-soft) !important;
 }
 
-[data-testid="stChatInput"] textarea {
+[data-testid="stChatInput"] textarea,
+[data-testid="stChatInputTextArea"],
+div[data-testid="stChatInput"] textarea {
   color: var(--text) !important;
+  background: transparent !important;
   background-color: transparent !important;
   font-size: 1.05rem !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-text-fill-color: var(--text) !important;
 }
 
-[data-testid="stChatInput"] textarea::placeholder {
+[data-testid="stChatInput"] textarea::placeholder,
+[data-testid="stChatInputTextArea"]::placeholder,
+div[data-testid="stChatInput"] textarea::placeholder {
   color: var(--secondary) !important;
-  opacity: 1 !important;
+  opacity: 0.8 !important;
+  -webkit-text-fill-color: var(--secondary) !important;
+}
+
+/* Chat Input Submit Button */
+[data-testid="stChatInputSubmitButton"],
+[data-testid="stChatInputSubmitButton"] button,
+div[data-testid="stChatInput"] button {
+  background-color: transparent !important;
+  background: transparent !important;
+  border: none !important;
+  color: var(--accent) !important;
+}
+
+[data-testid="stChatInputSubmitButton"] svg,
+[data-testid="stChatInput"] button svg {
+  fill: var(--accent) !important;
+  color: var(--accent) !important;
 }
 
 /* Text Input in Sources */
