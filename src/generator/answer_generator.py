@@ -128,6 +128,7 @@ class MedicalAnswerGenerator:
                     "url": chunk.url,
                     "section": chunk.section,
                     "text": chunk.text,
+                    "topic": chunk.topic,
                 }
                 for chunk in chunks
             ],

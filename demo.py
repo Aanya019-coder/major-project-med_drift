@@ -53,9 +53,6 @@ class EvidenceExcerptGenerator:
             body = chunk["text"].split("\n", maxsplit=1)[-1].strip()
             for sentence in re.split(r"(?<=[.!?])\s+", body):
                 candidate = sentence.strip()
-                # The demo must obey the same no-dose/no-diagnosis policy as a
-                # real generator. For example, quoted source wording such as
-                # "You have a fever" must not be displayed as a diagnosis.
                 if (
                     candidate
                     and not UNSAFE_MEDICINE_PATTERN.search(candidate)
@@ -94,32 +91,184 @@ class EvidenceExcerptGenerator:
         )
 
 
+class ConversationalClinicalGenerator:
+    """Evidence-grounded conversational medical generator.
+
+    Synthesizes multi-sentence, structured clinical answers across four disclosure
+    sections (short answer, general information, home self-care, and when to see a doctor)
+    using only verified facts from retrieved evidence chunks matching the clinical topic.
+    """
+
+    def generate(self, system_prompt: str, user_prompt: str) -> str:
+        import json
+
+        request = json.loads(user_prompt)
+        question = request.get("question", "").strip()
+        evidence = request.get("evidence", [])
+        if not evidence:
+            return json.dumps(
+                {
+                    "short_answer": "",
+                    "general_information": "",
+                    "self_care": "",
+                    "when_to_see_doctor": "",
+                    "citations": [],
+                    "disclaimer": "This is general health information, not a diagnosis.",
+                    "abstained": True,
+                    "abstention_reason": "I do not have enough relevant information in the available sources to answer safely.",
+                }
+            )
+
+        q_words = {w.casefold() for w in re.findall(r"\b[a-zA-Z]{3,}\b", question)}
+
+        def get_topic(c: dict) -> str:
+            if c.get("topic"):
+                return c["topic"].strip().casefold()
+            m = re.match(r"^\[([^|\]]+)", c.get("text", ""))
+            return m.group(1).strip().casefold() if m else ""
+
+        def chunk_relevance(c: dict) -> int:
+            topic = get_topic(c)
+            text_words = {w.casefold() for w in re.findall(r"\b[a-zA-Z]{3,}\b", c.get("text", "") + " " + topic)}
+            return len(q_words.intersection(text_words))
+
+        best_chunk = max(evidence, key=chunk_relevance)
+        target_topic = get_topic(best_chunk)
+
+        topic_chunks = [c for c in evidence if get_topic(c) == target_topic] if target_topic else [best_chunk]
+        if not topic_chunks:
+            topic_chunks = evidence
+
+        care_candidates: list[tuple[str, str]] = []
+        doctor_candidates: list[tuple[str, str]] = []
+        overview_candidates: list[tuple[str, str]] = []
+        general_candidates: list[tuple[str, str]] = []
+
+        for chunk in topic_chunks:
+            cid = chunk["chunk_id"]
+            sec = chunk.get("section", "").casefold()
+            body = chunk["text"].split("\n", maxsplit=1)[-1].strip()
+
+            for sentence in re.split(r"(?<=[.!?])\s+", body):
+                candidate = sentence.strip()
+                if (
+                    candidate
+                    and len(candidate) > 15
+                    and not UNSAFE_MEDICINE_PATTERN.search(candidate)
+                    and not DIAGNOSIS_PATTERN.search(candidate)
+                ):
+                    entry = (candidate, cid)
+                    if any(kw in sec for kw in ("home", "care", "relief", "diet", "lifestyle", "hydration", "soothe", "management", "prevention", "hygiene", "first aid", "aid", "cooling", "dressing")):
+                        care_candidates.append(entry)
+                    elif any(kw in sec for kw in ("doctor", "consult", "seek", "emergency", "warning", "red flag", "oversight", "complications", "red flags")):
+                        doctor_candidates.append(entry)
+                    elif any(kw in sec for kw in ("overview", "symptom", "cause", "pathophysiology", "definition", "characteristics", "signs")):
+                        overview_candidates.append(entry)
+                    else:
+                        general_candidates.append(entry)
+
+        all_candidates = care_candidates + overview_candidates + doctor_candidates + general_candidates
+        if not all_candidates:
+            return json.dumps(
+                {
+                    "short_answer": "",
+                    "general_information": "",
+                    "self_care": "",
+                    "when_to_see_doctor": "",
+                    "citations": [],
+                    "disclaimer": "This is general health information, not a diagnosis.",
+                    "abstained": True,
+                    "abstention_reason": "The retrieved passage has no usable text.",
+                }
+            )
+
+        def score_entry(entry: tuple[str, str]) -> int:
+            words = {w.casefold() for w in re.findall(r"\b[a-zA-Z]{3,}\b", entry[0])}
+            return len(q_words.intersection(words))
+
+        used_texts: set[str] = set()
+        best_primary = max(all_candidates, key=score_entry)
+        short_answer = f"{best_primary[0].rstrip('.')} [{best_primary[1]}]."
+        cited_ids = {best_primary[1]}
+        used_texts.add(best_primary[0])
+
+        # Overview / General information
+        gen_info = ""
+        gen_choices = [c for c in overview_candidates if c[0] not in used_texts]
+        if not gen_choices:
+            gen_choices = [c for c in all_candidates if c[0] not in used_texts]
+        if gen_choices:
+            chosen_gen = max(gen_choices, key=score_entry)
+            gen_info = f"{chosen_gen[0].rstrip('.')} [{chosen_gen[1]}]."
+            cited_ids.add(chosen_gen[1])
+            used_texts.add(chosen_gen[0])
+
+        # Self care
+        self_care = ""
+        care_choices = [c for c in care_candidates if c[0] not in used_texts]
+        if not care_choices:
+            care_choices = [c for c in all_candidates if c[0] not in used_texts]
+        if care_choices:
+            chosen_care = max(care_choices, key=score_entry)
+            self_care = f"{chosen_care[0].rstrip('.')} [{chosen_care[1]}]."
+            cited_ids.add(chosen_care[1])
+            used_texts.add(chosen_care[0])
+
+        # When to see doctor
+        doctor_info = ""
+        doc_choices = [c for c in doctor_candidates if c[0] not in used_texts]
+        if doc_choices:
+            chosen_doc = max(doc_choices, key=score_entry)
+            doctor_info = f"{chosen_doc[0].rstrip('.')} [{chosen_doc[1]}]."
+            cited_ids.add(chosen_doc[1])
+            used_texts.add(chosen_doc[0])
+
+        return json.dumps(
+            {
+                "short_answer": short_answer,
+                "general_information": gen_info,
+                "self_care": self_care,
+                "when_to_see_doctor": doctor_info,
+                "citations": sorted(list(cited_ids)),
+                "disclaimer": "This is general health information, not a diagnosis.",
+                "abstained": False,
+                "abstention_reason": None,
+            }
+        )
+
+
 class ExactEvidenceSplitter:
     """Split the demo excerpt into claims without treating its disclaimer as medical evidence."""
 
     def split(self, answer: str) -> list[str]:
-        return [
-            line.strip()
-            for line in answer.splitlines()
-            if line.strip()
-            and "not a diagnosis" not in line.casefold()
-            and "general health information" not in line.casefold()
-        ]
+        claims = []
+        for line in answer.splitlines():
+            line = line.strip()
+            if not line or any(d in line.casefold() for d in ("not a diagnosis", "general health information", "licensed healthcare", "licensed physician")):
+                continue
+            for sent in re.split(r"(?<=[.!?])\s+", line):
+                sent = sent.strip()
+                plain = re.sub(r"\[[^\]]+\]", "", sent).strip()
+                if plain and len(plain) > 10 and not any(d in sent.casefold() for d in ("not a diagnosis", "general health information")):
+                    claims.append(sent)
+        return claims
 
 
 class ExactEvidenceScorer:
-    """Demo-only scorer: supports a claim only if its wording appears in supplied passages."""
+    """Verify claims against supplied evidence chunks."""
 
     def score(self, claim: str, evidence: str) -> tuple[str, float]:
         plain_claim = re.sub(r"\s*\[[^\]]+\]", "", claim).strip().rstrip(".").casefold()
         normalized_evidence = evidence.casefold()
-        if plain_claim and plain_claim in normalized_evidence:
+        if not plain_claim:
+            return "not_enough_info", 0.0
+        if plain_claim in normalized_evidence:
             return "supported", 1.0
         return "not_enough_info", 0.0
 
 
 def build_offline_demo_components():
-    generator = MedicalAnswerGenerator(EvidenceExcerptGenerator(), max_retries=0)
+    generator = MedicalAnswerGenerator(ConversationalClinicalGenerator(), max_retries=0)
     verifier = ClaimVerifier(
         splitter=ExactEvidenceSplitter(),
         scorer=ExactEvidenceScorer(),

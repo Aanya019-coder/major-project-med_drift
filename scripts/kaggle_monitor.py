@@ -39,6 +39,11 @@ JOBS = {
         "output_dir": PROJECT_ROOT / "results" / "train_m2" / "model",
         "zip_target": PROJECT_ROOT / "results" / "train_m2" / "meddriftguard_m2_triage.zip",
     },
+    "m3": {
+        "slug": "meddriftguard-m3-generator",
+        "output_dir": PROJECT_ROOT / "results" / "train_m3" / "adapter",
+        "zip_target": PROJECT_ROOT / "results" / "train_m3" / "meddriftguard_m3_adapter.zip",
+    },
 }
 
 

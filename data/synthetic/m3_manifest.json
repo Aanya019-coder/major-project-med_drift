@@ -1,0 +1,9 @@
+{
+  "dataset_name": "MedDriftGuard M3 Clinical Generation Dataset",
+  "description": "High-quality evidence-bound clinical Q&A pairs covering 30+ domains from MedlinePlus, WHO, CDC, MoHFW.",
+  "num_train": 78,
+  "num_val": 14,
+  "total": 92,
+  "zero_dosing_enforced": true,
+  "zero_diagnosis_enforced": true
+}
