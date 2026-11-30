@@ -50,7 +50,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Load external design system CSS
+# Load external design system CSS (Dark Modern Theme)
 _THEME_CSS_PATH = Path(__file__).parent / "theme.css"
 if _THEME_CSS_PATH.is_file():
     st.markdown(

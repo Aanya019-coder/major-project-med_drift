@@ -5,27 +5,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #ffffff;
-  --section: #f4f4f7;
-  --surface: #ffffff;
-  --text: #0a0a0c;
-  --text-muted: #1c1c1e;
-  --secondary: #2c2c2e;
-  --border: #d2d2d7;
-  --line: #e5e5ea;
-  --accent: #0071e3;
-  --accent-soft: rgba(0, 113, 227, 0.12);
-  --danger: #d70015;
-  --danger-soft: rgba(215, 0, 21, 0.08);
-  --success: #1d8348;
-  --success-soft: rgba(29, 131, 72, 0.10);
-  --shadow: rgba(0, 0, 0, 0.05);
-  --shadow-hover: rgba(0, 0, 0, 0.10);
-  --user-bubble-bg: #0071e3;
+  --bg: #0e1117;
+  --section: #161b22;
+  --surface: #1f242c;
+  --text: #f0f6fc;
+  --text-muted: #8b949e;
+  --secondary: #c9d1d9;
+  --border: #30363d;
+  --line: #21262d;
+  --accent: #58a6ff;
+  --accent-soft: rgba(56, 139, 253, 0.15);
+  --danger: #f85149;
+  --danger-soft: rgba(248, 81, 73, 0.12);
+  --success: #3fb950;
+  --success-soft: rgba(63, 185, 80, 0.15);
+  --shadow: rgba(0, 0, 0, 0.4);
+  --shadow-hover: rgba(0, 0, 0, 0.6);
+  --user-bubble-bg: #1f6feb;
   --user-bubble-text: #ffffff;
-  --code-bg: #e5e5ea;
-  --code-text: #0a0a0c;
-  --code-border: #c7c7cc;
+  --code-bg: #161b22;
+  --code-text: #f0f6fc;
+  --code-border: #30363d;
   --radius-card: 20px;
   --radius-pill: 9999px;
   --radius-subtle: 12px;
@@ -381,74 +381,96 @@ button[kind="pillsActive"] * {
 [data-testid="stBottom"],
 [data-testid="stBottom"] > div,
 [data-testid="stBottom"] div {
-  background: var(--bg) !important;
-  background-color: var(--bg) !important;
+  background: #0e1117 !important;
+  background-color: #0e1117 !important;
+  border-top: none !important;
 }
 
-/* Chat Input Styling (Container & Inner Elements) */
+/* Chat Input Styling (Container & All Inner Wrappers / BaseWeb Elements) */
 [data-testid="stChatInput"],
 [data-testid="stChatInput"] > div,
 [data-testid="stChatInput"] div,
 [data-testid="stChatFloatingInputContainer"],
-[data-testid="stChatFloatingInputContainer"] > div {
-  background: var(--surface) !important;
-  background-color: var(--surface) !important;
-  color: var(--text) !important;
+[data-testid="stChatFloatingInputContainer"] > div,
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="base-input"],
+div[data-testid="stChatInput"] [data-baseweb="textarea"],
+div[data-testid="stChatInput"] [data-baseweb="base-input"],
+[data-testid="stBottom"] [data-baseweb="textarea"],
+[data-testid="stBottom"] [data-baseweb="base-input"] {
+  background: #1f242c !important;
+  background-color: #1f242c !important;
+  color: #f0f6fc !important;
+  border-color: #30363d !important;
 }
 
 [data-testid="stChatInput"] {
-  border: 1.5px solid var(--border) !important;
-  border-radius: var(--radius-pill) !important;
-  box-shadow: 0 2px 14px var(--shadow) !important;
-  overflow: hidden !important;
+  border: 1.5px solid #30363d !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+  padding: 4px 6px !important;
+  background-color: #1f242c !important;
+}
+
+[data-testid="stChatInput"]:focus-within {
+  border-color: #58a6ff !important;
+  box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.25) !important;
 }
 
 [data-testid="stChatInput"] > div {
   border: none !important;
   box-shadow: none !important;
-  border-radius: var(--radius-pill) !important;
-}
-
-[data-testid="stChatInput"]:focus-within,
-[data-testid="stChatInput"] > div:focus-within {
-  border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+  border-radius: 12px !important;
+  background-color: #1f242c !important;
 }
 
 [data-testid="stChatInput"] textarea,
 [data-testid="stChatInputTextArea"],
-div[data-testid="stChatInput"] textarea {
-  color: var(--text) !important;
+div[data-testid="stChatInput"] textarea,
+[data-testid="stBottom"] textarea {
+  color: #f0f6fc !important;
   background: transparent !important;
   background-color: transparent !important;
   font-size: 1.05rem !important;
   border: none !important;
   box-shadow: none !important;
-  -webkit-text-fill-color: var(--text) !important;
+  -webkit-text-fill-color: #f0f6fc !important;
+  caret-color: #58a6ff !important;
 }
 
 [data-testid="stChatInput"] textarea::placeholder,
 [data-testid="stChatInputTextArea"]::placeholder,
 div[data-testid="stChatInput"] textarea::placeholder {
-  color: var(--secondary) !important;
-  opacity: 0.8 !important;
-  -webkit-text-fill-color: var(--secondary) !important;
+  color: #8b949e !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #8b949e !important;
 }
 
-/* Chat Input Submit Button */
+/* Chat Input Submit Button (The Up-Arrow Button) */
 [data-testid="stChatInputSubmitButton"],
 [data-testid="stChatInputSubmitButton"] button,
 div[data-testid="stChatInput"] button {
-  background-color: transparent !important;
-  background: transparent !important;
-  border: none !important;
-  color: var(--accent) !important;
+  background-color: #2b323c !important;
+  background: #2b323c !important;
+  border: 1px solid #30363d !important;
+  border-radius: 10px !important;
+  color: #f0f6fc !important;
+  cursor: pointer !important;
+  transition: all 150ms ease-in-out !important;
+}
+
+[data-testid="stChatInputSubmitButton"]:hover,
+[data-testid="stChatInputSubmitButton"] button:hover,
+div[data-testid="stChatInput"] button:hover {
+  background-color: #384250 !important;
+  background: #384250 !important;
+  border-color: #58a6ff !important;
 }
 
 [data-testid="stChatInputSubmitButton"] svg,
 [data-testid="stChatInput"] button svg {
-  fill: var(--accent) !important;
-  color: var(--accent) !important;
+  fill: #f0f6fc !important;
+  color: #f0f6fc !important;
 }
 
 /* Text Input in Sources */

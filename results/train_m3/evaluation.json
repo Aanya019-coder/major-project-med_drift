@@ -1,0 +1,8 @@
+{
+  "train_loss": 0.04295572514335314,
+  "eval_loss": 0.028725193813443184,
+  "eval_perplexity": 1.0291417410946848,
+  "num_train_records": 78,
+  "num_val_records": 14,
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct"
+}
