@@ -90,23 +90,24 @@ else:
 
         code_cell("""# 3. Clone Repository & Setup Directories
 import os
+import sys
 from pathlib import Path
 
 os.makedirs("data/synthetic", exist_ok=True)
 os.makedirs("results/train_m3/adapter", exist_ok=True)
 
-if not os.path.exists("src"):
-    print("Cloning MedDriftGuard repository...")
-    !git clone --depth 1 https://github.com/Aanya019-coder/major-project-med_drift.git repo_clone || true
-    if os.path.exists("repo_clone/src"):
-        !cp -r repo_clone/src ./src
-        !cp -r repo_clone/kb ./kb
-        !cp -r repo_clone/data ./data
-        !cp -r repo_clone/training ./training
-        !cp -r repo_clone/scripts ./scripts
+print("Fetching latest repository code...")
+!rm -rf repo_clone
+!git clone --depth 1 https://github.com/Aanya019-coder/major-project-med_drift.git repo_clone
+if os.path.exists("repo_clone/src"):
+    !cp -rf repo_clone/src ./src
+    !cp -rf repo_clone/kb ./kb
+    !cp -rf repo_clone/data ./data
+    !cp -rf repo_clone/training ./training
+    !cp -rf repo_clone/scripts ./scripts
 
-if os.path.exists("scripts/generate_m3_dataset.py"):
-    !python3 scripts/generate_m3_dataset.py"""),
+if not os.path.exists("data/synthetic/m3_train.jsonl") and os.path.exists("scripts/generate_m3_dataset.py"):
+    !PYTHONPATH=. python3 scripts/generate_m3_dataset.py"""),
 
         code_cell("""# 4. Check Dataset Statistics
 import json
