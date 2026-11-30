@@ -40,7 +40,7 @@ JOBS = {
         "zip_target": PROJECT_ROOT / "results" / "train_m2" / "meddriftguard_m2_triage.zip",
     },
     "m3": {
-        "slug": "meddriftguard-m3-generator",
+        "slug": "meddriftguard-m3-conversational-generator-qlora",
         "output_dir": PROJECT_ROOT / "results" / "train_m3" / "adapter",
         "zip_target": PROJECT_ROOT / "results" / "train_m3" / "meddriftguard_m3_adapter.zip",
     },
