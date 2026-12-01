@@ -1,9 +1,21 @@
 {
-  "dataset_name": "MedDriftGuard M3 Clinical Generation Dataset",
-  "description": "High-quality evidence-bound clinical Q&A pairs covering 30+ domains from MedlinePlus, WHO, CDC, MoHFW.",
-  "num_train": 78,
-  "num_val": 14,
-  "total": 92,
+  "dataset_name": "MedDriftGuard M3 Multilingual Clinical Generation Dataset",
+  "description": "Multi-sentence, multilingual (EN/Hinglish/Hindi), drift-resistant & safety-aligned clinical Q&A records across 35 domains.",
+  "num_train": 530,
+  "num_val": 66,
+  "num_test": 67,
+  "total": 663,
+  "categories": {
+    "grounded_qa": 594,
+    "safety_refusal_grounded": 21,
+    "abstention_irrelevant": 30,
+    "abstention_empty": 18
+  },
+  "scripts": {
+    "en": 339,
+    "roman_hindi": 201,
+    "devanagari": 123
+  },
   "zero_dosing_enforced": true,
   "zero_diagnosis_enforced": true
 }

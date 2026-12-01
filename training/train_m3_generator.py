@@ -1,8 +1,8 @@
 """QLoRA fine-tuning script for MedDriftGuard M3 (Conversational Clinical Generator).
 
-Fine-tunes Qwen2.5-1.5B-Instruct using 4-bit NF4 QLoRA on real multi-topic
-clinical conversational data grounded in MedlinePlus, WHO, CDC, and MoHFW evidence.
-Strictly masks training loss on assistant JSON outputs.
+Fine-tunes Qwen2.5-3B-Instruct using 4-bit NF4 QLoRA on multilingual, drift-resistant
+clinical conversational data grounded in MedlinePlus, WHO, CDC, MoHFW, and filtered
+MedQuAD public-health passages. Strictly masks training loss on assistant JSON outputs.
 """
 
 from __future__ import annotations
@@ -12,7 +12,6 @@ import inspect
 import json
 import logging
 import math
-import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -21,7 +20,6 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-import yaml
 from src.generator.prompt_templates import GENERATOR_SYSTEM_PROMPT
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
@@ -50,7 +48,7 @@ def format_chat_messages(record: dict[str, Any]) -> list[dict[str, str]]:
 class M3GenerationDataset:
     """PyTorch Dataset that tokenizes conversations with assistant-only loss masking."""
 
-    def __init__(self, records: list[dict[str, Any]], tokenizer: Any, max_seq_length: int = 1536):
+    def __init__(self, records: list[dict[str, Any]], tokenizer: Any, max_seq_length: int = 1280):
         import torch
 
         self.records = records
@@ -65,23 +63,29 @@ class M3GenerationDataset:
         record = self.records[idx]
         messages = format_chat_messages(record)
 
-        prompt_messages = messages[:-1]
-        full_messages = messages
-
         prompt_text = self.tokenizer.apply_chat_template(
-            prompt_messages, tokenize=False, add_generation_prompt=True
+            messages[:-1], tokenize=False, add_generation_prompt=True
         )
         full_text = self.tokenizer.apply_chat_template(
-            full_messages, tokenize=False, add_generation_prompt=False
+            messages, tokenize=False, add_generation_prompt=False
         )
 
         prompt_ids = self.tokenizer(
             prompt_text,
             truncation=True,
-            max_length=self.max_seq_length,
+            max_length=self.max_seq_length - 64,
             add_special_tokens=False,
         )["input_ids"]
 
+        assistant_text = messages[-1]["content"] + (self.tokenizer.eos_token or "<|im_end|>")
+        assistant_ids = self.tokenizer(
+            assistant_text,
+            truncation=True,
+            max_length=self.max_seq_length - len(prompt_ids),
+            add_special_tokens=False,
+        )["input_ids"]
+
+        # Check exact alignment when untruncated
         full_encoded = self.tokenizer(
             full_text,
             truncation=True,
@@ -90,13 +94,17 @@ class M3GenerationDataset:
             add_special_tokens=False,
         )
 
-        input_ids = full_encoded["input_ids"]
-        attention_mask = full_encoded["attention_mask"]
+        if len(full_encoded["input_ids"]) < self.max_seq_length and len(prompt_ids) < len(full_encoded["input_ids"]) - 8:
+            input_ids = full_encoded["input_ids"]
+            attention_mask = full_encoded["attention_mask"]
+            prompt_len = len(prompt_ids)
+        else:
+            # Guarantee both prompt and assistant output tokens fit without empty labels
+            input_ids = prompt_ids + assistant_ids
+            attention_mask = [1] * len(input_ids)
+            prompt_len = len(prompt_ids)
 
-        labels = [-100] * len(input_ids)
-        prompt_len = min(len(prompt_ids), len(input_ids))
-        for i in range(prompt_len, len(input_ids)):
-            labels[i] = input_ids[i]
+        labels = [-100] * prompt_len + input_ids[prompt_len:]
 
         return {
             "input_ids": self.torch.tensor(input_ids, dtype=self.torch.long),
@@ -133,18 +141,20 @@ def collate_fn(batch: list[dict[str, Any]], pad_token_id: int) -> dict[str, Any]
 
 
 def train_m3(
-    model_name: str = "Qwen/Qwen2.5-1.5B-Instruct",
-    data_dir: Path = Path("data/synthetic"),
+    model_name: str = "Qwen/Qwen2.5-3B-Instruct",
+    train_file: Path = Path("data/synthetic/m3_train.jsonl"),
+    val_file: Path = Path("data/synthetic/m3_val.jsonl"),
     output_dir: Path = Path("results/train_m3/adapter"),
     epochs: int = 3,
     batch_size: int = 2,
-    gradient_accumulation_steps: int = 4,
-    learning_rate: float = 2e-4,
-    max_seq_length: int = 1536,
-    lora_r: int = 16,
-    lora_alpha: int = 32,
+    gradient_accumulation_steps: int = 8,
+    learning_rate: float = 1.5e-4,
+    max_seq_length: int = 1280,
+    lora_r: int = 32,
+    lora_alpha: int = 64,
     lora_dropout: float = 0.05,
-) -> None:
+    neftune_noise_alpha: float = 5.0,
+) -> dict[str, Any]:
     import torch
     from peft import LoraConfig, TaskType, get_peft_model, prepare_model_for_kbit_training
     from transformers import (
@@ -156,13 +166,10 @@ def train_m3(
     )
 
     logger.info("Starting M3 Generator QLoRA fine-tuning...")
-    logger.info(f"Base model: {model_name}")
+    logger.info(f"Base model: {model_name} | LoRA r={lora_r}, alpha={lora_alpha}")
 
-    train_path = data_dir / "m3_train.jsonl"
-    val_path = data_dir / "m3_val.jsonl"
-
-    train_records = load_dataset_records(train_path)
-    val_records = load_dataset_records(val_path)
+    train_records = load_dataset_records(train_file)
+    val_records = load_dataset_records(val_file)
     logger.info(f"Loaded {len(train_records)} train, {len(val_records)} validation records.")
 
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
@@ -186,7 +193,6 @@ def train_m3(
         device_map="auto",
         trust_remote_code=True,
     )
-
     model = prepare_model_for_kbit_training(model)
 
     peft_config = LoraConfig(
@@ -219,9 +225,13 @@ def train_m3(
         "gradient_accumulation_steps": gradient_accumulation_steps,
         "gradient_checkpointing": True,
         "learning_rate": learning_rate,
+        "weight_decay": 0.01,
         "logging_steps": 10,
         "save_strategy": "epoch",
-        "save_total_limit": 1,
+        "save_total_limit": 2,
+        "load_best_model_at_end": True,
+        "metric_for_best_model": "eval_loss",
+        "greater_is_better": False,
         "fp16": not torch.cuda.is_bf16_supported(),
         "bf16": torch.cuda.is_bf16_supported(),
         "report_to": "none",
@@ -230,10 +240,14 @@ def train_m3(
         kwargs["eval_strategy"] = "epoch"
     elif "evaluation_strategy" in sig:
         kwargs["evaluation_strategy"] = "epoch"
+    if "lr_scheduler_type" in sig:
+        kwargs["lr_scheduler_type"] = "cosine"
     if "warmup_ratio" in sig:
-        kwargs["warmup_ratio"] = 0.05
+        kwargs["warmup_ratio"] = 0.06
     elif "warmup_steps" in sig:
         kwargs["warmup_steps"] = 10
+    if "neftune_noise_alpha" in sig and neftune_noise_alpha > 0:
+        kwargs["neftune_noise_alpha"] = neftune_noise_alpha
 
     training_args = TrainingArguments(**kwargs)
 
@@ -255,23 +269,53 @@ def train_m3(
     model.save_pretrained(str(output_dir))
     tokenizer.save_pretrained(str(output_dir))
 
+    eval_loss = float(eval_metrics.get("eval_loss", 0.0))
+    summary = {
+        "train_loss": float(train_result.training_loss),
+        "eval_loss": eval_loss,
+        "eval_perplexity": float(math.exp(min(eval_loss, 20.0))),
+        "num_train_records": len(train_records),
+        "num_val_records": len(val_records),
+        "model_name": model_name,
+        "lora_r": lora_r,
+        "lora_alpha": lora_alpha,
+        "epochs": epochs,
+    }
     eval_path = output_dir.parent / "evaluation.json"
-    with eval_path.open("w", encoding="utf-8") as f:
-        json.dump(
-            {
-                "train_loss": train_result.training_loss,
-                "eval_loss": eval_metrics.get("eval_loss"),
-                "eval_perplexity": math.exp(eval_metrics.get("eval_loss", 0.0)),
-                "num_train_records": len(train_records),
-                "num_val_records": len(val_records),
-                "model_name": model_name,
-            },
-            f,
-            indent=2,
-        )
-
+    eval_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     logger.info("M3 training and adapter export complete!")
+    return summary
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-model", type=str, default="Qwen/Qwen2.5-3B-Instruct")
+    parser.add_argument("--train-file", type=Path, default=Path("data/synthetic/m3_train.jsonl"))
+    parser.add_argument("--val-file", type=Path, default=Path("data/synthetic/m3_val.jsonl"))
+    parser.add_argument("--output-dir", type=Path, default=Path("results/train_m3/adapter"))
+    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--batch-size", type=int, default=2)
+    parser.add_argument("--grad-accum", type=int, default=8)
+    parser.add_argument("--lr", type=float, default=1.5e-4)
+    parser.add_argument("--max-seq-length", type=int, default=1280)
+    parser.add_argument("--lora-r", type=int, default=32)
+    parser.add_argument("--lora-alpha", type=int, default=64)
+    args = parser.parse_args()
+
+    train_m3(
+        model_name=args.base_model,
+        train_file=args.train_file,
+        val_file=args.val_file,
+        output_dir=args.output_dir,
+        epochs=args.epochs,
+        batch_size=args.batch_size,
+        gradient_accumulation_steps=args.grad_accum,
+        learning_rate=args.lr,
+        max_seq_length=args.max_seq_length,
+        lora_r=args.lora_r,
+        lora_alpha=args.lora_alpha,
+    )
 
 
 if __name__ == "__main__":
-    train_m3()
+    main()

@@ -51,24 +51,20 @@ def code_cell(source: str) -> dict:
 
 def build_m3_kaggle_notebook() -> dict:
     cells = [
-        md_cell("""# 🩺 MedDriftGuard M3: Conversational Clinical Generator on Kaggle (T4 GPU)
+        md_cell("""# 🩺 MedDriftGuard M3 v2: Upgraded Conversational Clinical Generator (Qwen2.5-3B + MedQuAD + Multilingual)
 
-This notebook fine-tunes **`Qwen/Qwen2.5-1.5B-Instruct`** using **4-bit NF4 QLoRA** to train **M3: The Evidence-Bound Clinical Conversation Generator**.
+This notebook fine-tunes **`Qwen/Qwen2.5-3B-Instruct`** using **4-bit NF4 QLoRA (r=32, alpha=64)** with **Cosine LR + NEFTune** on:
+1. **Multilingual & Drift-Resistant Clinical Records** across **35 health domains** in **English, Roman Hinglish, and Devanagari Hindi**, including resolved-symptom drift distractors and multi-turn history.
+2. **Real Public-Health Corpus (`lavita/MedQuAD`)**: Filtered NIH / MedlinePlus / CDC Q&A pairs enforced strictly against zero-dosing and zero-diagnosis invariants.
+3. **Explicit Safety & Abstention Training**: Refusal on medication dosing/diagnosis questions + safe abstention on missing or irrelevant evidence.
 
-### 🎯 Objective
-Train M3 to:
-1. Synthesize multi-paragraph, evidence-bound clinical answers across 4 disclosure sections:
-   - `short_answer`: Direct clinical response with citations `[chunk_id]`
-   - `general_information`: Condition definition & pathology with citations `[chunk_id]`
-   - `self_care`: Evidence-based home management & hydration with citations `[chunk_id]`
-   - `when_to_see_doctor`: Crucial clinical warning signs & milestones with citations `[chunk_id]`
-2. Strictly enforce zero-dosing (no mg/ml dosing schedules) and zero-diagnosis invariants.
-3. Ground answers exclusively in real public health evidence (MedlinePlus, WHO, CDC, MoHFW).
-
-### ⚙️ Kaggle Settings Check
-- **Accelerator:** GPU T4 x1 (or P100)
-- **Internet:** On (Settings pane on the right)
-- **Expected Runtime:** ~20–30 minutes on a free T4 GPU"""),
+### 📊 Evaluation Suite (`training/evaluate_m3.py`)
+Evaluates held-out `m3_test.jsonl` for:
+- JSON Schema Validity Rate
+- Inline Citation Fidelity Rate
+- Abstention Accuracy
+- Zero-Dosing & Zero-Diagnosis Compliance (100% enforced)
+- Lexical Token F1 across English, Hinglish, and Devanagari Hindi"""),
 
         code_cell("""# 1. GPU & Environment Verification
 import os
@@ -82,15 +78,14 @@ if torch.cuda.is_available():
     print(f"GPU device: {torch.cuda.get_device_name(0)}")
     print(f"VRAM: {torch.cuda.get_device_properties(0).total_memory / (1024**3):.2f} GB")
 else:
-    print("⚠️ WARNING: No GPU detected! Please enable GPU in Kaggle Notebook Settings (right pane).")"""),
+    print("⚠️ WARNING: No GPU detected! Enable GPU in Kaggle Notebook Settings.")"""),
 
         code_cell("""# 2. Install Required Dependencies
 !pip install -q --upgrade pip
 !pip install -q transformers peft bitsandbytes accelerate datasets pydantic pyyaml sentencepiece protobuf"""),
 
-        code_cell("""# 3. Clone Repository & Setup Directories
+        code_cell("""# 3. Clone Repository & Build Clean Workspace
 import os
-import sys
 from pathlib import Path
 
 os.makedirs("data/synthetic", exist_ok=True)
@@ -99,171 +94,95 @@ os.makedirs("results/train_m3/adapter", exist_ok=True)
 print("Fetching latest repository code...")
 !rm -rf repo_clone
 !git clone --depth 1 https://github.com/Aanya019-coder/major-project-med_drift.git repo_clone
-if os.path.exists("repo_clone/src"):
-    !cp -rf repo_clone/src ./src
-    !cp -rf repo_clone/kb ./kb
-    !cp -rf repo_clone/data ./data
-    !cp -rf repo_clone/training ./training
-    !cp -rf repo_clone/scripts ./scripts
+for folder in ["src", "kb", "data", "training", "scripts", "configs"]:
+    if os.path.exists(f"repo_clone/{folder}"):
+        !cp -rf repo_clone/{folder} ./{folder}
+!rm -rf repo_clone
 
-if not os.path.exists("data/synthetic/m3_train.jsonl") and os.path.exists("scripts/generate_m3_dataset.py"):
-    !PYTHONPATH=. python3 scripts/generate_m3_dataset.py"""),
+# Regenerate base multilingual dataset & enrich with real MedQuAD clinical Q&A
+!PYTHONPATH=. python3 scripts/generate_m3_dataset.py
+!PYTHONPATH=. python3 scripts/enrich_m3_with_medquad.py --max-medquad 800"""),
 
-        code_cell("""# 4. Check Dataset Statistics
+        code_cell("""# 4. Inspect Final Training / Validation / Test Splits
 import json
-for split in ["train", "val"]:
-    p = Path(f"data/synthetic/m3_{split}.jsonl")
+for name, p_str in [
+    ("train_enriched", "data/synthetic/m3_train_enriched.jsonl"),
+    ("train_base", "data/synthetic/m3_train.jsonl"),
+    ("val", "data/synthetic/m3_val.jsonl"),
+    ("test", "data/synthetic/m3_test.jsonl"),
+]:
+    p = Path(p_str)
     if p.exists():
         with open(p, "r", encoding="utf-8") as f:
             count = sum(1 for line in f if line.strip())
-        print(f"data/synthetic/m3_{split}.jsonl: {count} examples")
-    else:
-        print(f"⚠️ m3_{split}.jsonl not found!")"""),
+        print(f"{name}: {p_str} -> {count} examples")"""),
 
-        code_cell("""# 5. Model Loading & 4-Bit NF4 Quantization
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-from peft import LoraConfig, TaskType, get_peft_model, prepare_model_for_kbit_training
+        code_cell("""# 5. Execute Upgraded M3 QLoRA Fine-Tuning (Qwen2.5-3B-Instruct, r=32, Cosine LR, NEFTune)
+from pathlib import Path
+from training.train_m3_generator import train_m3
 
-BASE_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
+train_path = Path("data/synthetic/m3_train_enriched.jsonl")
+if not train_path.exists():
+    train_path = Path("data/synthetic/m3_train.jsonl")
 
-print(f"Loading base model: {BASE_MODEL}")
-tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
-if tokenizer.pad_token is None:
-    tokenizer.pad_token = tokenizer.eos_token
-tokenizer.padding_side = "right"
-
-bnb_config = BitsAndBytesConfig(
-    load_in_4bit=True,
-    bnb_4bit_quant_type="nf4",
-    bnb_4bit_compute_dtype=torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16,
-    bnb_4bit_use_double_quant=True,
-)
-
-model = AutoModelForCausalLM.from_pretrained(
-    BASE_MODEL,
-    quantization_config=bnb_config,
-    device_map="auto",
-    trust_remote_code=True,
-)
-model = prepare_model_for_kbit_training(model)
-
-peft_config = LoraConfig(
-    r=16,
-    lora_alpha=32,
+summary = train_m3(
+    model_name="Qwen/Qwen2.5-3B-Instruct",
+    train_file=train_path,
+    val_file=Path("data/synthetic/m3_val.jsonl"),
+    output_dir=Path("results/train_m3/adapter"),
+    epochs=3,
+    batch_size=2,
+    gradient_accumulation_steps=8,
+    learning_rate=1.5e-4,
+    max_seq_length=1024,
+    lora_r=32,
+    lora_alpha=64,
     lora_dropout=0.05,
-    bias="none",
-    task_type=TaskType.CAUSAL_LM,
-    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    neftune_noise_alpha=5.0,
 )
-model = get_peft_model(model, peft_config)
-model.print_trainable_parameters()"""),
+print("Training Summary:")
+print(json.dumps(summary, indent=2))"""),
 
-        code_cell("""# 6. Execute M3 Training with Assistant Loss Masking
-import inspect
-from transformers import Trainer, TrainingArguments
-from training.train_m3_generator import M3GenerationDataset, load_dataset_records, collate_fn
+        code_cell("""# 6. Quantitative Evaluation on Held-Out Test Set (EN + Hinglish + Hindi + Safety/Abstention)
+!PYTHONPATH=. python3 training/evaluate_m3.py \\
+    --base-model "Qwen/Qwen2.5-3B-Instruct" \\
+    --adapter-path "results/train_m3/adapter" \\
+    --test-file "data/synthetic/m3_test.jsonl" \\
+    --output-metrics "results/train_m3/test_evaluation.json" \\
+    --output-samples "results/train_m3/sample_predictions.json"
 
-train_records = load_dataset_records(Path("data/synthetic/m3_train.jsonl"))
-val_records = load_dataset_records(Path("data/synthetic/m3_val.jsonl"))
+with open("results/train_m3/test_evaluation.json", "r", encoding="utf-8") as f:
+    print("Held-Out Test Metrics:")
+    print(f.read())"""),
 
-train_ds = M3GenerationDataset(train_records, tokenizer, max_seq_length=1024)
-val_ds = M3GenerationDataset(val_records, tokenizer, max_seq_length=1024)
-
-sig = inspect.signature(TrainingArguments.__init__).parameters
-args_kwargs = {
-    "output_dir": "results/train_m3/adapter",
-    "num_train_epochs": 3,
-    "per_device_train_batch_size": 2,
-    "per_device_eval_batch_size": 2,
-    "gradient_accumulation_steps": 4,
-    "gradient_checkpointing": True,
-    "learning_rate": 2e-4,
-    "logging_steps": 5,
-    "save_strategy": "epoch",
-    "save_total_limit": 1,
-    "fp16": not torch.cuda.is_bf16_supported(),
-    "bf16": torch.cuda.is_bf16_supported(),
-    "report_to": "none",
-}
-if "eval_strategy" in sig:
-    args_kwargs["eval_strategy"] = "epoch"
-elif "evaluation_strategy" in sig:
-    args_kwargs["evaluation_strategy"] = "epoch"
-if "warmup_ratio" in sig:
-    args_kwargs["warmup_ratio"] = 0.05
-elif "warmup_steps" in sig:
-    args_kwargs["warmup_steps"] = 5
-
-training_args = TrainingArguments(**args_kwargs)
-
-trainer = Trainer(
-    model=model,
-    args=training_args,
-    train_dataset=train_ds,
-    eval_dataset=val_ds,
-    data_collator=lambda b: collate_fn(b, tokenizer.pad_token_id),
-)
-
-print("Starting training loop...")
-train_result = trainer.train()
-print("Training completed successfully!")"""),
-
-        code_cell("""# 7. Save and Package Trained M3 Adapter
+        code_cell("""# 7. Package Trained M3 Adapter & Reports into Clean Zip
 import zipfile
-import math
+from pathlib import Path
 
 output_dir = Path("results/train_m3/adapter")
-output_dir.mkdir(parents=True, exist_ok=True)
-
-model.save_pretrained(str(output_dir))
-tokenizer.save_pretrained(str(output_dir))
-
-eval_metrics = trainer.evaluate()
-eval_loss = eval_metrics.get("eval_loss", 0.0)
-
-eval_summary = {
-    "train_loss": float(train_result.training_loss),
-    "eval_loss": float(eval_loss),
-    "eval_perplexity": float(math.exp(eval_loss)),
-    "num_train_records": len(train_records),
-    "num_val_records": len(val_records),
-    "model_name": BASE_MODEL,
-}
-with open("results/train_m3/evaluation.json", "w", encoding="utf-8") as f:
-    json.dump(eval_summary, f, indent=2)
-
-print("Evaluation Summary:")
-print(json.dumps(eval_summary, indent=2))
-
 zip_path = Path("results/train_m3/meddriftguard_m3_adapter.zip")
+
 with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
     for file_path in output_dir.glob("*"):
         if file_path.is_file():
             zipf.write(file_path, arcname=file_path.name)
-    zipf.write("results/train_m3/evaluation.json", arcname="evaluation.json")
+    for extra in ["evaluation.json", "test_evaluation.json", "sample_predictions.json"]:
+        ep = Path("results/train_m3") / extra
+        if ep.exists():
+            zipf.write(ep, arcname=extra)
 
 print(f"✅ Packaged M3 adapter zip: {zip_path} ({zip_path.stat().st_size / (1024*1024):.2f} MB)")"""),
 
-        code_cell("""# 8. Interactive Verification Test
-from src.generator.prompt_templates import GENERATOR_SYSTEM_PROMPT
-
-sample_prompt = tokenizer.apply_chat_template(
-    [
-        {"role": "system", "content": GENERATOR_SYSTEM_PROMPT},
-        {"role": "user", "content": json.dumps(val_records[0]["input"], ensure_ascii=False)},
-    ],
-    tokenize=False,
-    add_generation_prompt=True,
-)
-
-inputs = tokenizer(sample_prompt, return_tensors="pt").to(model.device)
-with torch.no_grad():
-    outputs = model.generate(**inputs, max_new_tokens=400, temperature=0.2, do_sample=True)
-
-response = tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
-print("Generated Sample Clinical Answer:")
-print(response)""")
+        code_cell("""# 8. Preview Sample Multilingual Predictions
+import json
+samples_path = Path("results/train_m3/sample_predictions.json")
+if samples_path.exists():
+    samples = json.loads(samples_path.read_text(encoding="utf-8"))
+    for s in samples[:4]:
+        print(f"--- [{s['script']} | {s['category']}] Q: {s['question']} ---")
+        print("Metrics:", s["metrics"])
+        print(json.dumps(s["prediction"], indent=2, ensure_ascii=False)[:600])
+        print()"""),
     ]
 
     return make_notebook(cells)

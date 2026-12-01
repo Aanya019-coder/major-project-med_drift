@@ -74,6 +74,8 @@ def download_outputs(client: KaggleClient, slug: str, dest_dir: Path) -> bool:
         for f in d.get("files", []):
             fname = f["fileName"]
             url = f["url"]
+            if "repo_clone/" in fname or "checkpoint-" in fname or fname.startswith("data/"):
+                continue
             if fname.endswith(".zip") or fname.endswith(".json"):
                 target = out_parent / Path(fname).name
                 print(f"Downloading {fname} -> {target}...")
@@ -84,9 +86,9 @@ def download_outputs(client: KaggleClient, slug: str, dest_dir: Path) -> bool:
                         dst.write(chunk)
                 print(f"Saved {target} ({target.stat().st_size} bytes)")
                 if target.name.endswith(".zip"):
-                    print(f"Extracting {target} to {PROJECT_ROOT}...")
+                    print(f"Extracting {target} to {dest_dir}...")
                     with zipfile.ZipFile(target, "r") as z:
-                        z.extractall(PROJECT_ROOT)
+                        z.extractall(dest_dir)
                     downloaded = True
 
         return downloaded
